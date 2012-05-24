@@ -32,6 +32,7 @@ Importing this repository:
 Eclipse will import all projects and start to build, but it will fail as the target platform configuration (the set of dependencies Navajo needs to compile and run) hasn't been set.
 
  - Preferences -> Plugin Development -> Target Platform -> Check 'navajo develop'
+ - While you're here go to Team -> Git -> History and select follow renames. Otherwise, the history will only show history after the Git migration.
  - Ok
 
 After quite a download and a full rebuild, all errors should be gone.

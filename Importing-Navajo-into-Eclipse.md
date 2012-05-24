@@ -36,3 +36,17 @@ Eclipse will import all projects and start to build, but it will fail as the tar
 
 After quite a download and a full rebuild, all errors should be gone.
 
+## Setting up the Mylyn Issue Manager
+
+ - Window -> Show View -> Other -> Mylyn -> Task Repositories
+
+In the Task repositories view:
+
+ - Tasks -> Add Task Repository -> GitHub Issues
+ - Add url: http://github.com/Dexels/Navajo
+ - Add your GitHub username / password
+ - Test Connection, should be ok -> Finish
+ - Say test to 'add query'. Add a name, perhaps a filter.
+
+Now if you look in your 'Task List' (I think it's visible by default, otherwise Window -> Show View -> Task List), you'll see your query with any matching issues.
+

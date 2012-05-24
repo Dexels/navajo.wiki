@@ -1,5 +1,6 @@
-I recommend using a fresh eclipse edition.
+## Setting up Eclipse
 
+I recommend using a fresh eclipse edition.
 For example the Modeling tools version:
 
 [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2](http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2)
@@ -14,6 +15,8 @@ Install the following plugins:
  - Github Mylyn connector
 
 Restart.
+
+## Setting up the Workspace
 
 Importing this repository:
 
@@ -31,5 +34,5 @@ Eclipse will import all projects and start to build, but it will fail as the tar
  - Preferences -> Plugin Development -> Target Platform -> Check 'navajo develop'
  - Ok
 
-After a full rebuild, all errors should be gone.
+After quite a download and a full rebuild, all errors should be gone.
 

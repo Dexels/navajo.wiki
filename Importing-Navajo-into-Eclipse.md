@@ -27,6 +27,7 @@ Importing this repository:
  - Select a working dir that works for you, don't change the actual directory name (navajo), as some legacy Ant scripts  in Navajo Enterprise (.. for enterprise users, that is) will fail in that case. If you don't use legacy and scripts or Navajo Enterprise it really doesn't matter.
  - Click next, it will download the repo, it's about 600MB
  - Import Existing Projects
+ - It may be wise to add them all to a working set, so if you import multiple git repo's it won't get too confusing.
  - Finish
 
 Eclipse will import all projects and start to build, but it will fail as the target platform configuration (the set of dependencies Navajo needs to compile and run) hasn't been set.

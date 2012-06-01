@@ -1,22 +1,34 @@
-## Setting up Eclipse
+# Setting up Eclipse
+
+## Get Eclipse
 
 I recommend using a fresh eclipse edition.
 For example the Modeling tools version:
 
 [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2](http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2)
 
+You can also try a new Eclipse 4.2 distribution, the release will be the end of June 2012, but in the current version I did have some problems (with the Github Mylyn plugin), so I'd say wait until at least these plugins work.
+
 Unpack and start eclipse, use a new workspace (sharing workspaces between possibly different versions of Eclipse isn't a good idea).
 
 Go to Help -> Marketplace
 
-Install the following plugins:
+## Install the following plugins:
 
  - Git (if needed, some Eclipse distributions come with it preinstalled)
  - Github Mylyn connector
-
-Restart.
+ - Install m2e (Maven integration for Eclipse)
+ - Restart.
 
 ## Setting up the Workspace
+
+Set up SSL, if you have a working id_rsa.pub key setup, you can skip this part. That is usually the case on Linux and Mac installations.
+
+ - Eclipse -> Preferences -> General -> Network Connections -> SSH2
+ - Generate RSA Key
+ - Save private key (if you want, you can add a passphrase), use the standard location
+ - Login to GitHub. Account Settings -> SSH Keys -> Add SSH Keys
+ - Paste the public key from eclipse
 
 Importing this repository:
 

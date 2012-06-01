@@ -11,9 +11,10 @@ You can also try a new Eclipse 4.2 distribution, the release will be the end of 
 
 Unpack and start eclipse, use a new workspace (sharing workspaces between possibly different versions of Eclipse isn't a good idea).
 
+##Add necessary plugins to Eclipse
 Go to Help -> Marketplace
 
-## Install the following plugins:
+We'll need the following plugins:
 
  - Git (if needed, some Eclipse distributions come with it preinstalled)
  - Github Mylyn connector

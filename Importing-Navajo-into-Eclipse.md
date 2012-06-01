@@ -31,7 +31,9 @@ Set up SSL, if you have a working id_rsa.pub key setup, you can skip this part. 
  - Login to GitHub. Account Settings -> SSH Keys -> Add SSH Keys
  - Paste the public key from eclipse
 
-Importing this repository:
+## Importing this repository:
+
+If you don't have commit access, [fork the navajo repo](http://help.github.com/fork-a-repo/). Then you can make the changes you want on your own fork, and then do a pull request, and I'll merge the changes into our own project.
 
  - File -> Import -> Git (Don't use File -> Import -> GitHub, that doesn't seem to work (?) and won't give you write access)
  - Select URI 

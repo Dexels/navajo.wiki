@@ -8,6 +8,10 @@ working on it, will be online soon.
  - OBR (OSGi bundle repository) also hosted by Nexus, nearly ready for primetime.
  - P2 (Eclipse update site) Nexus still lacks support, but I expect that soon.
 
+## Continuous integration
+
+ - There is a Jenkins CI server running at [censored until I figure out the permissions settings]
+
 ## Cloning source code
 Should be as easy as:
 

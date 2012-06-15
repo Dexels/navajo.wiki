@@ -10,7 +10,7 @@ working on it, will be online soon.
 
 ## Continuous integration
 
- - There is a Jenkins CI server running at [censored until I figure out the permissions settings]
+ - There is a Jenkins CI server running at [censored until I figure out the permissions settings] ![build status](https://source.dexels.com/jenkins/job/Build_GitHub/badge/icon)
 
 ## Cloning source code
 Should be as easy as:
@@ -26,4 +26,3 @@ git clone git://github.com/Dexels/navajo
 1. Go to the source dir.
 2. type 'mvn install'
 3. There is no step 3. 
-

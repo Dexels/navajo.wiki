@@ -1,1 +1,25 @@
-Welcome to the navajo wiki!
+## Downloading binaries
+
+working on it, will be online soon.
+
+## Repositories
+
+ - Nexus (up, nearly ready for primetime)
+ - OBR (OSGi bundle repository) also hosted by Nexus, nearly ready for primetime.
+ - P2 (Eclipse update site) Nexus still lacks support, but I expect that soon.
+
+## Cloning source code
+Should be as easy as:
+
+git clone git://github.com/Dexels/navajo
+(Please check the github help in case of trouble, it's way better than I could write it.)
+
+## Participating
+1. You can fork your own clone of the navajo repository, of which you'll have total control. If you want us to include your updates in the main navajo repository, send us a pull request and we'll have a look.
+2. You can request to be added to the Dexels team, in that case you can participate directly.
+
+## Building
+1. Go to the source dir.
+2. type 'mvn install'
+3. There is no step 3. 
+

@@ -1,5 +1,3 @@
-# Participating
-
 As any open source project, we welcome community input. Here's how.
 
 1. If you just want to have a look at the source code, or try some local modifications, you can just go ahead and clone our main repository. You obviously won't have access to push changes to that repository.

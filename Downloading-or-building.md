@@ -16,7 +16,8 @@ working on it, will be online soon.
 Should be as easy as:
 
 git clone git://github.com/Dexels/navajo
-(Please check the github help in case of trouble, it's way better than I could write it.)
+
+(Please check the github help in case of trouble, it's way better than I could ever write it.)
 
 ## Participating
 1. You can fork your own clone of the navajo repository, of which you'll have total control. If you want us to include your updates in the main navajo repository, send us a pull request and we'll have a look.

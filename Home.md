@@ -1,5 +1,5 @@
 Navajo for users:
 
-[[Downloads]]
+[[Downloading or building]]
 
 Navajo for developers:

@@ -1,3 +1,11 @@
+# Participating
+
+As any open source project, we welcome community input. Here's how.
+
+1. If you just want to have a look at the source code, or try some local modifications, you can just go ahead and clone our main repository. You obviously won't have access to push changes to that repository.
+2. If you are a github user and you think you _might_ want to push back some changes or improvements, you can fork your own clone of the navajo repository, of which you'll have total control. If you want us to include your updates in the main navajo repository, send us a pull request and we'll have a look at your changes.
+3. If you are member of the Dexels team, you should be able to push changes directly. If that fails, it probably has to do with SSH keys. Check the GitHub help, it's good.
+
 # Setting up Eclipse
 
 ## Get Eclipse
@@ -7,7 +15,7 @@ For example the Modeling tools version:
 
 [http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2](http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2)
 
-You can also try a new Eclipse 4.2 distribution, the release will be the end of June 2012, but in the current version I did have some problems (with the Github Mylyn plugin), so I'd say wait until at least these plugins work.
+You can also try a new Eclipse 4.2 distribution, the release will be the end of June 2012, but in the current version I did have some problems (with the Github Mylyn plugin), so I'd say wait until at least these plugins work. I'll mention it here these problems are fixed.
 
 Unpack and start eclipse, use a new workspace (sharing workspaces between possibly different versions of Eclipse isn't a good idea).
 
@@ -20,6 +28,8 @@ We'll need the following plugins:
  - Github Mylyn connector
  - Install m2e (Maven integration for Eclipse)
  - Restart.
+
+I've had some weird error from m2e. I didn't really go into it, as both Maven and Ecl
 
 ## Setting up the Workspace
 

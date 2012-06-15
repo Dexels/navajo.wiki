@@ -1,6 +1,6 @@
 # Overview of Navajo Open Source:
 
-- **setup** 
+### setup 
 Build artifacts, not actual code.
 - **core**
 Core Navajo and Tipi classes, both for client and server deployment.

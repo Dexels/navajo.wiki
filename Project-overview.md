@@ -14,6 +14,7 @@ Deployment related artifacts.
 Eclipse based development tools.
 ### tipi_dev
 Tipi App development tools, along with the Tipi App Store (will be deprecated)
-
+### optional
+Miscellaneous (server-side) components 
 
   

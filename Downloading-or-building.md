@@ -5,8 +5,8 @@ working on it, will be online soon.
 ## Repositories
 
  - Nexus (up, nearly ready for primetime)
- - OBR (OSGi bundle repository) also hosted by Nexus, nearly ready for primetime.
- - P2 (Eclipse update site) Nexus still lacks support, but I expect that soon.
+ - OBR (OSGi bundle repository) also hosted by Nexus, nearly ready for primetime. OBR is used mostly by Apache Felix based OSGi runtimes. For a good example, check [Apache Karaf](http://karaf.apache.org/).
+ - P2 (Eclipse update site) Nexus still lacks support, but I expect that soon. I do have 'manual' p2 builds, but they are intense to maintain, so unless there is an lot of demand for that, I'll wait for the Feature support of Nexus.
 
 ## Continuous integration
 

@@ -2,17 +2,17 @@
 
 ### setup 
 Build artifacts, not actual code.
-- **core**
+### core
 Core Navajo and Tipi classes, both for client and server deployment.
-- **server**
+### server
 Server-only parts of Navajo, will (typically..) not be deployed with Tipi
-- tipi
+### tipi
 Tipi client side extensions. Java Swing, Vaadin and NextApp Echo implementations. Also immature Eclipse RCP and Swt implementations.
-- runtime
+### runtime
 Deployment related artifacts. 
-- dev
+### dev
 Eclipse based development tools.
-- tipi_dev
+### tipi_dev
 Tipi App development tools, along with the Tipi App Store (will be deprecated)
 
 

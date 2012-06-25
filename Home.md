@@ -12,3 +12,5 @@ Navajo for developers:
 [[Developing Navajo: Setting up]]
 
 [[Developing Navajo: Developing your own extensions]]
+
+[[Roadmap]]

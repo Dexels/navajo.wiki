@@ -3,10 +3,46 @@
 This document will outline some of the issues and enhancements we are working on, plan to work on, or just thinking about. 
 Some are very specific, some are vague and generic.
 
+## Unify the Navajo and Tipi deployment model
+
+## QoS Monitoring
+
+TODO: Translate to English
+Voor iedere webservice dienen kengetallen te kunnen worden “geleerd” door het
+systeem. Deze kengetallen zijn bijv.: responsetijd, aantal aanroepen per tijdseenheid
+per gebruiker. Indien 1 van deze kengetallen voor een individuele webservice
+wordt overschreden dan een alert triggeren. Voor goede interne monitoring van
+webservices is het tevens van belang dat ook het “request moment” van een webservice
+wordt gelogd ipv alleen het “response moment” zoals nu het geval. Daarmee kunnen
+ook “vastgelopen” webservices worden gemonitord.
+Het moet ook mogelijk zijn om indien een monitoring alert optreedt dat er een
+willekeurige webservice kan worden aangeroepen. Monitoring alerts moeten feitelijk
+gewoon interne Navajo events zijn waarop een trigger kan worden gedefinieerd.
+
+##(Distributed) Shared Event Queue
+
+TODO Translate to English
+Een gescheiden event queue is van belang voor het in gebruik kunnen nemen van
+functionaliteit die via Navajo workflows is geïmplementeerd. Een gedeelde event queue
+is robuuster en consistenter dan de huidige gedistribueerde event queue via JGroups
+clustering.
+
+## Navajo Dependency Checker
+In a Navajo instance, scripts depend on resources, adapters and possibly other scripts. If one of these dependencies fails (or, better still, is about to fail) the Navajo runtime shouldn't try to run that script.
+
+As it is now, a non responsive database connector can bring down an entire server.
+
+Another application of a dependency checker would be as a development tool: This can show the developer on which scripts a certain change will have impact.
+
+## Extend authentication options
+For navajo we have a basic plain text username/password authentication, and the Sportlink system has a token based authentication mechanism. We should upgrade that to the Navajo core.
 
 ## Multi lingual scripts
 There is no language that is perfect for every task, and the same goes for Navajo scripting. We're used to using Tsl and NavaScript, and adapted it to suit our needs whenever it was necessary. But we should keep exploring other languages to use within Navajo. The structure of Navajo scripts and Java's support for domain specific languages it is feasible to easily plug in different (JVM-based) languages. 
 We've done some experiments, JRuby seems an interesting candidate. There is some code supporting it, but it isn't documented yet, and it isn't really pluggable.
+
+## Localization
+As TML messages contain descriptions, we should have a way to localize them for different languages. We have a DescriptionProvider interface, but a css based implementation might be better
 
 ## Improve the Navajo Tester
 The Navajo Tester has come a long way from its first iteration, and there is still a long way to go. The JSP version isn't too easy to maintain and have some problems integrating with OSGi, so in time we'd like to rewrite it, possibly using Tipi+Vaadin.
@@ -99,6 +135,14 @@ Drawbacks:
 
 An alternative approach would be to integrate with a version management system, such as Git or SVN. That might give the same advantages, but we'll have to choose wisely.
 
+Finally, if you deploy your applications as a single unit with infrequent changes, all this might be totally irrelevant.
 
+## Task driven applications
+
+TODO describe
+
+## Entity model
+
+## Tipi
 
 

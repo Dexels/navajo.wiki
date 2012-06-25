@@ -78,3 +78,27 @@ We want to avoid having a heavy specification that would slow down development t
 
 No concrete plans.
 
+## Navajo Repositories and deployment
+
+Right now, the navajo installation points at a folder on the local file system. We offer no infrastructure and few guidelines how to get it there. While this offers a lot of freedom, it has a few drawbacks:
+
+ - It can be tricky to push changes to multiple installations, for example in a clustered environment.
+ - Navajo isn't aware of what changes, it will only notice when it checks the file. This means that when a script is changed (and may contain a simple error that prevents it from running or even compiling) the Navajo instance won't know until it tries to run that script (at that point it will notice the timestamp and recompile).
+
+We're looking at a few possibilities:
+
+#### JCR (Java Content Repository) 
+JCR is a generic API to access tree shaped data, like a filesystem. It should be like JDBC for a filesystem. It has some powerful features over using a regular filesystem, for example:
+ - versioning (multiple versions of a node can coexist)
+ - locking (simultaneous access can be prevented)
+ - observation (a client can 'listen' to changes in a repository)
+
+Drawbacks:
+ - It is not widely used, and will introduce a dependency to some implementation, but it is as far as I know the only standard for Java in this area. There are two popular implementations: Apache Jackrabbit (and its spinoff Apache Sling) and Redhat/JBoss Modeshape.
+ - An abstraction layer is nice, and allows the back end to be pluggable, but it does carry a risk in the sense that it will *definitely* complicate the architecture, and *maybe* pay itself back in terms of pluggability.
+
+An alternative approach would be to integrate with a version management system, such as Git or SVN. That might give the same advantages, but we'll have to choose wisely.
+
+
+
+

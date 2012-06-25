@@ -4,6 +4,7 @@ This document will outline some of the issues and enhancements we are working on
 Some are very specific, some are vague and generic.
 
 ## Unify the Navajo and Tipi deployment model
+Navajo and Tipi applications aren't identical, but there is a lot of overlap, and we're aiming for as little differences as possible.
 
 ## QoS Monitoring
 
@@ -133,6 +134,7 @@ Drawbacks:
  - It is not widely used, and will introduce a dependency to some implementation, but it is as far as I know the only standard for Java in this area. There are two popular implementations: Apache Jackrabbit (and its spinoff Apache Sling) and Redhat/JBoss Modeshape.
  - An abstraction layer is nice, and allows the back end to be pluggable, but it does carry a risk in the sense that it will *definitely* complicate the architecture, and *maybe* pay itself back in terms of pluggability.
 
+#### Integrate with existing SCM systems
 An alternative approach would be to integrate with a version management system, such as Git or SVN. That might give the same advantages, but we'll have to choose wisely.
 
 Finally, if you deploy your applications as a single unit with infrequent changes, all this might be totally irrelevant.
@@ -141,8 +143,7 @@ Finally, if you deploy your applications as a single unit with infrequent change
 
 TODO describe
 
-## Entity model
+## Entity model (RDF)
 
-## Tipi
 
 

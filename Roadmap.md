@@ -30,3 +30,23 @@ Some other functions we'd like to do from the Navajo Tester (with some obvious o
  - View script statistics
  - See script history
  - User management
+
+## Clustering
+Clustering is tricky to get right, and right now we need quite some inside knowledge. Currently we use JGroups to spread events between cluster members. We'd like to make that more robust and easy to set up.
+
+Some technologies we're looking into:
+ - Hazelcast
+ - Apache Karaf Cellar
+
+## Improve scalability
+We can scale using clustering to handle many requests, but we are unable to handle request or response documents of arbitrary size. The TML handler doesn't stream the data (binaries are the exception, binaries get streamed to the filesystem, so large binaries shouldn't be a problem) so the maximum size of requests and responses are limited.
+
+Note that it simply isn't good practice to use webservices with extreme amounts of data in a single call. Apart from Navajo memory problems, the risk of connection problems grows too.
+
+Work in progress:
+ - Paginating databases. We can paginate large datasets using script inheritance.
+
+## Navajo Development Tools
+Most work is done on the XText based editors, local runs are much easier with the OSGi based runtime. We just need to finish the integration. Scheduled for this fall.
+
+Issue Dexels/Navajo#29

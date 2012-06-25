@@ -49,4 +49,32 @@ Work in progress:
 ## Navajo Development Tools
 Most work is done on the XText based editors, local runs are much easier with the OSGi based runtime. We just need to finish the integration. Scheduled for this fall.
 
-Issue Dexels/Navajo#29
+Issue [#29 here](https://github.com/Dexels/navajo/issues/29)
+
+## Improve accessibility of Navajo configuration
+The configuration is tricky, and it just requires too much expertise to get right. The 'server.xml' file is straightforward in itself, but it isn't as self-documenting as it should be.
+
+Currently, we're refactoring all the navajo configuration into OSGi/Metatype configuration. This is done for datasources, and the server.xml is next. For a pretty good primer on what OSGi metatype is, I recommend [this blog post](http://blog.osgi.org/2011/03/metatypes.html)
+
+Once we deprecate the non-OSGi version we can really refactor the configuration structure to whatever we want.
+
+## Navajo Script Testing
+We have a long-since deprecated testing framework called NavaTest, and it never really shone. We did learn from it, and the most important lesson is that testing needs to be easy and accessible, otherwise very few will have enough discipline to actually do it.
+
+We can use scripts to test other scripts, but NavaScript isn't really all that suited for that.
+
+## Navajo Sanity Checks
+Navajo was always designed to be dynamic and thus to receive many changes to the running system. This 
+We have come across serious errors that would have been very easy to detect if there was some 'sanity check' that can detect if the system is roughly in working order. For example, a CVS conflict in a script file is very easy to detect (it isn't even valid xml if that happens).
+
+We don't have concrete plans here yet.
+
+## Describing input/output signature of scripts
+We can't really describe what the input or output of a script looks like. We can (usually) extract quite a bit from TSL/Navascript (for example for the WSDL generator) but it isn't always enough.
+
+We want to avoid having a heavy specification that would slow down development too much, or has the risk of getting outdated without the developer noticing.
+
+- XSD-like syntax on top of TML based dom?
+
+No concrete plans.
+

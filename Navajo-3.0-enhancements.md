@@ -14,3 +14,5 @@ And some more open ended operations:
  - Reduce complexity by reducing exposed packages
 
 ## Improve Navajo introspection
+
+## JavaScript compiler (Mozilla Rhino)

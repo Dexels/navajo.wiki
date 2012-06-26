@@ -16,3 +16,13 @@ And some more open ended operations:
 ## Improve Navajo introspection
 
 ## JavaScript compiler (Mozilla Rhino)
+
+## All code moved to GitHub
+
+## Public issue manager at Git
+
+## All code builds with Maven + Eclipse Tycho
+
+## JDBC datasources now use Apache DBCP
+
+## All JDBC and MongoDb datasources now use the OSGi-based resource model

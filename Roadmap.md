@@ -23,6 +23,13 @@ Another application of a dependency checker would be as a development tool: This
 ## Extend authentication options
 For navajo we have a basic plain text username/password authentication, and the Sportlink system has a token based authentication mechanism. We should upgrade that to the Navajo core.
 
+## Compile navajo expression to Javascript
+Compiling the navajo expressions can have a few advantages. The obvious one would be performance, as the excursions from the Javascript compiler or interpreter to the Navajo Expression interpreter.
+
+The more important one for us would be that the compiler completely understands what functions and resources a script needs. This would help our dependency manager. 
+
+Without this, the script interpreter would run into 'surprise' dependencies, for example with a singlevalue query to a datasource.
+
 ## Multi lingual scripts
 There is no language that is perfect for every task, and the same goes for Navajo scripting. We're used to using Tsl and NavaScript, and adapted it to suit our needs whenever it was necessary, but we should keep exploring other languages to use within Navajo. The structure of Navajo scripts and Java's support for domain specific languages it is feasible to easily plug in different (JVM-based) languages. 
 We've done some experiments, JRuby seems an interesting candidate. There is some code supporting it, but it isn't documented yet, and it isn't really pluggable.

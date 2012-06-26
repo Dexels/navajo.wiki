@@ -1,7 +1,9 @@
 # Roadmap for Navajo Development
 
 This document will outline some of the issues and enhancements we are working on, plan to work on, or just thinking about. 
-Some are very specific, some are vague and generic.
+Some are very specific, some are vague.
+
+In no particular order: 
 
 ## Unify the Navajo and Tipi deployment model
 Navajo and Tipi applications aren't identical, but there is a lot of overlap, and we're aiming for as little differences as possible.

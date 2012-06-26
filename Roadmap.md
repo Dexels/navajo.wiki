@@ -7,26 +7,11 @@ Some are very specific, some are vague and generic.
 Navajo and Tipi applications aren't identical, but there is a lot of overlap, and we're aiming for as little differences as possible.
 
 ## QoS Monitoring
-
-TODO: Translate to English
-Voor iedere webservice dienen kengetallen te kunnen worden “geleerd” door het
-systeem. Deze kengetallen zijn bijv.: responsetijd, aantal aanroepen per tijdseenheid
-per gebruiker. Indien 1 van deze kengetallen voor een individuele webservice
-wordt overschreden dan een alert triggeren. Voor goede interne monitoring van
-webservices is het tevens van belang dat ook het “request moment” van een webservice
-wordt gelogd ipv alleen het “response moment” zoals nu het geval. Daarmee kunnen
-ook “vastgelopen” webservices worden gemonitord.
-Het moet ook mogelijk zijn om indien een monitoring alert optreedt dat er een
-willekeurige webservice kan worden aangeroepen. Monitoring alerts moeten feitelijk
-gewoon interne Navajo events zijn waarop een trigger kan worden gedefinieerd.
+For each web service the several peformance characteristics need to be learned by the Navajo runtime. For example, response time and request rate. If the system detects an large deviation from a web service's average performance characteristics, an alert can be triggered. For a proper monitoring it is mandatory that both the request- and the response events are logged. Both types of events should be 'monitored' by Navajo triggers. A Navajo triggers enables the complete work flow machinery of navajo. 
 
 ##(Distributed) Shared Event Queue
 
-TODO Translate to English
-Een gescheiden event queue is van belang voor het in gebruik kunnen nemen van
-functionaliteit die via Navajo workflows is geïmplementeerd. Een gedeelde event queue
-is robuuster en consistenter dan de huidige gedistribueerde event queue via JGroups
-clustering.
+A separate shared event queue runtime is important for the stability of the Navajo system. Such a shared event queue runtime can be implememted using e.g. the Hazelcast (http://http://www.hazelcast.com/) distributed shared map runtime. A Shared Event queue enables a loose coupling between web service calls and triggered workflows.
 
 ## Navajo Dependency Checker
 In a Navajo instance, scripts depend on resources, adapters and possibly other scripts. If one of these dependencies fails (or, better still, is about to fail) the Navajo runtime shouldn't try to run that script.
@@ -143,9 +128,8 @@ Finally, if you deploy your applications as a single unit with infrequent change
 
 ## Task driven applications
 
-TODO describe
+(see article published on http://www.sportlinkservices.com/images/stories/articles/tdsoa.pdf)
 
 ## Entity model (RDF)
 
-
-
+A semantic layer on top of existing web services could offer a huge opportunity for data-mining. An RDF annotation could be used inside web service responses. For each message and property such an RDF annotation can be added. Among other things it enables a normalization procedure for property names, i.e. different names for the same entity do not have to be a problem anymore using RDF meta-data.

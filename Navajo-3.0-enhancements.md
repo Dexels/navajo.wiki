@@ -1,6 +1,17 @@
+For more than a year we have been focusing on using more standards, so we can reuse more 3rd party code.
+
+ - Use OSGi for dependency management and OSGi Declarative Services for Dependency Management
+ - Use the Felix Webconsole for manage running Navajo instances
+ - Use Apache Database Connection Pool instead of our own pool
+ - Use OSGi bundles to replace our own classloaders.
+
+A second objective was to add more flexibility to the Navajo Deployments:
+ - Move away from the hard dependency on a Servlet container. 
+ - Add more and better extension points.
+
 ## Modularize Navajo
 
-In 2011 when working on the development tools of Navajo we realized that we had some problems regarding the modularization of Navajo. We decided to convert the codebase to use OSGi, as that is the most widely used.
+In 2011 when working on the development tools of Navajo we realized that we had some problems regarding the modularization of Navajo. We decided to convert the codebase to use OSGi, as that is the most widely used, even though it does have the reputation of being complex.
 
 For a quick introduction to OSGi, check [here](http://www.osgi.org/Technology/WhyOSGi)
 
@@ -14,6 +25,8 @@ And some more open ended operations:
  - Reduce complexity by reducing exposed packages
 
 ## Improve Navajo introspection
+
+## Simplify Navajo configuration
 
 ## JavaScript compiler (Mozilla Rhino)
 

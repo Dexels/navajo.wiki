@@ -13,12 +13,12 @@ For each web service the several peformance characteristics need to be learned b
 
 A separate shared event queue runtime is important for the stability of the Navajo system. Such a shared event queue runtime can be implememted using e.g. the Hazelcast (http://http://www.hazelcast.com/) distributed shared map runtime. A Shared Event queue enables a loose coupling between web service calls and triggered workflows.
 
-## Navajo Dependency Checker
+## Navajo Dependency Checker and Navajo Resources
 In a Navajo instance, scripts depend on resources, adapters and possibly other scripts. If one of these dependencies fails (or, better still, is about to fail) the Navajo runtime shouldn't try to run that script.
+A more structured definition of "resources" for Navajo. A database can be a resource, but also an external web services, a remote FTP site or a mail server. A more more formal definition of resources enables the detection of unavailable/misbehaving resources and associatively unavailable Navajo services.
+As it is now, a non responsive database connector can bring down an entire server, in the proposed solution it would only affect the dependent Navajo services.
 
-As it is now, a non responsive database connector can bring down an entire server.
-
-Another application of a dependency checker would be as a development tool: This can show the developer on which scripts a certain change will have impact.
+Another application of a dependency checker would be as a development tool: This can show the developer on which scripts a certain change will have impact. The more script re-use, the more need for such a dependency checker in the realm of development.
 
 ## Extend authentication options
 For navajo we have a basic plain text username/password authentication, and the Sportlink system has a token based authentication mechanism. We should upgrade that to the Navajo core.

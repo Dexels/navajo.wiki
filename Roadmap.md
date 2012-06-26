@@ -17,16 +17,19 @@ A separate shared event queue runtime is important for the stability of the Nava
 
 ## Navajo Dependency Checker and Navajo Resources
 In a Navajo instance, scripts depend on resources, adapters and possibly other scripts. If one of these dependencies fails (or, better still, is about to fail) the Navajo runtime shouldn't try to run that script.
-A more structured definition of "resources" for Navajo. A database can be a resource, but also an external web services, a remote FTP site or a mail server. A more more formal definition of resources enables the detection of unavailable/misbehaving resources and associatively unavailable Navajo services.
+A more structured definition of "resources" for Navajo. A database can be a resource, but also an external web service, a remote FTP site, a mail server, or even another Navajo server. 
+
+A more more formal definition of resources enables the detection of unavailable/misbehaving resources and associatively unavailable Navajo services.
+
 As it is now, a non responsive database connector can bring down an entire server, in the proposed solution it would only affect the dependent Navajo services.
 
 Another application of a dependency checker would be as a development tool: This can show the developer on which scripts a certain change will have impact. The more script re-use, the more need for such a dependency checker in the realm of development.
 
 ## Extend authentication options
-For navajo we have a basic plain text username/password authentication, and the Sportlink system has a token based authentication mechanism. We should upgrade that to the Navajo core.
+For navajo we have a basic plain text username/password authentication, and the Sportlink system has a token based authentication mechanism. We should add the token based authentication to the Navajo core.
 
 ## Compile navajo expression to Javascript
-Compiling the navajo expressions can have a few advantages. The obvious one would be performance, as the excursions from the Javascript compiler or interpreter to the Navajo Expression interpreter.
+Compiling the navajo expressions can have a few advantages. The obvious one would be performance, as many excursions from the Javascript compiler or interpreter to the Navajo Expression interpreter.
 
 The more important one for us would be that the compiler completely understands what functions and resources a script needs. This would help our dependency manager. 
 

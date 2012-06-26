@@ -1,7 +1,7 @@
-Functions
-Adapters
-Repositories
-Types (?)
-Components
-Connectors (=servlets)
-Responders
+ - Functions
+ - Adapters
+ - Repositories
+ - Components
+ - Connectors (=servlets)
+ - Responders
+

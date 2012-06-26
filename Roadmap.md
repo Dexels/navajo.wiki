@@ -39,11 +39,13 @@ Another application of a dependency checker would be as a development tool: This
 For navajo we have a basic plain text username/password authentication, and the Sportlink system has a token based authentication mechanism. We should upgrade that to the Navajo core.
 
 ## Multi lingual scripts
-There is no language that is perfect for every task, and the same goes for Navajo scripting. We're used to using Tsl and NavaScript, and adapted it to suit our needs whenever it was necessary. But we should keep exploring other languages to use within Navajo. The structure of Navajo scripts and Java's support for domain specific languages it is feasible to easily plug in different (JVM-based) languages. 
+There is no language that is perfect for every task, and the same goes for Navajo scripting. We're used to using Tsl and NavaScript, and adapted it to suit our needs whenever it was necessary, but we should keep exploring other languages to use within Navajo. The structure of Navajo scripts and Java's support for domain specific languages it is feasible to easily plug in different (JVM-based) languages. 
 We've done some experiments, JRuby seems an interesting candidate. There is some code supporting it, but it isn't documented yet, and it isn't really pluggable.
 
+We're interested in what languages you'd want to use, and what the interface with the system would look like. If you have ideas or questions comment on this [issue](https://github.com/Dexels/navajo/issues/30)
+
 ## Localization
-As TML messages contain descriptions, we should have a way to localize them for different languages. We have a DescriptionProvider interface, but a css based implementation might be better
+As TML messages contain descriptions, we should have a way to localize them for different languages. We have a DescriptionProvider interface, but a css based implementation might be better.
 
 ## Improve the Navajo Tester
 The Navajo Tester has come a long way from its first iteration, and there is still a long way to go. The JSP version isn't too easy to maintain and have some problems integrating with OSGi, so in time we'd like to rewrite it, possibly using Tipi+Vaadin.

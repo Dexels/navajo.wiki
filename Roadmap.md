@@ -44,6 +44,10 @@ We're interested in what languages you'd want to use, and what the interface wit
 ## Localization
 As TML messages contain descriptions, we should have a way to localize them for different languages. We have a DescriptionProvider interface, but a css based implementation might be better.
 
+## Mapping Navajo contexts onto paths
+Right now this is done by a file navajo.properties in the home of the current user (or tipi.properties, in the case of tipi).
+This is a bit crude, and perhaps unpractical in some situations. We should talk about what would work better.
+
 ## Improve the Navajo Tester
 The Navajo Tester has come a long way from its first iteration, and there is still a long way to go. The JSP version isn't too easy to maintain and have some problems integrating with OSGi, so in time we'd like to rewrite it, possibly using Tipi+Vaadin.
 

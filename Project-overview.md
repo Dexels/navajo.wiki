@@ -17,4 +17,6 @@ Tipi App development tools, along with the Tipi App Store (will be deprecated)
 ### optional
 Miscellaneous (server-side) components 
 
+### example
+Very simple example projects to show how to make your own Navajo extensions
   

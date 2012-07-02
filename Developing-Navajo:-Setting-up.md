@@ -9,11 +9,8 @@ As any open source project, we welcome community input. Here's how.
 ## Get Eclipse
 
 I recommend using a fresh eclipse edition.
-For example the Modeling tools version:
 
-[http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2](http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/indigosr2)
-
-You can also try a new Eclipse 4.2 distribution, the release will be the end of June 2012, but in the current version I did have some problems (with the Github Mylyn plugin), so I'd say wait until at least these plugins work. I'll mention it here these problems are fixed.
+You can try a new Eclipse 4.2 distribution (as of June '12), as far as I know, it works fine.
 
 Unpack and start eclipse, use a new workspace (sharing workspaces between possibly different versions of Eclipse isn't a good idea).
 

@@ -14,3 +14,7 @@ Navajo for developers:
 [[Developing Navajo: Developing your own extensions]]
 
 [[Roadmap]]
+
+Tipi for users:
+
+[[Developing and running a Tipi Vaadin application]]

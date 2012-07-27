@@ -23,8 +23,7 @@ We'll need the following plugins:
  - Github Mylyn connector
  - Install m2e (Maven integration for Eclipse)
  - Restart.
-
-I've had some weird error from m2e. I didn't really go into it, as both Maven and Ecl
+ - Install the m2e-tycho configurator from the m2e catalog which helps map the maven-bundle-plugin lifecycle to the Eclipse build cycle: Preferences->Maven->Discovery->Open Catalog ... and search for tycho
 
 ## Setting up the Workspace
 
@@ -71,4 +70,3 @@ In the Task repositories view:
  - Say test to 'add query'. Add a name, perhaps a filter.
 
 Now if you look in your 'Task List' (I think it's visible by default, otherwise Window -> Show View -> Task List), you'll see your query with any matching issues.
-

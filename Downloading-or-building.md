@@ -1,7 +1,7 @@
 ## Downloading binaries
 
  - Latest [Navajo Enterprise Non-OSGi Edition (2.9.2)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.2/com.dexels.navajo.enterprise.war-2.9.2.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.9.1)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.2/com.dexels.navajo.server.deploy-2.9.2.war)
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.9.2)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.2/com.dexels.navajo.server.deploy-2.9.2.war)
 
 
 ## Repositories

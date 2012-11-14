@@ -5,7 +5,7 @@
  - Latest [Navajo OpenSource Non-OSGi Edition (2.9.25)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.25/com.dexels.navajo.server.deploy-2.9.25.war)
 
 ### Tipi 
- - Latest [Tipi Vaadin war file (1.0.4)](https://source.dexels.com/nexus/content/repositories/navajo/com/dexels/navajo/com.dexels.navajo.tipi.vaadin.war.deploy/1.0.4/com.dexels.navajo.tipi.vaadin.war.deploy-1.0.4.war)
+ - Latest [Tipi Vaadin war file (1.0.5)](https://source.dexels.com/nexus/content/repositories/navajo/com/dexels/navajo/com.dexels.navajo.tipi.vaadin.war.deploy/1.0.5/com.dexels.navajo.tipi.vaadin.war.deploy-1.0.5.war)
 
 ## Repositories
 

@@ -1,8 +1,8 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.9.26)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.26/com.dexels.navajo.enterprise.war-2.9.26.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.9.26)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.26/com.dexels.navajo.server.deploy-2.9.26.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.9.27)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.27/com.dexels.navajo.enterprise.war-2.9.27.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.9.27)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.27/com.dexels.navajo.server.deploy-2.9.27.war)
 
 ### Tipi 
  - Latest [Tipi Vaadin war file (1.0.5)](https://source.dexels.com/nexus/content/repositories/navajo/com/dexels/navajo/com.dexels.navajo.tipi.vaadin.war.deploy/1.0.5/com.dexels.navajo.tipi.vaadin.war.deploy-1.0.5.war)

@@ -4,8 +4,8 @@
  - Latest [Navajo Enterprise Non-OSGi Edition (2.9.31)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.31/com.dexels.navajo.enterprise.war-2.9.31.war )
  - Latest [Navajo OpenSource Non-OSGi Edition (2.9.31)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.31/com.dexels.navajo.server.deploy-2.9.31.war)
 
-### Navajo (sportlink edition) (2.9.32_sportlink) (= no slf4j)
-(https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.32_sportlink/com.dexels.navajo.enterprise.war-2.9.32_sportlink.war )
+### Navajo (sportlink edition) (= no slf4j)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.9.32_sportlink)] (https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.32_sportlink/com.dexels.navajo.enterprise.war-2.9.32_sportlink.war )
  - Latest [Navajo OpenSource Non-OSGi Edition (2.9.32_sportlink)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.32_sportlink/com.dexels.navajo.server.deploy-2.9.32_sportlink.war)
 
 ### Tipi 

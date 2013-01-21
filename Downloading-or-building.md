@@ -1,15 +1,16 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.9.36)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.36/com.dexels.navajo.enterprise.war-2.9.36.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.9.36)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.36/com.dexels.navajo.server.deploy-2.9.36.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.9.37)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.37/com.dexels.navajo.enterprise.war-2.9.37.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.9.37)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.37/com.dexels.navajo.server.deploy-2.9.37.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.9.36_sportlink)] (https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.36_sportlink/com.dexels.navajo.enterprise.war-2.9.36_sportlink.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.9.36_sportlink)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.36_sportlink/com.dexels.navajo.server.deploy-2.9.36_sportlink.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.9.37_sportlink)] (https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.9.37_sportlink/com.dexels.navajo.enterprise.war-2.9.37_sportlink.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.9.37_sportlink)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.9.37_sportlink/com.dexels.navajo.server.deploy-2.9.37_sportlink.war)
 
 ### Release notes:
-
+ 
+ - 2.9.37 (21/1) Re-deployed version with new Navajo functions
  - 2.9.36 Update in MongoDb
  - 2.9.35 Fix problem with signing conflicts jzlib <-> smackx 
  - 2.9.34 Fix in implentation of Round function

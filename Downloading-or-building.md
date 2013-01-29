@@ -11,10 +11,10 @@
 ### Release notes:
  
  - 2.9.38 
-    MailMap supports attachment disposition. 
-    SQLMap: Legacy mode is now detected properly
-    SQLMap: Streamable result sets
-    NavajoGroupAdapter: New parallel navajo map
+  - MailMap supports attachment disposition. 
+  - SQLMap: Legacy mode is now detected properly
+  - SQLMap: Streamable result sets
+  - NavajoGroupAdapter: New parallel navajo map
  - 2.9.37.1 Hot-fix for enterprise synchronization
  - 2.9.37 (21/1) Re-deployed version with new Navajo functions
  - 2.9.36 Update in MongoDb

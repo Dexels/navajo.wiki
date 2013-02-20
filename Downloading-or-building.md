@@ -10,6 +10,7 @@
 
 ### Release notes:
  
+ - 2.10.2 Update adapters (attachment, PAIN)
  - 2.9.40
   - Fix build problem in 2.9.39
  - 2.9.39

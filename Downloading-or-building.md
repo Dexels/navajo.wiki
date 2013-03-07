@@ -36,16 +36,6 @@
  - 2.9.35 Fix problem with signing conflicts jzlib <-> smackx 
  - 2.9.34 Fix in implentation of Round function
 
-### Navajo UNSTABLE (NON- OSGi)
-
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.1)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.1/com.dexels.navajo.enterprise.war-2.10.1.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.1)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.1/com.dexels.navajo.server.deploy-2.10.1.war)
-
-### Navajo UNSTABLE (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.1)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.1_sportlink/com.dexels.navajo.enterprise.war-2.10.1_sportlink.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.1)](https://source.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.1_sportlink/com.dexels.navajo.server.deploy-2.10.1_sportlink.war)
-
-
 ### Tipi 
  - Latest [Tipi Vaadin war file (1.0.5)](https://source.dexels.com/nexus/content/repositories/navajo/com/dexels/navajo/com.dexels.navajo.tipi.vaadin.war.deploy/1.0.5/com.dexels.navajo.tipi.vaadin.war.deploy-1.0.5.war)
 

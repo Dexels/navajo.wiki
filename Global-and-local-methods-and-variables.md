@@ -27,6 +27,7 @@ Local methods are saved at the first component implementing ScopeLimit up the co
 >     </d.window>
 
 Because local methods are saved at a component, they are lost when the component is disposed.
+
 Names of local methods are supposed to be unique per ScopeLimited component. However, no exception is thrown, the definition is just overwritten.
 
 ## Executing global and local methods
@@ -48,16 +49,22 @@ RootComponent does two things:
 If rootComponent is not specified, the component of the executing event is taken as basis.
 
 You use the same method to execute global methods. Note however that without a specific rootComponent, the base component is actually {component://}, ie the parent of init.
+
 When trying to find the local or global method to execute, if a local method is found with the gaven name, it takes precedence.
+
 If failing to find a local or global method, it will log a warning and do nothing.
 
 
 ## Local variables
 
 We already have a mechanism in place to save global variables. The disadvantage here is that this list is never cleaned up and there is a risk of using a name that is already in use.
+
 Hence the implementation of local variables.
+
 When defined, local variables are saved at the same component that a local method would've been saved at, ie a ScopeLimited component (window, dialog, frame, screen).
+
 Local variables are also lost if the component containing the variable is disposed.
+
 Say we have the following definitions at personWindow & personInsertWindow:
 >     <d.window name="personWindow">
 >     	<localmethod name="TestLPM">
@@ -87,6 +94,7 @@ Say we have the following definitions at personWindow & personInsertWindow:
 >     </d.window>
 
 This will give different output depending on the status of personInsertWindow & personWindow.
+
 Case 1: personWindow is not instantiated, and personInsertWindow is being instantiated (the --- I added myself):
 > TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
 > TipiDebugOutput - ******** DEBUG *********

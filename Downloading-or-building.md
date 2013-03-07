@@ -1,15 +1,25 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.2)](https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.2/com.dexels.navajo.enterprise.war-2.10.2.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.2)](https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.2/com.dexels.navajo.server.deploy-2.10.2.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.4)](https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.4/com.dexels.navajo.enterprise.war-2.10.4.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.4)](https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.4/com.dexels.navajo.server.deploy-2.10.4.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.2_sportlink)] (https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.2_sportlink/com.dexels.navajo.enterprise.war-2.10.2_sportlink.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.2_sportlink)](https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.2_sportlink/com.dexels.navajo.server.deploy-2.10.2_sportlink.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.4_sportlink)] (https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.4_sportlink/com.dexels.navajo.enterprise.war-2.10.4_sportlink.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.4_sportlink)](https://repo.dexels.com/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.4_sportlink/com.dexels.navajo.server.deploy-2.10.4_sportlink.war)
 
 ### Release notes:
  
+ - 2.10.4 
+    - Hazelcast implementation of TribeManager
+    - Hazelcast implementation of SharedStoreInterface
+    - Removed JGroups implementations
+    - XML se-/deserialization of Workflow instances
+    - Lucene updated to 3.6
+    - Fixed Navajo Asyncstore thread
+    - Navajo Mongo supports multiple replica set hosts
+    - Dump Navajo request before validations block
+   
  - 2.10.2 Update adapters (attachment, PAIN)
  - 2.9.40
   - Fix build problem in 2.9.39

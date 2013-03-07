@@ -96,31 +96,34 @@ Say we have the following definitions at personWindow & personInsertWindow:
 This will give different output depending on the status of personInsertWindow & personWindow.
 
 Case 1: personWindow is not instantiated, and personInsertWindow is being instantiated (the --- I added myself):
-     TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam <
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - TipiExecuteMethod: Cannot find local nor global method with name TestLPM 
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - Exec method TestLM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethod<
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam MarteTestPersonInsertWindowLocal<
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - TipiExecuteMethod: Cannot find local nor global method with name  TestLPM
+
+	TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
+	TipiDebugOutput - ******** DEBUG *********
+	TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam <
+	TipiDebugOutput - TYPE: >string<
+	TipiDebugOutput - ******** END *********
+	-----------------------------------------------------------------------------------------------------
+	TipiExecuteMethod - TipiExecuteMethod: Cannot find local nor global method with name TestLPM
+	-----------------------------------------------------------------------------------------------------
+	TipiExecuteMethod - Exec method TestLM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
+	TipiDebugOutput - ******** DEBUG *********
+	TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethod<
+	TipiDebugOutput - TYPE: >string<
+	TipiDebugOutput - ******** END *********
+	-----------------------------------------------------------------------------------------------------
+	TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
+	TipiDebugOutput - ******** DEBUG *********
+	TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam MarteTestPersonInsertWindowLocal<
+	TipiDebugOutput - TYPE: >string<
+	TipiDebugOutput - ******** END *********
+	-----------------------------------------------------------------------------------------------------
+	TipiExecuteMethod - TipiExecuteMethod: Cannot find local nor global method with name  TestLPM
+
 
 As you can see, the second and fifth method calls who are looking in personWindow (rootComponent) haven't found the method. The third method call sets a local variable and the fourth call succesfully finds this value.
 
-Case 2: personWindow has been instantiated, and personInsertWindow is being instantiated
+Case 2: personWindow has been instantiated, and personInsertWindow is being instantiated 
+ 
      TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
      TipiDebugOutput - ******** DEBUG *********
      TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam <

@@ -1,12 +1,12 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.5)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.5/com.dexels.navajo.enterprise.war-2.10.5.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.5)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.5/com.dexels.navajo.server.deploy-2.10.5.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.6/com.dexels.navajo.enterprise.war-2.10.6.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.6/com.dexels.navajo.server.deploy-2.10.6.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.5_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.5_sportlink/com.dexels.navajo.enterprise.war-2.10.5_sportlink.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.5_sportlink)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.5_sportlink/com.dexels.navajo.server.deploy-2.10.5_sportlink.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.6_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.6_sportlink/com.dexels.navajo.enterprise.war-2.10.6_sportlink.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.6_sportlink)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.6_sportlink/com.dexels.navajo.server.deploy-2.10.6_sportlink.war)
 
 ### Release notes:
  

@@ -4,27 +4,28 @@
 Local and global methods are defined as children of any component element and consist of any list of actions (similar to block).
 Global methods are saved globally and need to have a unique name (otherwise an exception is thrown). Note that the component defining the global method needs to have been instantiated to have access to the global method.
 
-Local methods are saved at the first component implementing `ScopeLimit` up the component tree. Currently, `ScopeLimit` is implemented by windows, dialogs, frames & screens. In order words, the following two definitions of localmethods are equivalent, both are saved at the personInsertWindow:
-     <d.window name="personInsertWindow">
-     	<localmethod name="TestLocalPersonWindowMethod">
- 			<debug value="'Executing TestLocalPersonWindowMethod'"/>
-     	</localmethod>
-         <l.verticalbox>
-             <!-- Hidden message labels -->
-             <c.label id="messageOptionInsertKernelMember" />
-         </l.verticalbox>
-     </d.window>
+Local methods are saved at the first component implementing `ScopeLimit` up the component tree. Currently, `ScopeLimit` is implemented by windows, dialogs, frames & screens. Compare the following definition:
+>      <d.window name="personInsertWindow">
+>      	<localmethod name="TestLocalPersonWindowMethod">
+>  			<debug value="'Executing TestLocalPersonWindowMethod'"/>
+>      	</localmethod>
+>          <l.verticalbox>
+>              <c.label id="messageOptionInsertKernelMember" />
+>          </l.verticalbox>
+>      </d.window>
 
-     <d.window name="personInsertWindow">
-         <l.verticalbox>
-             <!-- Hidden message labels -->
-             <c.label id="messageOptionInsertKernelMember" >
- 		    	<localmethod name="TestLocalPersonWindowMethod">
- 				<debug value="'Executing TestLocalPersonWindowMethod'"/>
-     			</localmethod>
-             </c.label>
-         </l.verticalbox>
-     </d.window>
+to this definition:
+>      <d.window name="personInsertWindow">
+>          <l.verticalbox>
+>              <c.label id="messageOptionInsertKernelMember" >
+>  		    	<localmethod name="TestLocalPersonWindowMethod">
+>  				<debug value="'Executing TestLocalPersonWindowMethod'"/>
+>      			</localmethod>
+>              </c.label>
+>          </l.verticalbox>
+>      </d.window>
+
+These two definitions are equivalent, in both cases the localmethod will be saved at the personInsertWindow component.
 
 Because local methods are saved at a component, they are lost when the component is disposed.
 
@@ -32,15 +33,15 @@ Names of local methods are supposed to be unique per ScopeLimited component. How
 
 ## Executing global and local methods
 Calling methods is done with the executeMethod action, like this:
-     <d.window name="personInsertWindow">
-     	<localmethod name="TestLocalPersonWindowMethod">
- 			<debug value="'Executing TestLocalPersonWindowMethod'"/>
-     	</localmethod>
-         <onInstantiate>
-             <executeMethod name="'TestLocalPersonWindowMethod'"/>
-             <executeMethod name="'TestLocalPersonWindowMethod'" rootComponent="{component://init/desktop/personWindow}"/>
-         </onInstantiate>
-     </d.window>
+>      <d.window name="personInsertWindow">
+>      	<localmethod name="TestLocalPersonWindowMethod">
+>  			<debug value="'Executing TestLocalPersonWindowMethod'"/>
+>      	</localmethod>
+>          <onInstantiate>
+>              <executeMethod name="'TestLocalPersonWindowMethod'"/>
+>              <executeMethod name="'TestLocalPersonWindowMethod'" rootComponent="{component://init/desktop/personWindow}"/>
+>          </onInstantiate>
+>      </d.window>
 
 The first call with find the method and execute it. The second call will actually not find the method. This is because of the extra parameter rootComponent passed along.
 RootComponent does two things:
@@ -66,32 +67,32 @@ When defined, local variables are saved at the same component that a local metho
 Local variables are also lost if the component containing the variable is disposed.
 
 Say we have the following definitions at personWindow & personInsertWindow:
-     <d.window name="personWindow">
-     	<localmethod name="TestLPM">
- 			<debug value="'Executing TestLocalPersonInsertWindowMethodWithParam ' + {local:/MarteTest}"/>
-     	</localmethod>
-         <onInstantiate>
- 			<setValue to="{localref:/MarteTest}" from="'MarteTestPersonWindow'"/>
-         </onInstantiate>
-     </d.window>
+>      <d.window name="personWindow">
+>      	<localmethod name="TestLPM">
+>  			<debug value="'Executing TestLocalPersonInsertWindowMethodWithParam ' + {local:/MarteTest}"/>
+>      	</localmethod>
+>          <onInstantiate>
+>  			<setValue to="{localref:/MarteTest}" from="'MarteTestPersonWindow'"/>
+>          </onInstantiate>
+>      </d.window>
 
 
-     <d.window name="personInsertWindow">
-     	<localmethod name="TestLM">
-			<debug value="'Executing TestLocalPersonWindowMethod'"/>
- 			<setValue to="{localref:/MarteTest}" from="'MarteTestPersonInsertWindowLocal'"/>
-     	</localmethod>
-     	<localmethod name="TestLPM">
- 			<debug value="'Executing TestLocalPersonWindowMethodWithParam ' + {local:/MarteTest}"/>
-     	</localmethod>
-         <onInstantiate>
-             <executeMethod name="'TestLPM'"/>
-             <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
-             <executeMethod name="'TestLM'"/>
-             <executeMethod name="'TestLPM'"/>
-             <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
-         </onInstantiate>
-     </d.window>
+>      <d.window name="personInsertWindow">
+>      	<localmethod name="TestLM">
+> 			<debug value="'Executing TestLocalPersonWindowMethod'"/>
+>  			<setValue to="{localref:/MarteTest}" from="'MarteTestPersonInsertWindowLocal'"/>
+>      	</localmethod>
+>      	<localmethod name="TestLPM">
+>  			<debug value="'Executing TestLocalPersonWindowMethodWithParam ' + {local:/MarteTest}"/>
+>      	</localmethod>
+>          <onInstantiate>
+>              <executeMethod name="'TestLPM'"/>
+>              <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
+>              <executeMethod name="'TestLM'"/>
+>              <executeMethod name="'TestLPM'"/>
+>              <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
+>          </onInstantiate>
+>      </d.window>
 
 This will give different output depending on the status of personInsertWindow & personWindow.
 

@@ -1,15 +1,21 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.6/com.dexels.navajo.enterprise.war-2.10.6.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.6/com.dexels.navajo.server.deploy-2.10.6.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.7)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.7/com.dexels.navajo.enterprise.war-2.10.7.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.7)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.7/com.dexels.navajo.server.deploy-2.10.7.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.6_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.6_sportlink/com.dexels.navajo.enterprise.war-2.10.6_sportlink.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.6_sportlink)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.6_sportlink/com.dexels.navajo.server.deploy-2.10.6_sportlink.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.7_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.7_sportlink/com.dexels.navajo.enterprise.war-2.10.7_sportlink.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.7_sportlink)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.7_sportlink/com.dexels.navajo.server.deploy-2.10.7_sportlink.war)
 
 ### Release notes:
  
+ - 2.10.7
+    - Refactored Grus SQL Connection Broker.
+    - Navajo Database Trigger are now based on Tribal Topic. Supporting multiple triggers on the same table using only 1 event on the database side. Also Navajo Database Triggers are now resilient to Navajo instance restarts.
+    - Navajo Map to external Navajo servers is now based on Async Jetty HTTP client
+    - Added support for publish/subscribe (Topic) in TribeManager. Implemented for Hazelcast TribeManager.
+    - Added MongoDB/GridFS implementation for SharedStore Interface.
  - 2.10.4 
     - Hazelcast implementation of TribeManager
     - Hazelcast implementation of SharedStoreInterface

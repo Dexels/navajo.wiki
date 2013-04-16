@@ -7,6 +7,8 @@ Navajo for users:
 
 [[Downloading or building]]
 
+[[Retrieving binaries using Maven]]
+
 Navajo for developers:
 
 [[Developing Navajo: Setting up]]

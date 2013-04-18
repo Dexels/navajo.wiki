@@ -22,3 +22,5 @@ Tipi for users:
 [[Developing and running a Tipi Vaadin application]]
 
 [[Global and local methods and variables]]
+
+[[Applying css and css parser]]

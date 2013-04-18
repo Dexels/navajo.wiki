@@ -129,35 +129,35 @@ As you can see, the second and fifth method calls who are looking in personWindo
 
 Case 2: personWindow has been instantiated, and personInsertWindow is being instantiated 
 ```
-     TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam <
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - Exec method TestLPM, rootComponent personWindow/tipi://init/desktop/personWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonInsertWindowMethodWithParam MarteTestPersonWindow<
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - Exec method TestLM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethod<
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam MarteTestPersonInsertWindowLocal<
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
-     -----------------------------------------------------------------------------------------------------
-     TipiExecuteMethod - Exec method TestLPM, rootComponent personWindow/tipi://init/desktop/personWindow
-     TipiDebugOutput - ******** DEBUG *********
-     TipiDebugOutput - VALUE: >Executing TestLocalPersonInsertWindowMethodWithParam MarteTestPersonWindow<
-     TipiDebugOutput - TYPE: >string<
-     TipiDebugOutput - ******** END *********
+TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
+TipiDebugOutput - ******** DEBUG *********
+TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam <
+TipiDebugOutput - TYPE: >string<
+TipiDebugOutput - ******** END *********
+-----------------------------------------------------------------------------------------------------
+TipiExecuteMethod - Exec method TestLPM, rootComponent personWindow/tipi://init/desktop/personWindow
+TipiDebugOutput - ******** DEBUG *********
+TipiDebugOutput - VALUE: >Executing TestLocalPersonInsertWindowMethodWithParam MarteTestPersonWindow<
+TipiDebugOutput - TYPE: >string<
+TipiDebugOutput - ******** END *********
+-----------------------------------------------------------------------------------------------------
+TipiExecuteMethod - Exec method TestLM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
+TipiDebugOutput - ******** DEBUG *********
+TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethod<
+TipiDebugOutput - TYPE: >string<
+TipiDebugOutput - ******** END *********
+-----------------------------------------------------------------------------------------------------
+TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
+TipiDebugOutput - ******** DEBUG *********
+TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam MarteTestPersonInsertWindowLocal<
+TipiDebugOutput - TYPE: >string<
+TipiDebugOutput - ******** END *********
+-----------------------------------------------------------------------------------------------------
+TipiExecuteMethod - Exec method TestLPM, rootComponent personWindow/tipi://init/desktop/personWindow
+TipiDebugOutput - ******** DEBUG *********
+TipiDebugOutput - VALUE: >Executing TestLocalPersonInsertWindowMethodWithParam MarteTestPersonWindow<
+TipiDebugOutput - TYPE: >string<
+TipiDebugOutput - ******** END *********
 ```
 As you can see, the second and fifth method calls have now succesfully found the localMethod definition from the personWindow, and are also finding the local variable which was set at the instantiation of the personWindow.
 The first, third and fourth method calls still behave the same as if the personWindow wouldn't have been there.

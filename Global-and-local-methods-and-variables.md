@@ -5,26 +5,28 @@ Local and global methods are defined as children of any component element and co
 Global methods are saved globally and need to have a unique name (otherwise an exception is thrown). Note that the component defining the global method needs to have been instantiated to have access to the global method.
 
 Local methods are saved at the first component implementing `ScopeLimit` up the component tree. Currently, `ScopeLimit` is implemented by windows, dialogs, frames & screens. Compare the following definition:
->      <d.window name="personInsertWindow">
->      	<localmethod name="TestLocalPersonWindowMethod">
->  			<debug value="'Executing TestLocalPersonWindowMethod'"/>
->      	</localmethod>
->          <l.verticalbox>
->              <c.label id="messageOptionInsertKernelMember" />
->          </l.verticalbox>
->      </d.window>
-
+```XML
+     <d.window name="personInsertWindow">
+     	<localmethod name="TestLocalPersonWindowMethod">
+	    <debug value="'Executing TestLocalPersonWindowMethod'"/>
+      	</localmethod>
+        <l.verticalbox>
+            <c.label id="messageOptionInsertKernelMember" />
+        </l.verticalbox>
+    </d.window>
+```
 to this definition:
->      <d.window name="personInsertWindow">
->          <l.verticalbox>
->              <c.label id="messageOptionInsertKernelMember" >
->  		    	<localmethod name="TestLocalPersonWindowMethod">
->  				<debug value="'Executing TestLocalPersonWindowMethod'"/>
->      			</localmethod>
->              </c.label>
->          </l.verticalbox>
->      </d.window>
-
+```XML
+     <d.window name="personInsertWindow">
+         <l.verticalbox>
+             <c.label id="messageOptionInsertKernelMember" >
+	    	<localmethod name="TestLocalPersonWindowMethod">
+			<debug value="'Executing TestLocalPersonWindowMethod'"/>
+		</localmethod>
+            </c.label>
+         </l.verticalbox>
+     </d.window>
+```
 These two definitions are equivalent, in both cases the localmethod will be saved at the personInsertWindow component.
 
 Because local methods are saved at a component, they are lost when the component is disposed.
@@ -33,16 +35,17 @@ Names of local methods are supposed to be unique per ScopeLimited component. How
 
 ## Executing global and local methods
 Calling methods is done with the executeMethod action, like this:
->      <d.window name="personInsertWindow">
->      	<localmethod name="TestLocalPersonWindowMethod">
->  			<debug value="'Executing TestLocalPersonWindowMethod'"/>
->      	</localmethod>
->          <onInstantiate>
->              <executeMethod name="'TestLocalPersonWindowMethod'"/>
->              <executeMethod name="'TestLocalPersonWindowMethod'" rootComponent="{component://init/desktop/personWindow}"/>
->          </onInstantiate>
->      </d.window>
-
+```XML
+     <d.window name="personInsertWindow">
+     	<localmethod name="TestLocalPersonWindowMethod">
+             <debug value="'Executing TestLocalPersonWindowMethod'"/>
+     	</localmethod>
+        <onInstantiate>
+             <executeMethod name="'TestLocalPersonWindowMethod'"/>
+             <executeMethod name="'TestLocalPersonWindowMethod'" rootComponent="{component://init/desktop/personWindow}"/>
+        </onInstantiate>
+     </d.window>
+```
 The first call with find the method and execute it. The second call will actually not find the method. This is because of the extra parameter rootComponent passed along.
 RootComponent does two things:
 * Changes the rootComponent used when trying to find the localmethod.
@@ -67,37 +70,38 @@ When defined, local variables are saved at the same component that a local metho
 Local variables are also lost if the component containing the variable is disposed.
 
 Say we have the following definitions at personWindow & personInsertWindow:
->      <d.window name="personWindow">
->      	<localmethod name="TestLPM">
->  			<debug value="'Executing TestLocalPersonInsertWindowMethodWithParam ' + {local:/MarteTest}"/>
->      	</localmethod>
->          <onInstantiate>
->  			<setValue to="{localref:/MarteTest}" from="'MarteTestPersonWindow'"/>
->          </onInstantiate>
->      </d.window>
-
-
->      <d.window name="personInsertWindow">
->      	<localmethod name="TestLM">
-> 			<debug value="'Executing TestLocalPersonWindowMethod'"/>
->  			<setValue to="{localref:/MarteTest}" from="'MarteTestPersonInsertWindowLocal'"/>
->      	</localmethod>
->      	<localmethod name="TestLPM">
->  			<debug value="'Executing TestLocalPersonWindowMethodWithParam ' + {local:/MarteTest}"/>
->      	</localmethod>
->          <onInstantiate>
->              <executeMethod name="'TestLPM'"/>
->              <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
->              <executeMethod name="'TestLM'"/>
->              <executeMethod name="'TestLPM'"/>
->              <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
->          </onInstantiate>
->      </d.window>
-
+```XML
+    <d.window name="personWindow">
+     	<localmethod name="TestLPM">
+		<debug value="'Executing TestLocalPersonInsertWindowMethodWithParam ' + {local:/MarteTest}"/>
+    	</localmethod>
+        <onInstantiate>
+		<setValue to="{localref:/MarteTest}" from="'MarteTestPersonWindow'"/>
+        </onInstantiate>
+    </d.window>
+```
+```XML
+    <d.window name="personInsertWindow">
+     	<localmethod name="TestLM">
+	    <debug value="'Executing TestLocalPersonWindowMethod'"/>
+	    <setValue to="{localref:/MarteTest}" from="'MarteTestPersonInsertWindowLocal'"/>
+     	</localmethod>
+     	<localmethod name="TestLPM">
+	    <debug value="'Executing TestLocalPersonWindowMethodWithParam ' + {local:/MarteTest}"/>
+     	</localmethod>
+        <onInstantiate>
+            <executeMethod name="'TestLPM'"/>
+            <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
+            <executeMethod name="'TestLM'"/>
+            <executeMethod name="'TestLPM'"/>
+            <executeMethod name="'TestLPM'" rootComponent="{component://init/desktop/personWindow}"/>
+        </onInstantiate>
+    </d.window>
+```
 This will give different output depending on the status of personInsertWindow & personWindow.
 
 Case 1: personWindow is not instantiated, and personInsertWindow is being instantiated (the --- I added myself):
-
+```
 	TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
 	TipiDebugOutput - ******** DEBUG *********
 	TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam <
@@ -119,12 +123,12 @@ Case 1: personWindow is not instantiated, and personInsertWindow is being instan
 	TipiDebugOutput - ******** END *********
 	-----------------------------------------------------------------------------------------------------
 	TipiExecuteMethod - TipiExecuteMethod: Cannot find local nor global method with name  TestLPM
-
+```
 
 As you can see, the second and fifth method calls who are looking in personWindow (rootComponent) haven't found the method. The third method call sets a local variable and the fourth call succesfully finds this value.
 
 Case 2: personWindow has been instantiated, and personInsertWindow is being instantiated 
- 
+```
      TipiExecuteMethod - Exec method TestLPM, rootComponent personInsertWindow/tipi://init/desktop/personInsertWindow
      TipiDebugOutput - ******** DEBUG *********
      TipiDebugOutput - VALUE: >Executing TestLocalPersonWindowMethodWithParam <
@@ -154,6 +158,6 @@ Case 2: personWindow has been instantiated, and personInsertWindow is being inst
      TipiDebugOutput - VALUE: >Executing TestLocalPersonInsertWindowMethodWithParam MarteTestPersonWindow<
      TipiDebugOutput - TYPE: >string<
      TipiDebugOutput - ******** END *********
-
+```
 As you can see, the second and fifth method calls have now succesfully found the localMethod definition from the personWindow, and are also finding the local variable which was set at the instantiation of the personWindow.
 The first, third and fourth method calls still behave the same as if the personWindow wouldn't have been there.

@@ -9,7 +9,13 @@
  - Latest [Navajo OpenSource Non-OSGi Edition (2.10.7_sportlink)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.7_sportlink/com.dexels.navajo.server.deploy-2.10.7_sportlink.war)
 
 ### Release notes:
- 
+ - 2.10.8
+    - Fixed HTTPS support in ClientInterface using setHttps(true)
+    - Added support for client certificates: using setClientCertificate in ClientInterface
+    - Fixed HTTPS support in Asynchronous client
+    - Added support for client certificates: using setClientCertificate in AsyncClient
+    - Fix NavajoMap problem with remote HTTP resources
+
  - 2.10.7
     - Refactored Grus SQL Connection Broker.
     - Navajo Database Trigger are now based on Tribal Topic. Supporting multiple triggers on the same table using only 1 event on the database side. Also Navajo Database Triggers are now resilient to Navajo instance restarts.

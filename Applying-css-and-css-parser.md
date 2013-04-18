@@ -1,6 +1,7 @@
 # CSS
 
-Tipi supports CSS if an extra library is used. All 
+Tipi supports CSS if an extra library is used.
+
 ## Applying CSS
 If the CSS library is in use, then all tipi components will automatically try to apply CSS on instantiation.
 This is before the onInstantiate event is fired. Say the locale is "nl" and the sublocale is "knvb" then at instantiation of the "personWindow", the following files will be applied in this order (so the last definition wins out):

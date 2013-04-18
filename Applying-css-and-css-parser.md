@@ -29,4 +29,4 @@ The two boolean attributes are optional and default to false.
 
 ## CSS parser
 Especially for showInfo's and the like, it is useful to be able to grab a specific value from the CSS directly, avoiding the use of hidden labels. For this, a CSS parser has been written that checks the CSS definitions in the cache for the given component and returns the evaluated value of the property given.
-Eg. `<showInfo text="{css:/~:title}"/>`
+Eg. `<showInfo text="{css:/~:windowTitle:title}"/>` shows the title property of the windowTitle CSS class in the file for the component.

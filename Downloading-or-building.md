@@ -1,14 +1,19 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.8)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.8/com.dexels.navajo.enterprise.war-2.10.8.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.8)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.8/com.dexels.navajo.server.deploy-2.10.8.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.9)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.9/com.dexels.navajo.enterprise.war-2.10.9.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.9)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.9/com.dexels.navajo.server.deploy-2.10.9.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.8_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.8_sportlink/com.dexels.navajo.enterprise.war-2.10.8_sportlink.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.8_sportlink)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.8_sportlink/com.dexels.navajo.server.deploy-2.10.8_sportlink.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.10.9_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.9_sportlink/com.dexels.navajo.enterprise.war-2.10.9_sportlink.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.10.9_sportlink)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.9_sportlink/com.dexels.navajo.server.deploy-2.10.9_sportlink.war)
 
 ### Release notes:
+ - 2.10.9
+    - Grus (JDBC Connection Broker) now blocks when connections are full and unblocks when connection becomes available
+    - Now using Distributed Reference Count to SharedStore when communication Navajo objects references in the cluster. SharedStore objects are cleaned when reference count is 0.
+    - Navajo Database Trigger now uses single threaded thread pool to process DatabaseMutation objects.
+    - Fixed issue when updating Navajo Database Trigger in workflow definition
  - 2.10.8
     - Fixed HTTPS support in ClientInterface using setHttps(true)
     - Added support for client certificates: using setClientCertificate in ClientInterface

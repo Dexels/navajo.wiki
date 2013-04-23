@@ -23,4 +23,4 @@ Tipi for users:
 
 [[Global and local methods and variables]]
 
-[[Applying css and css parser]]
+[[Applying css]]

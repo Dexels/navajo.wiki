@@ -1,6 +1,5 @@
 # Tipi table and property descriptions
 
-## Tipi table
 Since columns in tipi table reflect properties of an array message, it might be nice to automatically pick up on the property descriptions for use as column headers. This is now possible, with some caveats. 
 
 The new mechanism is only used if the column tag does not specify the label.

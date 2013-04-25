@@ -24,3 +24,5 @@ Tipi for users:
 [[Global and local methods and variables]]
 
 [[Applying css]]
+
+[[Tipi table and property descriptions]]

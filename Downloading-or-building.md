@@ -10,6 +10,7 @@
 ### Release notes:
  - 2.10.9
     - Grus (JDBC Connection Broker) now blocks when connections are full and unblocks when connection becomes available
+    - Grus connections are now resilient to duplicate free connection calls. Duplicate calls are recognized and ignored.
     - Now using Distributed Reference Count to SharedStore when communication Navajo objects references in the cluster. SharedStore objects are cleaned when reference count is 0.
     - Navajo Database Trigger now uses single threaded thread pool to process DatabaseMutation objects.
     - Fixed issue when updating Navajo Database Trigger in workflow definition

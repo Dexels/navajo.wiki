@@ -27,7 +27,7 @@ The two boolean attributes are optional and default to false.
 `skipMainCss` tells the system to skip the three main*.css files when applying, effectively only applying the component specific CSS.
 `forceReloadCssDefinition` tells the system to first reload the definitions for this component into the cache.
 
-Using this action ignores the status of the `applyCSS` attribute of the definition.
+Using this action on a definition where `applyCss="false"` (or unspecified) means that only the main CSS will be applied.
 
 ## CSS at showInfo/showWarning/showError/showQuestion
 It is now also possible to use CSS for these custom dialogs. The CSS definitions can be found in the file `messages*.css` (same mechanism for locale and sublocale) and are shared globally. The cssClass matched is the value of the text attribute of the action used.

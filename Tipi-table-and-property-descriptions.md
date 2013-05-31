@@ -7,6 +7,8 @@ The new mechanism is only used if the column tag does not specify the label.
 * The service that the table is listening to, needs to have been run.
 * The array message that the table is listening to, needs to have either a definition message or an array_element message result specifying the property with a description.
 
+Zie ook #147
+
 This means that the webservice supplying the array message needs to be built for this possibility.
 The following is an example webservice specifying the definition message. This also works if the query is run but has zero results.
 ```

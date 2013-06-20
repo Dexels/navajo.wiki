@@ -8,6 +8,28 @@
  - Latest [Navajo Enterprise Non-OSGi Edition (2.10.10_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.10_sportlink/com.dexels.navajo.enterprise.war-2.10.10_sportlink.war )
 
 ### Release notes:
+ - 2.11.1
+    - Add entity support in TML
+    - Add operation support in TML
+    - Add 'required' subtype support to TML [(issue 133)](https://github.com/Dexels/navajo/issues/133) (mainly improved API for adding/removing subtypes)
+    - Improved MIME detection in Binaries (Support new zip-based office formats)
+    - Re-enabled service logging for OSGi (OSGi only)
+    - Listeners (Servlet 3) now also support a Gzip-filter (OSGi only)
+    - Legacy listeners now also support a Gzip-filter (OSGi only)
+    - Legacy listeners now use Declarative Services to register (OSGi only)
+    - Sequence call for Postgres was broken for SQLMap
+    - SoapMap can deal with empty responses now [(issue 155)](https://github.com/Dexels/navajo/issues/155) 
+    - Tenant specific scripts now work properly in OSGi (OSGi only) [(issue 111)](https://github.com/Dexels/navajo/issues/111)
+    - New expression literal type for navajo
+    - Upgrade SLF4J version to 1.7.5 (Non-sportlink only)
+    - Will prevent setting null values to MDC (slf4j) as not all logging backends support that [(issue 121)](https://github.com/Dexels/navajo/issues/121)
+    - Enterprise Biztalk listener now uses non-chuncked HTTP
+    - SharedStore now supports sequences
+    - Memory leak in tasks: Failed service submits remained in memort [(issue 22)](https://github.com/Dexels/enterprise/issues/22)
+    - Added MongoGetBinary and MongoStoreBinary functions...
+    - Added SharedStore implementation for sequences. Use tribemanager lock instead of sharedstore lock.
+    - Added MongoGetSequence function
+
  - 2.10.10
     - Fixed Tribal-awareness for Integrity violations
  - 2.10.9

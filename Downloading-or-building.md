@@ -1,11 +1,11 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.10)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.10/com.dexels.navajo.enterprise.war-2.10.10.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.10.10)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.10.10/com.dexels.navajo.server.deploy-2.10.10.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.1)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.1/com.dexels.navajo.enterprise.war-2.11.1.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.11)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.1/com.dexels.navajo.server.deploy-2.11.1.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.10.10_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.10.10_sportlink/com.dexels.navajo.enterprise.war-2.10.10_sportlink.war )
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.1_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.1_sportlink/com.dexels.navajo.enterprise.war-2.11.1_sportlink.war )
 
 ### Release notes:
  - 2.11.1

@@ -2,7 +2,7 @@
 
 Navajo Entity Services are a special kind of Navajo Services with a different lifecycle and purpose. Navajo Entity Services or short Entities can be use to model your domain. An entity model in Navajo is similar to a domain model in OO or a entity-relation model in relational databases. Entities support inheritance on the message and property level, (multiple and composite) keys and property references to other entities.
 
-## Motivating Examples
+## Defining Entities
 
 Entity Services are developed just like normal services, i.e. they can also be written in Navascript or any other script language that is supported by the Navajo runtime. 
 The difference is:
@@ -72,7 +72,7 @@ An entity service may contain 0-4 operation definitions for each of the GET, PUT
 Operations can be defined in Navascript:
 
 ```
-<navascript xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.navajo.nl/schemas/navascript.xsd">
+<navascript>
 	<operations>
 		<operation entity="MatchForm" service="mongo/ProcessQueryMongo" method="GET">
 			<message name="__Mongo__">
@@ -100,6 +100,7 @@ Operations can be defined in Navascript:
 		<property direction="out" name="HomeTeamId" type="integer" />
 		<property direction="out" name="AwayTeamId" type="integer" />
        </message>
+</navascript>
 ```
 
 Each operation is 'mapped' onto a Navajo Service that implements the operation for the entity. Optionally a message can be defined that is passed automatically to service implementing the operation. This is convenient for configuration specific information. In the example above, we use Mongo for persistence. Therefore, we can resort to 'generic' operation implementations since Mongo persistence is supported by Navajo out-of-the-box. For e.g. Oracle persistence either specific Navajo services have to be implemented or a generic Navajo/Relational layer can be created. 

@@ -142,7 +142,7 @@ Inserting an entity is also very simple:
 </navascript>
 ```
 
-Entities for REST style architecture
+## Entities for REST style architecture
 
 REST is a architectural style that assumes that everything can be modelled as entity. Also it assumes that each unique entity has a unique URI associated with it. Each entity can be manipulated solely by using standard HTTP methods: GET, PUT, POST, DELETE and HEAD. That's it.
 

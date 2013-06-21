@@ -155,7 +155,9 @@ By assuming that a search service is also an entity that can be uniquely address
     <property name="ToAge" type="integer" key="true,optional,id=search"/>
     <property name="LastName" type="integer" key="true,optional,id=search"/>
     <message name="Persons" type="array">
-        <property name="PersonId" type="string" reference="navajo://Person/PersonId"/>
+        <message name="Persons" type="definition">
+           <property name="PersonId" type="string" reference="navajo://Person/PersonId"/>
+        </message>
     </message>
 </message>
 ```
@@ -168,3 +170,4 @@ or
 ```
 http://navajoserver/entity/SearchPerson?LastName=Jansen&ToAge=50
 ```
+In search result is modelled using the Entity. In this case an array message Persons that will be populated with message elements containing a property PersonId. The PersonId property refers to a Person Entity using the reference attribute.

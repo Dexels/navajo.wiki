@@ -113,13 +113,14 @@ Also Navajo entities can be accessed via Navascript using a special entity adapt
 ```
 <navascript>
 	<map.entity entity="'MatchForm'">
-		<entity.createproperty name="'/MatchForm/MatchId'" value="32429" />
+		<entity.createproperty name="'MatchId'" value="32429" />
 		<entity.get append="'/'" />
 	</map.entity>
 </navascript>
 ```
-The entity adapter behaves similarly as the navajomap adapter. The only difference is that the entity adapter does not use the callwebservice method but instead support these five methods:
+The entity adapter behaves similarly as the navajomap adapter. The main difference is that the entity adapter does not use the callwebservice method but instead support these five methods:
 entity.get, entity.insert, entity.update, entity.delete and entity.describe
+Also note that when creating a property you do not have to specify the message name: if it is omitted, the entity name is implicitly appended.
 
 Inserting an entity is also very simple:
 ```

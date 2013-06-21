@@ -64,3 +64,47 @@ Furthermore, you can define references to other entities. The reference properti
    <property name="Father" type="string" reference="navajo://Person/PersonId"/>
 </message>
 ```
+
+## Operations
+
+An entity service may contain 0-4 operation definitions for each of the GET, PUT, POST and DELETE operations. The HEAD operation (describing the entity) is always implicit.
+
+Operations can be defined in Navascript:
+
+```
+<navascript xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.navajo.nl/schemas/navascript.xsd">
+	<operations>
+		<operation entity="MatchForm" service="mongo/ProcessQueryMongo" method="GET">
+			<message name="__Mongo__">
+				<property name="Datasource" type="string" value="mongodwf" />
+			</message>
+		</operation>
+		<operation entity="MatchForm" service="mongo/ProcessModifyMongo" method="POST">
+			<message name="__Mongo__">
+				<property name="Datasource" type="string" value="mongodwf" />
+			</message>
+		</operation>
+		<operation entity="MatchForm" service="mongo/ProcessDeleteMongo" method="DELETE">
+			<message name="__Mongo__">
+				<property name="Datasource" type="string" value="mongodwf" />
+			</message>
+		</operation>
+		<operation entity="MatchForm" service="mongo/ProcessInsertMongo" method="PUT">
+			<message name="__Mongo__">
+				<property name="Datasource" type="string" value="mongodwf" />
+			</message>
+		</operation>
+	</operations>
+	<message name="MatchForm" type="simple">
+		<property direction="in" name="MatchId" key="true,auto" type="integer"/>
+		<property direction="out" name="HomeTeamId" type="integer" />
+		<property direction="out" name="AwayTeamId" type="integer" />
+       </message>
+```
+
+Each operation is 'mapped' onto a Navajo Service that implements the operation for the entity. In the example above, we use Mongo for persistence. Therefore, we can resort to 'generic' operation implementations since Mongo persistence is supported by Navajo out-of-the-box. For e.g. Oracle persistence either specific Navajo services have to be implemented or a generic Navajo/Relational layer can be created.
+
+Navajo Entities can be access via a special Navajo/REST servlet. For GET operations this is very easy:
+```
+http://navajoserver/entity/Person?/Person/PersonId=MJGP845
+```

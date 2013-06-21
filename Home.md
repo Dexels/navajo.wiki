@@ -15,6 +15,8 @@ Navajo for developers:
 
 [[Developing Navajo: Developing your own extensions]]
 
+[[Navajo Entities]]
+
 [[Roadmap]]
 
 Tipi for users:

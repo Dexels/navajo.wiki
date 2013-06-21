@@ -102,7 +102,7 @@ Operations can be defined in Navascript:
        </message>
 ```
 
-Each operation is 'mapped' onto a Navajo Service that implements the operation for the entity. In the example above, we use Mongo for persistence. Therefore, we can resort to 'generic' operation implementations since Mongo persistence is supported by Navajo out-of-the-box. For e.g. Oracle persistence either specific Navajo services have to be implemented or a generic Navajo/Relational layer can be created.
+Each operation is 'mapped' onto a Navajo Service that implements the operation for the entity. Optionally a message can be defined that is passed automatically to service implementing the operation. This is convenient for configuration specific information. In the example above, we use Mongo for persistence. Therefore, we can resort to 'generic' operation implementations since Mongo persistence is supported by Navajo out-of-the-box. For e.g. Oracle persistence either specific Navajo services have to be implemented or a generic Navajo/Relational layer can be created. 
 
 Navajo Entities can be access via a special Navajo/REST servlet. For GET operations this is very easy:
 ```

@@ -2,7 +2,7 @@
 
 Navajo Entity Services are a special kind of Navajo Services with a different lifecycle and purpose. Navajo Entity Services or short Entities can be use to model your domain. An entity model in Navajo is similar to a domain model in OO or a entity-relation model in relational databases. Entities support inheritance on the message and property level, (multiple and composite) keys and property references to other entities.
 
-## Definition
+## Motivating Examples
 
 Entity Services are developed just like normal services, i.e. they can also be written in Navascript or any other script language that is supported by the Navajo runtime. 
 The difference is:
@@ -14,7 +14,9 @@ The difference is:
 The message and properties that defines the entity supports have a number of different attributes compared to normal messages and properties. The name of the message defines the name of the Entity.
 A message support the "extends" attribute to define a super entity:
 
-```<message name="Person" extends="navajo://Mammal"/>```
+```
+<message name="Person" extends="navajo://Mammal"/>
+```
 
 In the above example a Person entity is defined. The person entity extends (inherits properties/messages) from a Mammal entity. 
 
@@ -39,3 +41,26 @@ An entity can have multiple keys. An entity also support composite keys. A compo
 ```
 
 The FirstName, LastName and DateOfBirth properties define a composite key for the Person entity. The fact that those properties define a composite key follows from the id value in the key attribute: they share the same 'UniquePerson' id.
+
+Since an Entity Service is a full fledged Navajo Service we can also use e.g. a dropdown adapter to populate selection properties:
+
+```
+<message name="Person" extends="navajo://Mammal">
+   <property name="PersonId" type="string" key="true,auto"/>
+   <property name="FirstName" type="string" key="true,id=UniquePerson"/>
+   <property name="LastName" type="string" key="true,auto,id=UniquePerson"/>
+   <property name="DateOfBirth" type="date" key="true,auto,id=UniquePerson"/>
+   <map.codedropdown datasource="'sportlinkkernel'" emptyOption="true" name="'TypeOfPerson'" language="'nl'"
+			typeOfCode="'PERSON_TYPE'" direction="'in'" selectedValue="'-1'"/>
+</message>
+```
+
+Furthermore, you can define references to other entities. The reference properties can be used by an "entity browser" to browse an entity graph:
+
+```
+<message name="Person" extends="navajo://Mammal">
+   <property name="PersonId" type="string" key="true,auto"/>
+   <property name="Mother" type="string" reference="navajo://Person/PersonId"/>
+   <property name="Father" type="string" reference="navajo://Person/PersonId"/>
+</message>
+```

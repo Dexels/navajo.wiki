@@ -1,6 +1,8 @@
-Introduction
+## Introduction
 
 Navajo Entity Services are a special kind of Navajo Services with a different lifecycle and purpose. Navajo Entity Services or short Entities can be use to model your domain. An entity model in Navajo is similar to a domain model in OO or a entity-relation model in relational databases. Entities support inheritance on the message and property level, (multiple and composite) keys and property references to other entities.
+
+## Definition
 
 Entity Services are developed just like normal services, i.e. they can also be written in Navascript or any other script language that is supported by the Navajo runtime. 
 The difference is:
@@ -11,48 +13,29 @@ The difference is:
 
 The message and properties that defines the entity supports have a number of different attributes compared to normal messages and properties. The name of the message defines the name of the Entity.
 A message support the "extends" attribute to define a super entity:
-````
-<message name="Person" extends="navajo://Mammal"/>
+
+```<message name="Person" extends="navajo://Mammal"/>```
+
+In the above example a Person entity is defined. The person entity extends (inherits properties/messages) from a Mammal entity. 
+
+A key property can is defined by the "key" attribute:
 
 ```
-<navascript xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.navajo.nl/schemas/navascript.xsd">
-	<operations>
-		<operation entity="MatchForm" service="mongo/ProcessQueryMongo" method="GET">
-			<message name="__Mongo__">
-				<property name="Datasource" type="string" value="mongodwf" />
-			</message>
-		</operation>
-		<operation entity="MatchForm" service="mongo/ProcessModifyMongo" method="POST">
-			<message name="__Mongo__">
-				<property name="Datasource" type="string" value="mongodwf" />
-			</message>
-		</operation>
-		<operation entity="MatchForm" service="mongo/ProcessDeleteMongo" method="DELETE">
-			<message name="__Mongo__">
-				<property name="Datasource" type="string" value="mongodwf" />
-			</message>
-		</operation>
-		<operation entity="MatchForm" service="mongo/ProcessInsertMongo" method="PUT">
-			<message name="__Mongo__">
-				<property name="Datasource" type="string" value="mongodwf" />
-			</message>
-		</operation>
-	</operations>
-	<message name="MatchForm" type="simple">
-		<property direction="in" name="MatchId" key="true,auto" length="24" type="integer" description="Wedstrijdnummer" />
-		<property direction="out" name="HomeTeamId" type="integer" />
-		<property direction="out" name="AwayTeamId" type="integer" />
-		<property direction="in" name="HomeScore" length="24" type="integer" description="Score thuisteam" />
-		<property direction="in" name="AwayScore" length="24" type="integer" />
-		<map.codedropdown datasource="'sportlinkkernel'" emptyOption="true" name="'DisciplineStatus'" language="'nl'"
-			typeOfCode="'DISCIPLINE_MATCH_STATUS'" direction="'in'" selectedValue="'-1'" description="'Stakingsreden'">
-			<field name="removeSelections">
-				<expression value="'IR;WNO;WOV;ADB;ADO'" />
-			</field>
-			<field name="useCache">
-				<expression value="'MATCHFORM_DISCIPLINE_STATUS'" />
-			</field>
-		</map.codedropdown>
-	</message>
-</navascript>
+<message name="Person" extends="navajo://Mammal">
+   <property name="PersonId" type="string" key="true,auto"/>
+</message>
 ```
+
+The PersonId property is a key for the Person entity and it is a generated key, i.e. it is NOT necessary to pass the PersonId property for an insert (PUT) since it is generated.
+An entity can have multiple keys. An entity also support composite keys. A composite key is defined by adding an additional id to the key attribute:
+
+```
+<message name="Person" extends="navajo://Mammal">
+   <property name="PersonId" type="string" key="true,auto"/>
+   <property name="FirstName" type="string" key="true,id=UniquePerson"/>
+   <property name="LastName" type="string" key="true,auto,id=UniquePerson"/>
+   <property name="DateOfBirth" type="date" key="true,auto,id=UniquePerson"/>
+</message>
+```
+
+The FirstName, LastName and DateOfBirth properties define a composite key for the Person entity. The fact that those properties define a composite key follows from the id value in the key attribute: they share the same 'UniquePerson' id.

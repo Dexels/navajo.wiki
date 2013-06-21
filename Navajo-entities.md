@@ -106,5 +106,16 @@ Each operation is 'mapped' onto a Navajo Service that implements the operation f
 
 Navajo Entities can be access via a special Navajo/REST servlet. For GET operations this is very easy:
 ```
-http://navajoserver/entity/Person?/Person/PersonId=MJGP845
+http://navajoserver/entity/MatchForm?MatchId=32429
 ```
+Also Navajo entities can be accessed via Navascript using a special entity adapter:
+```
+<navascript>
+	<map.entity entity="'MatchForm'">
+		<entity.createproperty name="'/MatchForm/MatchId'" value="32429" />
+		<entity.get append="'/'" />
+	</map.entity>
+</navascript>
+```
+The entity adapter behaves similarly as the navajomap adapter. The only difference is that the entity adapter does not use the callwebservice method but instead support these five methods:
+entity.get, entity.insert, entity.update, entity.delete and entity.describe

@@ -141,3 +141,30 @@ Inserting an entity is also very simple:
 	</map.entity>
 </navascript>
 ```
+
+Entities for REST style architecture
+
+REST is a architectural style that assumes that everything can be modelled as entity. Also it assumes that each unique entity has a unique URI associated with it. Each entity can be manipulated solely by using standard HTTP methods: GET, PUT, POST, DELETE and HEAD. That's it.
+
+Using Navajo Entities for modelling tangible real world entities is obvious. However, using Entities for modelling intangible concepts is less obvious. A typical example is a search service. Creating a Navajo Service to perform a search is simple, but using a Navajo Entity to model a search seems incompatible.
+By assuming that a search service is also an entity that can be uniquely addressed, i.e. has a unique name with key properties that can be used for defining search parameters, it materialises:
+
+```
+<message name="SearchPerson">
+    <property name="FromAge" type="integer" key="true,optional,id=search"/>
+    <property name="ToAge" type="integer" key="true,optional,id=search"/>
+    <property name="LastName" type="integer" key="true,optional,id=search"/>
+    <message name="Persons" type="array">
+        <property name="PersonId" type="string" reference="navajo://Person/PersonId"/>
+    </message>
+</message>
+```
+
+The SearchPerson entity has a single composite key, 'search', that consists of three properties. Each of the properties in the composite key are optional. An SearchPerson entity can be uniquely addressed:
+```
+http://navajoserver/entity/SearchPerson?FromAge=25&ToAge=30
+```
+or
+```
+http://navajoserver/entity/SearchPerson?LastName=Jansen&ToAge=50
+```

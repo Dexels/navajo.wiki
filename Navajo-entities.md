@@ -96,7 +96,7 @@ Operations can be defined in Navascript:
 		</operation>
 	</operations>
 	<message name="MatchForm" type="simple">
-		<property direction="in" name="MatchId" key="true,auto" type="integer"/>
+		<property direction="in" name="MatchId" key="true" type="integer"/>
 		<property direction="out" name="HomeTeamId" type="integer" />
 		<property direction="out" name="AwayTeamId" type="integer" />
        </message>
@@ -120,3 +120,23 @@ Also Navajo entities can be accessed via Navascript using a special entity adapt
 ```
 The entity adapter behaves similarly as the navajomap adapter. The only difference is that the entity adapter does not use the callwebservice method but instead support these five methods:
 entity.get, entity.insert, entity.update, entity.delete and entity.describe
+
+Inserting an entity is also very simple:
+```
+<navascript>
+	<message name="MatchForm">
+		<property name="MatchId">
+			<expression value="9999999"/>
+		</property>
+		<property name="HomeTeamId">
+			<expression value="4123421"/>
+		</property>
+                <property name="AwayTeamId">
+			<expression value="55244"/>
+		</property>
+	</message>
+	<map.entity useCurrentOutDoc="true" entity="'MatchForm'">
+		<entity.insert/>
+	</map.entity>
+</navascript>
+```

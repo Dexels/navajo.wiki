@@ -65,6 +65,17 @@ Furthermore, you can define references to other entities. The reference properti
 </message>
 ```
 
+It is also possible to define required properties. Required properties are checked when inserting a new entity. Required properties are also defined using the key attribute. If a property is not a key but is required you can use it as follows:
+```
+<message name="Person" extends="navajo://Mammal">
+   <property name="PersonId" type="string" key="true,auto"/>
+   <property name="Mother" type="string" reference="navajo://Person/PersonId"/>
+   <property name="Father" type="string" reference="navajo://Person/PersonId"/>
+   <property name="LastName" type="string" key="false,required"/>
+</message>
+```
+In this example the property LastName is a required property. If it does not exist when creating a new Person entity an exception is thrown.
+
 ## Operations
 
 An entity service may contain 0-4 operation definitions for each of the GET, PUT, POST and DELETE operations. The HEAD operation (describing the entity) is always implicit.

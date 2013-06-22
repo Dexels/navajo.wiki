@@ -15,7 +15,7 @@ Navajo for developers:
 
 [[Developing Navajo: Developing your own extensions]]
 
-[[Navajo-entities-or-REST-comes-to-Navajo]]
+[[Navajo entities or REST comes to Navajo]]
 
 [[Roadmap]]
 

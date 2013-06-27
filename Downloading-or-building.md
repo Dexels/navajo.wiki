@@ -5,7 +5,7 @@
  - Latest [Navajo OpenSource Non-OSGi Edition (2.11.2)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.2/com.dexels.navajo.server.deploy-2.11.2.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.2_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.1_sportlink/com.dexels.navajo.enterprise.war-2.11.1_sportlink.war )
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.2_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.2_sportlink/com.dexels.navajo.enterprise.war-2.11.2_sportlink.war )
 
 ### Release notes:
  - 2.11.2

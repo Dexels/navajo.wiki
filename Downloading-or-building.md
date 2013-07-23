@@ -1,13 +1,15 @@
 ## Downloading binary distributions
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.2)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.2/com.dexels.navajo.enterprise.war-2.11.2.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.2)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.2/com.dexels.navajo.server.deploy-2.11.2.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.3)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.3/com.dexels.navajo.enterprise.war-2.11.3.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.3)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.3/com.dexels.navajo.server.deploy-2.11.3.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.2_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.2_sportlink/com.dexels.navajo.enterprise.war-2.11.2_sportlink.war )
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.3_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.3_sportlink/com.dexels.navajo.enterprise.war-2.11.3_sportlink.war )
 
 ### Release notes:
+ - 2.11.3
+    - Minor fix in SoapListener / Biztalk (Enterprise only)
  - 2.11.2
     - Minor fix in SoapListener / Biztalk (Enterprise only)
  - 2.11.1

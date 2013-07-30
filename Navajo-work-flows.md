@@ -7,3 +7,6 @@ Navajo support Server Side State by leveraging Navajo Work Flows. A Navajo Work 
 A Work Flow instance can be queried using the <map.tribalworkflow/> adapter. The adapter can supports querying a single work flow instance, as well as querying multiple instances.
 
 ### Example
+```
+<navascript/>
+```

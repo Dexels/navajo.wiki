@@ -15,11 +15,15 @@ A Work Flow instance can be queried using the <map.tribalworkflow/> adapter. The
 		</field>
 		<field name="listProperties">
 			<expression>
-StatusInfo=global:StatusInfo,
-OrganizationId=global:OrganizationId,
-OrganizationName=blocked:request:/Club/OrganizationName,
-LastName=blocked:request:/MemberData/LastName
+                           StatusInfo=global:StatusInfo,
+                           OrganizationId=global:OrganizationId,
+                           OrganizationName=blocked:request:/Club/OrganizationName,
+                           LastName=blocked:request:/MemberData/LastName
                         </expression>
 		</field>
+                <message name="Workflows">
+                        <map ref="workFlows"/>
+                </message>
+    </map.tribalworkflow>
 </navascript>
 ```

@@ -17,6 +17,8 @@ Navajo for developers:
 
 [[Navajo entities or REST comes to Navajo]]
 
+[[Navajo Work Flows]]
+
 [[Roadmap]]
 
 Tipi for users:

@@ -8,5 +8,14 @@ A Work Flow instance can be queried using the <map.tribalworkflow/> adapter. The
 
 ### Example
 ```
-<navascript/>
+<navascript>
+   <map.tribalworkflow>
+		<field name="definition">
+			<expression value="'checknewmember'" />
+		</field>
+		<field name="listProperties">
+			<expression
+				value="'StatusInfo=global:StatusInfo,OrganizationId=global:OrganizationId,OrganizationName=blocked:request:/Club/OrganizationName,LastName=blocked:request:/MemberData/LastName'" />
+		</field>
+</navascript>
 ```

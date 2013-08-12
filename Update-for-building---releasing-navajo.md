@@ -15,7 +15,7 @@ To build navajo opensource:
 
     mvn clean deploy -f pom_sportlink.xml
  
-=== Enterprise ===
+##  Enterprise
 
 Similar. 
  - Update dependencies to use in the common superpom/pom.xml file (in com.dexels.navajo.enterprise.war)

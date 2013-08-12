@@ -5,25 +5,14 @@ Refactored maven builds:
 
 To build navajo opensource:
 
- - Update dependencies to use in the common superpom/pom.xml file (in com.dexels.navajo.server.deploy)
- - Update version for the regular version (pom.xml)
- - Update version for the sportlink version (pom_sportlink.xml)
- - Build regular:
-    mvn clean deploy 
-
- - Build sportlink: (without slf4j):
-
-    mvn clean deploy -f pom_sportlink.xml
- 
+ - Update dependencies to use in the common build/superpom/pom.xml file (in com.dexels.navajo.server.deploy)
+ - Update version for the regular version (build/regular/pom.xml)
+ - Update version for the sportlink version (build/sportlink/pom.xml)
+ - build the whole project
 ##  Enterprise
 
 Similar. 
  - Update dependencies to use in the common superpom/pom.xml file (in com.dexels.navajo.enterprise.war)
- - Update version for the regular version (pom.xml)
- - Update version for the sportlink version (pom_sportlink.xml)
- - Build regular:
-    mvn clean deploy 
-
- - Build sportlink: (without slf4j):
-
-    mvn clean deploy -f pom_sportlink.xml
+ - Update version for the regular version (build/regular/pom.xml)
+ - Update version for the sportlink version (build/sportlink/pom.xml)
+ - build the whole project

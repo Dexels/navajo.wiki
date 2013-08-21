@@ -13,13 +13,17 @@
 ## Stable
 
 ### Navajo 
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.4)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.4/com.dexels.navajo.enterprise.war-2.11.4.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.4)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.4/com.dexels.navajo.server.deploy-2.11.4.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.6/com.dexels.navajo.enterprise.war-2.11.6.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.6/com.dexels.navajo.server.deploy-2.11.6.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.4_sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.4_sportlink/com.dexels.navajo.enterprise.war-2.11.4_sportlink.war )
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.6 Sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.6/com.dexels.navajo.enterprise.war-2.11.6.war )
 
 ### Release notes:
+ - 2.11.6
+    - Minor fix in SoapListener / Biztalk (Enterprise only)
+ - 2.11.5
+    - Build refactor: No longer is there a sportlink version, there is a sportlink artifact now.
  - 2.11.4
     - Update functions
     - Minor fix in SoapListener / Biztalk (Enterprise only)

@@ -20,6 +20,14 @@
  - Latest [Navajo Enterprise Non-OSGi Edition (2.11.6 Sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.6/com.dexels.navajo.enterprise.war-2.11.6.war )
 
 ### Release notes:
+ - 2.11.7
+    - Upgrade slf4j to from 1.6 to 1.7.x
+    - Navajo document (Etags support added, digest based compares for binaries)
+    - MessageMap fixed (duplicates?)
+    - Added support for rugs / wrap
+    - Added (provisional) support for entities
+    - Fix encrypt / decrypt
+    - Entity support in mongodb
  - 2.11.6
     - Minor fix in SoapListener / Biztalk (Enterprise only)
  - 2.11.5

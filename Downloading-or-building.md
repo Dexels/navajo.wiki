@@ -23,11 +23,17 @@
  - 2.11.7
     - Upgrade slf4j to from 1.6 to 1.7.x
     - Navajo document (Etags support added, digest based compares for binaries)
-    - MessageMap fixed (duplicates?)
-    - Added support for rugs / wrap
+    - NavajoWrap collection improved to prevent premature cleanup
+    - Fixed OSGi classloader issue with NavajoWrap
     - Added (provisional) support for entities
     - Fix encrypt / decrypt
     - Entity support in mongodb
+    - Major performance improvements for work flows/listeners
+    - Added support for local/global scope for messages (used in navajomap)
+    - tribal afterwebservice is now synchronous(!) (just like non-tribal version)
+    - Fixed broken single table replication in DBReplication
+    - Fixed removal of triggers in case workflow state is left
+    - Added support for Tribal Workflow: all work flow instances are persisted in generic folder (not instance specific anymore); now possible to read workflow instance state (can be used from web services)
  - 2.11.6
     - Minor fix in SoapListener / Biztalk (Enterprise only)
  - 2.11.5

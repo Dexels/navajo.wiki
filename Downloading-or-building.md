@@ -1,25 +1,23 @@
 ## Downloading binary distributions
 
-## Experimental
-
-### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.7)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.7/com.dexels.navajo.enterprise.war-2.11.7.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.7)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.7/com.dexels.navajo.server.deploy-2.11.7.war)
-
-### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.7)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.7/com.dexels.navajo.enterprise.war.sportlink-2.11.7.war )
-
-
 ## Stable
 
-### Navajo 
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.6/com.dexels.navajo.enterprise.war-2.11.6.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.6)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.6/com.dexels.navajo.server.deploy-2.11.6.war)
+### Navajo
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.8)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.8/com.dexels.navajo.enterprise.war-2.11.8.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.8)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.8/com.dexels.navajo.server.deploy-2.11.8.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.6 Sportlink)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.6/com.dexels.navajo.enterprise.war-2.11.6.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.8)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.8/com.dexels.navajo.enterprise.war.sportlink-2.11.8.war )
 
 ### Release notes:
+ - 2.11.8
+    - Fix for infinite (300000 millis) wait in NavajoMap
+    - Fast pool size is now 4 x normal pool; priority is now 5 x normal pool; backlog is now 500 instead of 100
+    - Added metrics support
+    - Parallel workflow revival
+    - Using distributed counters (TribalNumber) for triggered web services
+    - Correctly clean up listeners for deceased Tribal member
+    - TribeMemberDown event is NOT published only by the chief anymore. If chief is only one to act, make sure to implement it correctly in the given method.
  - 2.11.7
     - Upgrade slf4j to from 1.6 to 1.7.x
     - Navajo document (Etags support added, digest based compares for binaries)

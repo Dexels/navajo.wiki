@@ -12,7 +12,7 @@
 ### Release notes:
  - 2.11.9
     - Improve threading (navajo.api, navajo.core, navajo.queuemanager)
-    - Re-use global message creator (navajo.core)
+    - ~~Re-use global message creator (navajo.core)~~
     - Reduce log output (navajo.document, navajo.listeners.external)
     - Add function: ReplaceDiacriticCharacters (navajo.function)
     - Fix mail session bug in MailMap (navajo.adapters)

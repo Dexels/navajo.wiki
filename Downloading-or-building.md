@@ -15,7 +15,8 @@
     - Re-use global message creator (navajo.core)
     - Reduce log output (navajo.document, navajo.listeners.external)
     - Add function: ReplaceDiacriticCharacters (navajo.function)
-    - Fix mail session bug in MailMap
+    - Fix mail session bug in MailMap (navajo.adapters)
+    - Filter diacritic charaters from PAIN adapter (navajo.adapters)
 
  - 2.11.8
     - Fix for infinite (300000 millis) wait in NavajoMap

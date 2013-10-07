@@ -3,13 +3,20 @@
 ## Stable
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.8)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.8/com.dexels.navajo.enterprise.war-2.11.8.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.8)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.8/com.dexels.navajo.server.deploy-2.11.8.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.9)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.9/com.dexels.navajo.enterprise.war-2.11.9.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.9)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.9/com.dexels.navajo.server.deploy-2.11.9.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.8)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.8/com.dexels.navajo.enterprise.war.sportlink-2.11.8.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.9)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.9/com.dexels.navajo.enterprise.war.sportlink-2.11.9.war )
 
 ### Release notes:
+ - 2.11.9
+    - Improve threading (navajo.api, navajo.core, navajo.queuemanager)
+    - Re-use global message creator (navajo.core)
+    - Reduce log output (navajo.document, navajo.listeners.external)
+    - Add function: ReplaceDiacriticCharacters (navajo.function)
+    - Fix mail session bug in MailMap
+
  - 2.11.8
     - Fix for infinite (300000 millis) wait in NavajoMap
     - Fast pool size is now 4 x normal pool; priority is now 5 x normal pool; backlog is now 500 instead of 100

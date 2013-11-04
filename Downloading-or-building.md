@@ -3,14 +3,14 @@
 ## Stable
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.9)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.9/com.dexels.navajo.enterprise.war-2.11.9.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.9)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.9/com.dexels.navajo.server.deploy-2.11.9.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.12)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.12/com.dexels.navajo.enterprise.war-2.11.12.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.12](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.12/com.dexels.navajo.server.deploy-2.11.12.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.9)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.9/com.dexels.navajo.enterprise.war.sportlink-2.11.9.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.12)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.12/com.dexels.navajo.enterprise.war.sportlink-2.11.12.war )
 
 ### Release notes:
- - 2.11.9
+ - 2.11.12
     - Improve threading (navajo.api, navajo.core, navajo.queuemanager)
     - ~~Re-use global message creator (navajo.core)~~
     - Reduce log output (navajo.document, navajo.listeners.external)

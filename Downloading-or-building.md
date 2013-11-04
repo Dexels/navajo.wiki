@@ -11,6 +11,11 @@
 
 ### Release notes:
  - 2.11.12
+    - Fix shutdown errors
+    - Remove faulty req/min. window
+    - Added parameters/useCluster switch to server.xml
+
+ - 2.11.9
     - Improve threading (navajo.api, navajo.core, navajo.queuemanager)
     - ~~Re-use global message creator (navajo.core)~~
     - Reduce log output (navajo.document, navajo.listeners.external)

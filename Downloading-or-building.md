@@ -13,7 +13,6 @@
  - 2.11.15
     - Fixed character encoding and mimetype of the JSON article output
     - Added support for serverready event (serverevent:serverready). This event is fired upon availability of the workflow engine
-    - Added support for disabling cluster (Hazelcast) in server.xml (useCluster)
 
  - 2.11.13
     -  Performance fix: do not use byte array for request (in servlet) anymore. Do not use file for response anymore (consequence: no more content-length)

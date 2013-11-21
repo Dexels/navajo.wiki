@@ -16,7 +16,8 @@
 
  - 2.11.13
     -  Performance fix: do not use byte array for request (in servlet) anymore. Do not use file for response anymore (consequence: no more content-length)
-    - removed connection:close attribute in response
+    - removed connection.close header in response
+    - Fixed problems with shared memory store.
 
  - 2.11.12
     - Fix shutdown errors

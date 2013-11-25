@@ -3,13 +3,16 @@
 ## Stable
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.15)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.15/com.dexels.navajo.enterprise.war-2.11.15.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.15)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.15/com.dexels.navajo.server.deploy-2.11.15.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.16)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.16/com.dexels.navajo.enterprise.war-2.11.16.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.16)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.16/com.dexels.navajo.server.deploy-2.11.16.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.15)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.15/com.dexels.navajo.enterprise.war.sportlink-2.11.15.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.16)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.16/com.dexels.navajo.enterprise.war.sportlink-2.11.16.war )
 
 ### Release notes:
+ - 2.11.16
+    - Fixed null pointer exeception when using time triggers
+
  - 2.11.15
     - Fixed character encoding and mimetype of the JSON article output
     - Added support for serverready event (serverevent:serverready). This event is fired upon availability of the workflow engine

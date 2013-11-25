@@ -12,7 +12,8 @@
 ### Release notes:
  - 2.11.16
     - Fixed null pointer exeception when using time triggers
-
+    - Removed interrupted stacktrace when shutting down
+    - No longer produce a stacktrace when no resolve script is present (OSGi only)
  - 2.11.15
     - Fixed character encoding and mimetype of the JSON article output
     - Added support for serverready event (serverevent:serverready). This event is fired upon availability of the workflow engine

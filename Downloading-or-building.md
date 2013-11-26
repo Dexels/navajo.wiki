@@ -3,15 +3,15 @@
 ## Stable
 
 ### Navajo
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.16)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.16/com.dexels.navajo.enterprise.war-2.11.16.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.16)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.16/com.dexels.navajo.server.deploy-2.11.16.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.17)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.17/com.dexels.navajo.enterprise.war-2.11.17.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.17)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.17/com.dexels.navajo.server.deploy-2.11.17.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.16)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.16/com.dexels.navajo.enterprise.war.sportlink-2.11.16.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.17)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.17/com.dexels.navajo.enterprise.war.sportlink-2.11.17.war )
 
 ### Release notes:
- - 2.11.16
-    - Fixed null pointer exeception when using time triggers
+ - 2.11.17
+    - Fixed null pointer exception when using time triggers
     - Removed interrupted stacktrace when shutting down
     - No longer produce a stacktrace when no resolve script is present (OSGi only)
  - 2.11.15

@@ -1,13 +1,9 @@
-## Downloading binary distributions
 ### Navajo 3.0
-
-## Latest
  - Latest [Navajo Enterprise Non-OSGi Edition (3.0.0)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/3.0.0/com.dexels.navajo.enterprise.war-3.0.0.war )
  - Latest [Navajo OpenSource Non-OSGi Edition (3.0.0)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/3.0.0/com.dexels.navajo.server.deploy-3.0.0.war)
 
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
-## Stable
 ## Maintenance
  - Latest [Navajo Enterprise Non-OSGi Edition (2.11.18)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.18/com.dexels.navajo.enterprise.war-2.11.18.war )
  - Latest [Navajo OpenSource Non-OSGi Edition (2.11.18)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.18/com.dexels.navajo.server.deploy-2.11.18.war)

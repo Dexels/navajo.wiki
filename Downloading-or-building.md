@@ -8,13 +8,17 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.19)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.19/com.dexels.navajo.enterprise.war-2.11.19.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.19)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.19/com.dexels.navajo.server.deploy-2.11.19.war)
+9/4/2014 2.11.20
+
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.20)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.20/com.dexels.navajo.enterprise.war-2.11.20.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.20)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.20/com.dexels.navajo.server.deploy-2.11.20.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.19)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.19/com.dexels.navajo.enterprise.war.sportlink-2.11.19.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.20)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.20/com.dexels.navajo.enterprise.war.sportlink-2.11.20.war )
 
 ### Release notes:
+ - 2.11.20
+    - Maintenance release
  - 2.11.19
     - Fix JSP problem in Tomcat ([Issue 227](https://github.com/Dexels/navajo/issues/227))
  - 2.11.17

@@ -9,7 +9,7 @@
 
 ## Maintenance
 9/4/2014 2.11.20
-
+ 
  - Latest [Navajo Enterprise Non-OSGi Edition (2.11.20)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.20/com.dexels.navajo.enterprise.war-2.11.20.war )
  - Latest [Navajo OpenSource Non-OSGi Edition (2.11.20)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.20/com.dexels.navajo.server.deploy-2.11.20.war)
 
@@ -18,6 +18,7 @@
 
 ### Release notes:
  - 2.11.20
+    - Descriptions of properties can be overridden with a join message map construction
     - Maintenance release
  - 2.11.19
     - Fix JSP problem in Tomcat ([Issue 227](https://github.com/Dexels/navajo/issues/227))

@@ -12,8 +12,8 @@ To illustrate their usage, consider the following example. It consists of three 
 test.xml:
 ```xml
 <message name="testxml1"> 
-    <property description="prop1 test1" direction="out" name="prop1" value="abc" type="string"/>
-    <property description="prop2 test2" direction="out" name="prop2" value="def" type="string"/>
+    <property description="prop1 test1" name="prop1" value="abc" type="string"/>
+    <property description="prop2 test2" name="prop2" value="def" type="string"/>
 </message>
 <map.navajomap useCurrentMessages="'testxml1'" >
     <navajomap.callwebservice name="'test2'" append="'/testxml2'" appendTo="'/'"/>
@@ -24,8 +24,8 @@ Test.xml defines a message 'testxml1'. Using NavajoMap, we call the test2 webser
 test2.xml:
 ```xml
 <message name="testxml2"> 
-    <property description="prop3 test2" direction="out" name="prop3" value="ghi" type="string"/>
-    <property description="prop4 test2" direction="out" name="prop4" type="string">
+    <property description="prop3 test2" name="prop3" value="ghi" type="string"/>
+    <property description="prop4 test2" name="prop4" type="string">
         <expression value="[testxml1/prop2]"/>
     </property>
 
@@ -38,20 +38,20 @@ Test2 defines a new message, 'testxml2', and also expects a 'testxml1' message a
 test3.xml:
 ```xml
 <message name="testxml3">
-    <property condition="[/testxml1/prop1] == 'abc'" description="prop5 test3" direction="out" name="prop5" value="ywz" type="string"/>
-    <property condition="[/testxml1/prop1] == 'def'" description="prop6 test3" direction="out" name="prop6" value="ywz" type="string"/>
+    <property condition="[/testxml1/prop1] == 'abc'" description="prop5 test3" name="prop5" value="ywz" type="string"/>
+    <property condition="[/testxml1/prop1] == 'def'" description="prop6 test3" name="prop6" value="ywz" type="string"/>
 </message>
 ```
 Finally test3 defines a 'testxml3' message, with two properties. The properties have a condition, where the value of /testxml1/prop1 is checked. The output when calling test is:
 ```xml
 <message name="testxml1" type="simple">
-    <property description="prop1 test1" direction="out" name="prop1" value="abc" length="" type="string"/>
-    <property description="prop2 test2" direction="out" name="prop2" value="def" length="" type="string"/>
+    <property description="prop1 test1" name="prop1" value="abc" length="" type="string"/>
+    <property description="prop2 test2" name="prop2" value="def" length="" type="string"/>
 </message>
 <message name="testxml2" type="simple">
-    <property description="prop3 test2" direction="out" name="prop3" value="ghi" length="" type="string"/>
-    <property description="prop4 test2" direction="out" name="prop4" value="def" length="" type="string"/>
-    <property description="prop5 test3" direction="out" name="prop5" value="ywz" length="" type="string"/>
+    <property description="prop3 test2" name="prop3" value="ghi" length="" type="string"/>
+    <property description="prop4 test2" name="prop4" value="def" length="" type="string"/>
+    <property description="prop5 test3" name="prop5" value="ywz" length="" type="string"/>
 </message>
 
 

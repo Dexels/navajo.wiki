@@ -26,7 +26,7 @@ test2.xml:
 <message name="testxml2"> 
     <property description="prop3 test2" name="prop3" value="ghi" type="string"/>
     <property description="prop4 test2" name="prop4" type="string">
-        <expression value="[testxml1/prop2]"/>
+        <expression value="[/testxml1/prop2]"/>
     </property>
 
 <map.navajomap copyInputMessages="'testxml1'">

@@ -9,7 +9,7 @@ This function, which expects a comma-seperated String as value, copies messages 
 ## Example ##
 To illustrate their usage, consider the following example. It consists of three webservices, test1-3.
 
-test.xml:
+### test.xml ###
 ```xml
 <message name="testxml1"> 
     <property description="prop1 test1" name="prop1" value="abc" type="string"/>
@@ -21,7 +21,7 @@ test.xml:
 ```
 Test.xml defines a message 'testxml1'. Using NavajoMap, we call the test2 webservice. We pass our defined message 'testxml1' on, using 'useCurrentMessages'. From the test2 service, we append the 'testxml2' message to our root output document.
 
-test2.xml:
+### test2.xml ###
 ```xml
 <message name="testxml2"> 
     <property description="prop3 test2" name="prop3" value="ghi" type="string"/>
@@ -35,14 +35,17 @@ test2.xml:
 ```
 Test2 defines a new message, 'testxml2', and also expects a 'testxml1' message as input. When the test3 service is called, the input testxml1 messages is passed on. Furthermore, we append the output of the 'testxml3' message from test3 to our 'testxml2' messages. 
 
-test3.xml:
+### test3.xml ###
 ```xml
 <message name="testxml3">
     <property condition="[/testxml1/prop1] == 'abc'" description="prop5 test3" name="prop5" value="ywz" type="string"/>
     <property condition="[/testxml1/prop1] == 'def'" description="prop6 test3" name="prop6" value="ywz" type="string"/>
 </message>
 ```
-Finally test3 defines a 'testxml3' message, with two properties. The properties have a condition, where the value of /testxml1/prop1 is checked. The output when calling test is:
+Finally test3 defines a 'testxml3' message, with two properties. The properties have a condition, where the value of /testxml1/prop1 is checked. 
+
+### Output ###
+The output when calling test is:
 ```xml
 <message name="testxml1" type="simple">
     <property description="prop1 test1" name="prop1" value="abc" length="" type="string"/>

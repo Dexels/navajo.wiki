@@ -182,3 +182,7 @@ or
 http://navajoserver/entity/SearchPerson?LastName=Jansen&ToAge=50
 ```
 In search result is modelled using the Entity. In this case an array message Persons that will be populated with message elements containing a property PersonId. The PersonId property refers to a Person Entity using the reference attribute.
+
+**Open Issues**
+
+Generate OSGi declarative services based on entity declaration. Use separate folder for entity declarations, same way as we separate folders for workflows.

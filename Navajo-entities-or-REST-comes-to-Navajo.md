@@ -183,6 +183,26 @@ http://navajoserver/entity/SearchPerson?LastName=Jansen&ToAge=50
 ```
 In search result is modelled using the Entity. In this case an array message Persons that will be populated with message elements containing a property PersonId. The PersonId property refers to a Person Entity using the reference attribute.
 
+## Practical issues
+### Output format
+Use the HTTP Accept header to indicate your desired output. At the moment of this writing the following formats are supported:
+* application/json
+* application/xml
+* application/tml
+
+You can override this format by adding a trailing "`.<format>`" to your URL. 
+
+### Etag caching
+The API uses the [HTTP Etag](http://en.wikipedia.org/wiki/HTTP_ETag) field for caching. The Etag field is added as an extra message in the output (`/__Entity__/ETag`). Furthermore, the HTTP Etag header is set in the reply. 
+This Etag can be supplied in later GET, PUT and DELETE operations. Using the if-match header (in case of a PUT/DELETE), or if-none-match (in case of a GET):
+- GET: a matching etag results in HTTP Status 304 – not modified
+- PUT/DELETE: a non-matching Etag results in HTTP status 412 – precondition failed
+
+
+In case of GET, using the Etag field reduces bandwith usage. In the case of PUT/DELETE, the checking of the Etag ensures that if there has been any change on the resource in question since you last performed a GET, your modification operation will fail.
+
+Currently, the Etag field is not mandatory in PUT/DELETE operations, although its usage is encouraged.
+
 **Open Issues**
 
-Generate OSGi declarative services based on entity declaration. Use separate folder for entity declarations, same way as we separate folders for workflows.
+Use separate folder for entity declarations, same way as we separate folders for workflows.

@@ -184,6 +184,10 @@ http://navajoserver/entity/SearchPerson?LastName=Jansen&ToAge=50
 In search result is modelled using the Entity. In this case an array message Persons that will be populated with message elements containing a property PersonId. The PersonId property refers to a Person Entity using the reference attribute.
 
 ## Practical issues
+### Output of POST/PUT
+It is undefined what the output of a POST/PUT operation must be. To provide a uniform output no matter how the service behind the POST or PUT is implemented, a GET is performed after the POST or PUT using the same input document and its output is returned. 
+Only in the cases where no GET operation is defined on an entity, or the GET results in an exception, the original result is returned.
+
 ### Output format
 Use the HTTP Accept header to indicate your desired output. At the moment of this writing the following formats are supported:
 * application/json

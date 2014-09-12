@@ -8,17 +8,20 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
+12/9/2014 2.11.23
 12/9/2014 2.11.22
 30/7/2014 2.11.21
 9/4/2014 2.11.20
  
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.22)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.22/com.dexels.navajo.enterprise.war-2.11.22.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.22)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.22/com.dexels.navajo.server.deploy-2.11.22.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.23)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.23/com.dexels.navajo.enterprise.war-2.11.23.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.23)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.23/com.dexels.navajo.server.deploy-2.11.23.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.22)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.22/com.dexels.navajo.enterprise.war.sportlink-2.11.22.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.23)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.23/com.dexels.navajo.enterprise.war.sportlink-2.11.23.war )
 
 ### Release notes:
+ - 2.11.23
+    - Fix for UTF-8 headers in Async Client
  - 2.11.22
     - UTF-8 fixes. In some cases, encoding seemed to be dependent on the host system settings. This is incorrect, UTF-8 is the only allowed encoding.
  - 2.11.21

@@ -42,7 +42,7 @@ Example client regisration:
 
 Insert statement:
 
-db.clients.insert({"clientId" : "12345", "clientDescription": "Aap","redirectUrlPrefix":"","username":"monkeyuser","password":"monkeypass","user":{}})
+    db.clients.insert({"clientId" : "12345", "clientDescription":"Aap","redirectUrlPrefix":"","username":"monkeyuser","password":"monkeypass","user":{}})
 
 This entity is mostly important for OAuth, for now in the app, I don't think you'll need to bother much with it. Whats important:
   - username / password should match a navajo user

@@ -17,6 +17,7 @@ Example token in mongodb:
     }
 
 Insert statement:
+
     db.tokens.insert({"token":"23456789","expire":ISODate("2014-11-24T14:57:13.914Z"),"clientId":"12345",user: {"PERSON_EXTERNALID":"CHGP12Y","TEST":"Boom"},"scopes":["PERSON"],username:"aap",password:"noot"})
 
 The important parts:
@@ -42,7 +43,7 @@ Example client regisration:
 
 Insert statement:
 
-    db.clients.insert({"clientId" : "12345", "clientDescription":"Aap","redirectUrlPrefix":"","username":"monkeyuser","password":"monkeypass","user":{}})
+    db.clients.insert({"clientId" : "12345","clientDescription":"Aap","redirectUrlPrefix":"","username":"monkeyuser","password":"monkeypass","user":{}})
 
 This entity is mostly important for OAuth, for now in the app, I don't think you'll need to bother much with it. Whats important:
   - username / password should match a navajo user

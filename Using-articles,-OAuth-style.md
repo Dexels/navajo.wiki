@@ -57,7 +57,7 @@ Example article:
       <dumpuser/>
     </article>
 
-- <value/>: Will resolve a key from the 'user' part of the client registration OR the token.
-- <literal/>: Will add a literal value to the output (Always a string, I think)
-- <dumpuser/>: Will show all resolved values from the token / client store
+- ```<value/>```: Will resolve a key from the 'user' part of the client registration OR the token.
+- ```<literal/>```: Will add a literal value to the output (Always a string, I think)
+- ```<dumpuser/>```: Will show all resolved values from the token / client store
 

@@ -8,6 +8,7 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
+27/10/2014 2.11.28
 21/10/2014 2.11.27
 29/9/2014 2.11.26
 24/9/2014 2.11.25
@@ -17,13 +18,16 @@
 30/7/2014 2.11.21
 9/4/2014 2.11.20
  
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.27)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.27/com.dexels.navajo.enterprise.war-2.11.27.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.27)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.27/com.dexels.navajo.server.deploy-2.11.27.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.28)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.28/com.dexels.navajo.enterprise.war-2.11.28.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.28)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.28/com.dexels.navajo.server.deploy-2.11.28.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.27)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.27/com.dexels.navajo.enterprise.war.sportlink-2.11.27.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.28)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.28/com.dexels.navajo.enterprise.war.sportlink-2.11.28.war )
 
 ### Release notes:
+- 2.11.27
+    - Removed System.err line that triggered JSON Serialize bug
+    - Access objects are uniquely identified by accessId+instance+group instead of just accessId
 - 2.11.27
     - Create and store Access object at entry at Dispatcher - update after completing service call
     - Support for  Workflow + piggyback data in MongoStore (NavajoStore)

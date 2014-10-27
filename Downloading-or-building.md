@@ -25,7 +25,7 @@
  - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.28)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.28/com.dexels.navajo.enterprise.war.sportlink-2.11.28.war )
 
 ### Release notes:
-- 2.11.27
+- 2.11.28
     - Removed System.err line that triggered JSON Serialize bug
     - Access objects are uniquely identified by accessId+instance+group instead of just accessId
 - 2.11.27

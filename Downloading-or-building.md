@@ -8,8 +8,7 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
-14/11/2014 2.11.30
-12/11/2014 2.11.29
+14/11/2014 2.11.31
 27/10/2014 2.11.28
 21/10/2014 2.11.27
 29/9/2014 2.11.26
@@ -20,17 +19,14 @@
 30/7/2014 2.11.21
 9/4/2014 2.11.20
  
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.30)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.30/com.dexels.navajo.enterprise.war-2.11.30.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.30)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.30/com.dexels.navajo.server.deploy-2.11.30.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.31)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.31/com.dexels.navajo.enterprise.war-2.11.31.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.31)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.31/com.dexels.navajo.server.deploy-2.11.31.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.30)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.30/com.dexels.navajo.enterprise.war.sportlink-2.11.30.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.31)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.31/com.dexels.navajo.enterprise.war.sportlink-2.11.31.war )
 
 ### Release notes:
-- 2.11.30
-    - Removed debug statement that flooded the logs
-    - Bugfix in AccessWrapper
-- 2.11.29
+- 2.11.31
     - Major refactoring of the Mongo Access store
     - Added StringSplitMap
 - 2.11.28

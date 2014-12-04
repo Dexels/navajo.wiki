@@ -8,6 +8,7 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
+14/11/2014 2.11.32
 14/11/2014 2.11.31
 27/10/2014 2.11.28
 21/10/2014 2.11.27
@@ -19,13 +20,16 @@
 30/7/2014 2.11.21
 9/4/2014 2.11.20
  
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.31)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.31/com.dexels.navajo.enterprise.war-2.11.31.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.31)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.31/com.dexels.navajo.server.deploy-2.11.31.war)
+ - Latest [Navajo Enterprise Non-OSGi Edition (2.11.32)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.32/com.dexels.navajo.enterprise.war-2.11.32.war )
+ - Latest [Navajo OpenSource Non-OSGi Edition (2.11.32)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.32/com.dexels.navajo.server.deploy-2.11.32.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.31)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.31/com.dexels.navajo.enterprise.war.sportlink-2.11.31.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.32)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.32/com.dexels.navajo.enterprise.war.sportlink-2.11.32.war )
 
 ### Release notes:
+- 2.11.32
+    - Bugfix in Mongo access store where top-level array messages were not stored properly
+    - Added HasIcalEventsbetween function
 - 2.11.31
     - Major refactoring of the Mongo Access store
     - Added StringSplitMap

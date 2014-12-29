@@ -8,25 +8,29 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
-14/11/2014 2.11.32
-14/11/2014 2.11.31
-27/10/2014 2.11.28
-21/10/2014 2.11.27
-29/9/2014 2.11.26
-24/9/2014 2.11.25
-16/9/2014 2.11.24
-12/9/2014 2.11.23
-12/9/2014 2.11.22
-30/7/2014 2.11.21
-9/4/2014 2.11.20
+- 29/12/2014 2.11.33
+- 14/11/2014 2.11.32
+- 14/11/2014 2.11.31
+- 27/10/2014 2.11.28
+- 21/10/2014 2.11.27
+- 29/9/2014 2.11.26
+- 24/9/2014 2.11.25
+- 16/9/2014 2.11.24
+- 12/9/2014 2.11.23
+- 12/9/2014 2.11.22
+- 30/7/2014 2.11.21
+- 9/4/2014 2.11.20
  
- - Latest [Navajo Enterprise Non-OSGi Edition (2.11.32)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.32/com.dexels.navajo.enterprise.war-2.11.32.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (2.11.32)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.32/com.dexels.navajo.server.deploy-2.11.32.war)
+### Navajo 
+- Latest [Navajo Enterprise Non-OSGi Edition (2.11.33)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.33/com.dexels.navajo.enterprise.war-2.11.33.war )
+- Latest [Navajo OpenSource Non-OSGi Edition (2.11.33)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.33/com.dexels.navajo.server.deploy-2.11.33.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.32)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.32/com.dexels.navajo.enterprise.war.sportlink-2.11.32.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.33)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.33/com.dexels.navajo.enterprise.war.sportlink-2.11.33.war )
 
 ### Release notes:
+- 2.11.33
+    - Added GetUTF8Length function
 - 2.11.32
     - Bugfix in Mongo access store where top-level array messages were not stored properly
     - Added HasIcalEventsbetween function
@@ -46,38 +50,38 @@
     - Access objects with in/out doc stored as a whole in seperate collection to allow longer storage
 - 2.11.25
     - Bugfixes in navajostore-mongo
- - 2.11.24
+- 2.11.24
     - Bugfixes and better support for navajostore-mongo
- - 2.11.23
+- 2.11.23
     - Fix for UTF-8 headers in Async Client
- - 2.11.22
+- 2.11.22
     - UTF-8 fixes. In some cases, encoding seemed to be dependent on the host system settings. This is incorrect, UTF-8 is the only allowed encoding.
- - 2.11.21
+- 2.11.21
     - Minor fix in Navajo Functions (OffsetDate)
- - 2.11.20
+- 2.11.20
     - Descriptions of properties can be overridden with a join message map construction
     - Maintenance release
- - 2.11.19
+- 2.11.19
     - Fix JSP problem in Tomcat ([Issue 227](https://github.com/Dexels/navajo/issues/227))
- - 2.11.17
+- 2.11.17
     - Fixed null pointer exception when using time triggers
     - Removed interrupted stacktrace when shutting down
     - No longer produce a stacktrace when no resolve script is present (OSGi only)
- - 2.11.15
+- 2.11.15
     - Fixed character encoding and mimetype of the JSON article output
     - Added support for serverready event (serverevent:serverready). This event is fired upon availability of the workflow engine
 
- - 2.11.13
+- 2.11.13
     -  Performance fix: do not use byte array for request (in servlet) anymore. Do not use file for response anymore (consequence: no more content-length)
     - removed connection.close header in response
     - Fixed problems with shared memory store.
 
- - 2.11.12
+- 2.11.12
     - Fix shutdown errors
     - Remove faulty req/min. window
     - Added parameters/useCluster switch to server.xml
 
- - 2.11.9
+- 2.11.9
     - Improve threading (navajo.api, navajo.core, navajo.queuemanager)
     - ~~Re-use global message creator (navajo.core)~~
     - Reduce log output (navajo.document, navajo.listeners.external)
@@ -85,7 +89,7 @@
     - Fix mail session bug in MailMap (navajo.adapters)
     - Filter diacritic charaters from PAIN adapter (navajo.adapters)
 
- - 2.11.8
+- 2.11.8
     - Fix for infinite (300000 millis) wait in NavajoMap
     - Fast pool size is now 4 x normal pool; priority is now 5 x normal pool; backlog is now 500 instead of 100
     - Added metrics support
@@ -93,7 +97,7 @@
     - Using distributed counters (TribalNumber) for triggered web services
     - Correctly clean up listeners for deceased Tribal member
     - TribeMemberDown event is NOT published only by the chief anymore. If chief is only one to act, make sure to implement it correctly in the given method.
- - 2.11.7
+- 2.11.7
     - Upgrade slf4j to from 1.6 to 1.7.x
     - Navajo document (Etags support added, digest based compares for binaries)
     - NavajoWrap collection improved to prevent premature cleanup
@@ -107,18 +111,18 @@
     - Fixed broken single table replication in DBReplication
     - Fixed removal of triggers in case workflow state is left
     - Added support for Tribal Workflow: all work flow instances are persisted in generic folder (not instance specific anymore); now possible to read workflow instance state (can be used from web services)
- - 2.11.6
+- 2.11.6
     - Minor fix in SoapListener / Biztalk (Enterprise only)
- - 2.11.5
+- 2.11.5
     - Build refactor: No longer is there a sportlink version, there is a sportlink artifact now.
- - 2.11.4
+- 2.11.4
     - Update functions
     - Minor fix in SoapListener / Biztalk (Enterprise only)
- - 2.11.3
+- 2.11.3
     - Minor fix in SoapListener / Biztalk (Enterprise only)
- - 2.11.2
+- 2.11.2
     - Minor fix in SoapListener / Biztalk (Enterprise only)
- - 2.11.1
+- 2.11.1
     - Add entity support in TML
     - Add operation support in TML
     - Add 'required' subtype support to TML [(issue 133)](https://github.com/Dexels/navajo/issues/133) (mainly improved API for adding/removing subtypes)
@@ -140,28 +144,28 @@
     - Added SharedStore implementation for sequences. Use tribemanager lock instead of sharedstore lock.
     - Added MongoGetSequence function
 
- - 2.10.10
+- 2.10.10
     - Fixed Tribal-awareness for Integrity violations
- - 2.10.9
+- 2.10.9
     - Grus (JDBC Connection Broker) now blocks when connections are full and unblocks when connection becomes available
     - Grus connections are now resilient to duplicate free connection calls. Duplicate calls are recognized and ignored.
     - Now using Distributed Reference Count to SharedStore when communication Navajo objects references in the cluster. SharedStore objects are cleaned when reference count is 0.
     - Navajo Database Trigger now uses single threaded thread pool to process DatabaseMutation objects.
     - Fixed issue when updating Navajo Database Trigger in workflow definition
- - 2.10.8
+- 2.10.8
     - Fixed HTTPS support in ClientInterface using setHttps(true)
     - Added support for client certificates: using setClientCertificate in ClientInterface
     - Fixed HTTPS support in Asynchronous client
     - Added support for client certificates: using setClientCertificate in AsyncClient
     - Fix NavajoMap problem with remote HTTP resources
 
- - 2.10.7
+- 2.10.7
     - Refactored Grus SQL Connection Broker.
     - Navajo Database Trigger are now based on Tribal Topic. Supporting multiple triggers on the same table using only 1 event on the database side. Also Navajo Database Triggers are now resilient to Navajo instance restarts.
     - Navajo Map to external Navajo servers is now based on Async Jetty HTTP client
     - Added support for publish/subscribe (Topic) in TribeManager. Implemented for Hazelcast TribeManager.
     - Added MongoDB/GridFS implementation for SharedStore Interface.
- - 2.10.4 
+- 2.10.4 
     - Hazelcast implementation of TribeManager
     - Hazelcast implementation of SharedStoreInterface
     - Removed JGroups implementations
@@ -171,12 +175,12 @@
     - Navajo Mongo supports multiple replica set hosts
     - Dump Navajo request before validations block
    
- - 2.10.2 Update adapters (attachment, PAIN)
- - 2.9.40
+- 2.10.2 Update adapters (attachment, PAIN)
+- 2.9.40
   - Fix build problem in 2.9.39
- - 2.9.39
+- 2.9.39
   - Navajo document now supports extra date format (patch for bad iOS code) 
- - 2.9.38 
+- 2.9.38 
   - MailMap supports attachment disposition. 
   - SQLMap: Legacy mode is now detected properly
   - SQLMap: Streamable result sets

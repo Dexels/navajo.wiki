@@ -33,6 +33,7 @@
 - 2.11.34
     - Detection of opening multiple database connections to same datasource in same thread
     - Timeout after 60 seconds rather than block forever, when opening a new connection when all available connections are in use.
+    - Add random element to the timeout parameter of a connection - prevents massive (re)connection bursts at specific intervals
 - 2.11.33
     - Added GetUTF8Length function
 - 2.11.32

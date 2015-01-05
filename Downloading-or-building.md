@@ -8,6 +8,7 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
+- 05/01/2015 2.11.35
 - 02/01/2015 2.11.34
 - 29/12/2014 2.11.33
 - 14/11/2014 2.11.32
@@ -23,13 +24,15 @@
 - 9/4/2014 2.11.20
  
 ### Navajo 
-- Latest [Navajo Enterprise Non-OSGi Edition (2.11.34)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.34/com.dexels.navajo.enterprise.war-2.11.34.war )
-- Latest [Navajo OpenSource Non-OSGi Edition (2.11.34)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.34/com.dexels.navajo.server.deploy-2.11.34.war)
+- Latest [Navajo Enterprise Non-OSGi Edition (2.11.35)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.35/com.dexels.navajo.enterprise.war-2.11.35.war )
+- Latest [Navajo OpenSource Non-OSGi Edition (2.11.35)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.35/com.dexels.navajo.server.deploy-2.11.35.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.34)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.34/com.dexels.navajo.enterprise.war.sportlink-2.11.34.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.35)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.35/com.dexels.navajo.enterprise.war.sportlink-2.11.35.war )
 
 ### Release notes:
+- 2.11.35
+    - Fix in SQLMap when opening multiple connections to same datasource from SingleValueQuery
 - 2.11.34
     - Detection of opening multiple database connections to same datasource in same thread
     - Timeout after 60 seconds rather than block forever, when opening a new connection when all available connections are in use.

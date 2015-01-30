@@ -8,6 +8,7 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
+- 30/01/2015 2.11.37
 - 09/01/2015 2.11.36
 - 05/01/2015 2.11.35
 - 02/01/2015 2.11.34
@@ -25,13 +26,17 @@
 - 9/4/2014 2.11.20
  
 ### Navajo 
-- Latest [Navajo Enterprise Non-OSGi Edition (2.11.36)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.36/com.dexels.navajo.enterprise.war-2.11.36.war )
-- Latest [Navajo OpenSource Non-OSGi Edition (2.11.36)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.36/com.dexels.navajo.server.deploy-2.11.36.war)
+- Latest [Navajo Enterprise Non-OSGi Edition (2.11.37)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.37/com.dexels.navajo.enterprise.war-2.11.37.war )
+- Latest [Navajo OpenSource Non-OSGi Edition (2.11.37)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.37/com.dexels.navajo.server.deploy-2.11.37.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.36)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.36/com.dexels.navajo.enterprise.war.sportlink-2.11.36.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.37)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.37/com.dexels.navajo.enterprise.war.sportlink-2.11.37.war )
 
 ### Release notes:
+- 2.11.37
+    - Updated ICalMap to use Ical4j
+    - Improved logging for threads with multiple connections to same datasource
+    - Added logging when running low on available connections to a datasource
 - 2.11.36
     - Updated edtftpj.jar (ftp Java-client) to version 2.0.4 supporting specification of port numbers
 - 2.11.35

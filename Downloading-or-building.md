@@ -8,6 +8,7 @@
 **Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
+- 23/03/2015 2.11.41
 - 20/02/2015 2.11.40
 - 30/01/2015 2.11.39
 - 30/01/2015 2.11.38
@@ -22,13 +23,15 @@
 - 21/10/2014 2.11.27
  
 ### Navajo 
-- Latest [Navajo Enterprise Non-OSGi Edition (2.11.40)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.40/com.dexels.navajo.enterprise.war-2.11.40.war )
-- Latest [Navajo OpenSource Non-OSGi Edition (2.11.40)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.40/com.dexels.navajo.server.deploy-2.11.40.war)
+- Latest [Navajo Enterprise Non-OSGi Edition (2.11.41)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/2.11.41/com.dexels.navajo.enterprise.war-2.11.41.war )
+- Latest [Navajo OpenSource Non-OSGi Edition (2.11.41)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/2.11.41/com.dexels.navajo.server.deploy-2.11.41.war)
 
 ### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.40)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.40/com.dexels.navajo.enterprise.war.sportlink-2.11.40.war )
+ - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (2.11.41)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/2.11.41/com.dexels.navajo.enterprise.war.sportlink-2.11.41.war )
 
 ### Release notes:
+- 2.11.41
+    - Updated REST adapter
 - 2.11.40
     - Fixed character encoding in XMLMap
 - 2.11.39

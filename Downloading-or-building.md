@@ -32,6 +32,7 @@
 ### Release notes:
 - 2.11.41
     - Updated REST adapter
+    - Updated IcalMap adapter
 - 2.11.40
     - Fixed character encoding in XMLMap
 - 2.11.39

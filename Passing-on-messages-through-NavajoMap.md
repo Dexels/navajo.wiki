@@ -63,7 +63,7 @@ Finally test3 defines a 'testxml3' message, with two properties. The properties 
 
 #### Output ####
 The output when calling test is:
-```
+```xml
 <message name="testxml1" type="simple">
     <property description="prop1 test1" name="prop1" value="abc" length="" type="string"/>
     <property description="prop2 test2" name="prop2" value="def" length="" type="string"/>

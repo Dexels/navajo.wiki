@@ -3,7 +3,7 @@ NavajoMap offers multiple mechanisms to pass messages on. Functions such as send
 ### sendThrough ###
 The entire current input navajo is copied to the request of the to-be-called webservice. 
 Optionally, additional properties can be added using the createproperty construction: 
-```
+```xml
 <map.navajomap sendThrough="true">
         <navajomap.createproperty name="'/ExtraMessage/Property'" value="'SomeAdditionalValue'"/>
         <navajomap.callwebservice name="'testscript'" />

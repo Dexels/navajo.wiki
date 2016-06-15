@@ -20,8 +20,10 @@ This function, which expects a comma-seperated String as value, copies messages 
 This function, which expects a comma-seperated String as value, copies messages from the current INPUT document to the to-be-called webservice. It is an alternative to using 'navajomap.createproperty' (which needs to be called for each property) or using the CopyMessage adapter.
 
 ### appendTo ###
+Set this to the message path to which the result of the called service needs to be appended. Always used in conjunction with append().
 
 ### append ###
+This property can be used to retrieve a specific message from the resulting webservice call. If set to "/",  the entire result will be appended to the current output message pointer. If this is set to an empty string, the result of the webservice call will replace the current output document.
 
 ## Example ##
 To illustrate their usage, consider the following example. It consists of three webservices, test1-3.

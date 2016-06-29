@@ -13,6 +13,11 @@ Optionally, additional properties can be added using the createproperty construc
 ### useCurrentOutDoc ###
 The entire current output navajo is copied, and used as input for the request to the to-be-called webservice.
 
+### sendThrough and useCurrentOutDoc ###
+A combination of the above options.
+Quite usefull when calling another navajomap which needs the current indoc and whatever you add through include files or something else.
+This setup is pretty common for Mongo style webservices, so you can include the datasource, collections message and do the rest as desired.
+
 ### useCurrentMessages ###
 This function, which expects a comma-seperated String as value, copies messages from the current OUTPUT document to the to-be-called webservice. When 'useCurrentOutDoc' is used with the intention of passing these messages on, this function can be used as an alternative.
 

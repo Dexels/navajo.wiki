@@ -210,3 +210,7 @@ Currently, the Etag field is not mandatory in PUT/DELETE operations, although it
 **Open Issues**
 
 Use separate folder for entity declarations, same way as we separate folders for workflows.
+
+Tips/options:
+- use developer=true in the url for usage without putting it in en entitymapping file
+- use ?ignoreKeys=true in extends (extends="navajo://replicate/Person?ignoreKeys=true") to skip keys

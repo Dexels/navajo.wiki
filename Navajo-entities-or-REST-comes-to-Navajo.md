@@ -183,10 +183,50 @@ http://navajoserver/entity/SearchPerson?LastName=Jansen&ToAge=50
 ```
 In search result is modelled using the Entity. In this case an array message Persons that will be populated with message elements containing a property PersonId. The PersonId property refers to a Person Entity using the reference attribute.
 
+## Entity documentation
+At the `/entityDocumentation` servlet, a live-generated documentation page is available which lists the available operations, and their in- and output.
+
+### Comments
+It's possible to add a description to an operation, to describe its use and possible side-effects to the API user. To do so, add a `description=""` attribute to your operation. The description will be shown in the documentation.
+
+Furthermore it's possible to add descriptions to properties of your entity. For example, to specify the date format for a birthdate field. Use the `description=""` attribute of the property to add it to the documentation.
+
+## Entity mapper
+Entities are exposed to the outside world using an entity-mapper. This allows you to write an entity once, and expose it at multiple endpoints.
+
+For each desired endpoint, create a directory in the scripts-entity directory. In this directory, create a xml file that must end with 'entitymapping.xml'. It's possible to give a prefix to clarify which entitymapping it concerns. The entitymapping.xml file uses the TML structure, with a single array message 'entities'. For each exposed entity, it should contain an array_element.
+
+### Example
+Consider we have a Person entity. We define this entity at scripts/entity/definitions/Person.xml.
+We want to offer this Person entity in two different API's, at <server>/entity/service1/Person and <server>/entity/service2/Person.
+To to so, create two mapping files:
+* scripts/entity/service1/service1-entitymapping.xml
+* scripts/entity/service1/service2-entitymapping.xml
+
+The contents of this mapping will then be:
+```xml
+<tml>
+  <message name="entities" type="array">
+    <message name="entities" type="array_element">
+      <property name="entity" value="definitions/Person" />
+    </message>
+  </message>
+</tml>
+```
+
+You can check the result at the entity documentation pages:
+* <server>/entityDocumentation/service1
+* <server>/entityDocumentation/service2
+
+Both should now offer the Person operations.
+
+Note that the mapper can be bypassed (both for documentation and entity calls) using the `developer=true` URL parameter.
+
 ## Practical issues
+
 ### Output of POST/PUT
-It is undefined what the output of a POST/PUT operation must be. To provide a uniform output no matter how the service behind the POST or PUT is implemented, a GET is performed after the POST or PUT using the same input document and its output is returned. 
-Only in the cases where no GET operation is defined on an entity, or the GET results in an exception, the original result is returned.
+It is undefined what the output of a POST/PUT operation must be. If the result of a POST or PUT operation contains the entity message, this will be used as output. It is up to the script developer to construct a reasonable output.
+If the entity message cannot be found, a GET operation is attempted. If this succeeds, it will be used as output. 
 
 ### Output format
 Use the HTTP Accept header to indicate your desired output. At the moment of this writing the following formats are supported:
@@ -194,7 +234,7 @@ Use the HTTP Accept header to indicate your desired output. At the moment of thi
 * application/xml
 * application/tml
 
-You can override this format by adding a trailing "`.<format>`" to your URL. 
+You can override this format by adding a trailing "`.<format>`" to the entity part of your URL (e.g. ` entity/service1/Person.xml?PersonId=a`. 
 
 ### Etag caching
 The API uses the [HTTP Etag](http://en.wikipedia.org/wiki/HTTP_ETag) field for caching. The Etag field is added as an extra message in the output (`/__Entity__/ETag`). Furthermore, the HTTP Etag header is set in the reply. 
@@ -212,5 +252,4 @@ Currently, the Etag field is not mandatory in PUT/DELETE operations, although it
 Use separate folder for entity declarations, same way as we separate folders for workflows.
 
 Tips/options:
-- use developer=true in the url for usage without putting it in en entitymapping file
 - use ?ignoreKeys=true in extends (extends="navajo://replicate/Person?ignoreKeys=true") to skip keys

@@ -72,7 +72,7 @@ https://dzone.com/articles/what-are-reactive-streams-in-java
 <reactive>
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
 		<param name="query">{}</param>
-		<stream messageName="Club" isArray.eval="true"/>
+		<stream messageName="Club" isArray:="true"/>
 	</source.mongo>
 </reactive>
 ```
@@ -83,7 +83,7 @@ The top level tag contains one or more ‘source.*’ tags. If there is just one
 ```xml
 <source.mongo resource="mongoreplicate" collection="Club" operation="find">
 	<param name="query">{}</param>
-	<stream messageName="Club" isArray.eval="true"/>
+	<stream messageName="Club" isArray:="true"/>
 </source.mongo>
 ```
 #### Source
@@ -111,10 +111,11 @@ You can supply a child tag called ‘param’, and add the string literal as xml
 	</source.mongo>
 </reactive>
 ```
-You can supply an expression as an attribute, if you append ‘.eval’ to the attribute name:
+You can supply an expression as an attribute, if you append ‘:’ to the attribute name:
+(It gives a sort of Pascal like style to the language)
 ```xml
 <reactive>
-	<source.mongo resource.eval="'mongoreplicate'">
+	<source.mongo resource:="'mongoreplicate'">
 	</source.mongo>
 </reactive>
 ```
@@ -189,12 +190,12 @@ Let’s get back to our example:
 <reactive>
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
 		<param name="query">{}</param>
-		<stream messageName="Club" isArray.eval="true"/>
+		<stream messageName="Club" isArray:="true"/>
 	</source.mongo>
 </reactive>
 ```
 The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the ‘json style’ messages), and transforms it into ‘TML style’ events.
-Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ‘.eval’ if they need to be evaluated as an expression, or by param / param.eval sub tags)
+Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ‘:’ if they need to be evaluated as an expression, or by param / param.eval sub tags)
 The 'stream' transformer only works on 'Msg' style streams, and will always will return a event type stream. If the types mismatch, the stream will generate a compilation error before starting.
 
 For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameters is supplied, the compiler will throw an error before starting.
@@ -216,8 +217,8 @@ This is nice as a demo, but nobody wants a 120M XML file, lets add another trans
 <reactive>
 	<source.mongo resource="mongoreplicate" collection=“Club” operation="find">
 		<param name="query">{}</param>
-		<take count.eval="10"/>
-		<stream messageName="Club" isArray.eval="true"/>
+		<take count:="10"/>
+		<stream messageName="Club" isArray:="true"/>
 	</source.mongo>
 </reactive>
 ```
@@ -239,7 +240,7 @@ Let’s introduce another class of operator: the mapper.
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
 		<param name="query">{}</param>
 		<deleteAll name="Dispensation"/>
-		<msg.stream.event messageName="Club" isArray.eval="true"/>
+		<msg.stream.event messageName="Club" isArray:="true"/>
 	</source.mongo>
 ```
 
@@ -264,7 +265,7 @@ Another example, now a different data source, a SQL data source:
 ```xml
 	<source.sql resource="default">
 		<param name="query">select * from ORGANIZATION</param>
-		<stream messageName="Club" isArray.eval="true"/>
+		<stream messageName="Club" isArray:="true"/>
 	</source.sql>
 ```
 It’s pretty much the same. The query language is obviously different, and the collection and operation isn’t needed, but for the rest it is completely compatible.
@@ -276,7 +277,7 @@ Reactive scripts can also return binary data directly, without encoding it as ba
 <reactive mime="text/csv;UTF-8">
 	<source.mongo resource="aaa" collection="User" operation="find">
 		<param name="query">{}</param>
-		<take count.eval="10"/>
+		<take count:="10"/>
 		<csv columns="username,source,activated,replicated" delimiter=","/>
 	</source.mongo>
 </reactive>
@@ -286,7 +287,7 @@ The CSV transformer has output type ‘binary’, and because it is the last tra
 
 To add some metadata, you can add a mime type to the top level, so the client knows what’s coming based on the response header.
 #### Reducing
-Let’s do a bit more hard-core example. Until now, we only had one source, but sometimes we’d like to combine sources. I’ll use two SQL sources now, but we can mix and matchany kind of data source.
+Let’s do a bit more hard-core example. Until now, we only had one source, but sometimes we’d like to combine sources. I’ll use two SQL sources now, but we can mix and match any kind of data source.
 
 ```xml
 	<source.sql resource="sportlinkkernel">
@@ -296,15 +297,31 @@ Let’s do a bit more hard-core example. Until now, we only had one source, but 
 				<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
 				<param.eval>[ORGANIZATIONID]</param.eval>
 				<reduce>
-					<save to.eval=“[ATTRIBNAME]" value.eval="[ATTRIBVALUE]"/>
+					<save to:=“[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
 				</reduce>
 			</source.sql>
 			<store name="Attributes"/>
 		</mergeSingle>
-		<msg.stream.event messageName="Club" isArray.eval="false"/>
+		<msg.stream.event messageName="Club" isArray:="false"/>
 	</source.sql>
 ```
+The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you’d just do one single query and join the tables, but for now pretend these are different data sources)
 
+Note the ‘reduce’ transformer. The reduce transformer takes a stream of messages, and when the source has terminated it emits a single message. In most of the reactive streams model, there is not really a notion of mutable state. We have all kind of operators, something goes in, something goes out, but nothing really mutates.
+
+But if you think about it, that is something we want now: We want to take the stream of ORGANIZATIONATTRIBUTE records, and condense it into one single message. So as the records stream in, we need to remember the ones that came before.
+
+According to Mozilla:
+```
+The reduce() method applies a function against an accumulator and each element in the stream (from left to right) to reduce it to a single value.
+```
+
+
+```xml
+<reduce>
+	<save to:=“[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
+</reduce>
+```
 
 
 

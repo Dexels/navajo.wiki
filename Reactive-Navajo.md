@@ -68,24 +68,24 @@ Decent intro to reactive streams in Java, it’s worth a read:
 https://dzone.com/articles/what-are-reactive-streams-in-java
 
 ### Examples
-````
+```xml
 <reactive>
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
 		<param name="query">{}</param>
 		<stream messageName="Club" isArray.eval="true"/>
 	</source.mongo>
 </reactive>
-````
+```
 
 A reactive script has an optional ‘reactive’ top level tag, and reside in the ‘reactive/’ folder of a navajo project.
 The top level tag contains one or more ‘source.*’ tags. If there is just one top level source, you can omit the reactive tag, so it could look like:
 
-````
+```xml
 <source.mongo resource="mongoreplicate" collection="Club" operation="find">
 	<param name="query">{}</param>
 	<stream messageName="Club" isArray.eval="true"/>
 </source.mongo>
-````
+```
 #### Source
 A source tag is something that will emit zero or more messages, followed by an indication that that that source is done (or an error)
 
@@ -97,12 +97,12 @@ You can specify parameters in four ways:
 
 You can supply a string literal as a xml attribute
 
-````
+```xml
 <reactive>
 	<source.mongo resource="mongoreplicate">
 	</source.mongo>
 </reactive>
-````
+```
 You can supply a child tag called ‘param’, and add the string literal as xml content:
 ```xml
 <reactive>
@@ -111,5 +111,75 @@ You can supply a child tag called ‘param’, and add the string literal as xml
 	</source.mongo>
 </reactive>
 ```
+You can supply an expression as an attribute, if you append ‘.eval’ to the attribute name:
+```xml
+<reactive>
+	<source.mongo resource.eval="'mongoreplicate'">
+	</source.mongo>
+</reactive>
+```
+You can supply a child tag called ‘param.eval’ and add an expression as xml content
+```xml
+<reactive>
+	<source.mongo>
+		<param.eval name="resource">'mongoreplicate'</param>
+	</source.mongo>
+</reactive>
+```
+The resources are generally the same as the others in Navajo. So right now for SQL, MongoDB and Kafka you can use all the datasources you are used to using. 
 
+The expression language is the same one as in Navajo and Tipi, you can use all the keywords and functions.
+
+If you are using string literals you’d generally use option 1 or 2 (I created it to not always need the single-quotes-within-double-quotes as we have in Tipi)
+
+For short params I’d say use an attribute, for long ones (or ones that contain quotes) use a child tag.
+
+####Type
+All sources have a type. This is a different kind of type than the regular ‘string, integer etc.’ type. This types are a bit more on macro level.
+
+The most common one, at this time all sources emit those is:
+
+#####Msg
+The most common one, all sources (for now) emit those. A message source is a source of 0 or more immutable messages (Instances of the ImmutableMessage class). Like a JSON object, each message can have named properties of all the types known to Navajo (except binaries), named sub-messages, and named lists of submessages.
+
+#####Singlemessage
+One single message. Not zero, not more than one. Matters for some of the transformers, we will use it in the reducer. For the rest, it is the same as a Msg
+
+#####Event
+A stream of message events. An event is a streamed version of a message. The best way to look at this as xml tags. For example a message has a start event and an end event. 
+A message with a submessage will have the following events:
+
+ - [messagestart name=outer]
+ - [messagestart name=inner]
+ - [messageend]
+ - [messageend]
+
+There are other events, these are the types:
+
+```java
+	public enum NavajoEventTypes {
+		MESSAGE_STARTED,
+		MESSAGE,
+		ARRAY_STARTED,
+		ARRAY_ELEMENT,
+		ARRAY_DONE,
+		NAVAJO_DONE,
+		NAVAJO_STARTED,
+		ARRAY_ELEMENT_STARTED,
+		MESSAGE_DEFINITION_STARTED,
+		MESSAGE_DEFINITION,
+		BINARY_STARTED,
+		BINARY_CONTENT,
+		BINARY_DONE
+	}
+```
+With those we can reproduce any Navajo object. (Note that properties and selections are contained in MESSAGE or ARRAY_ELEMENT, and any header elements are contained in NAVAJO_STARTED. Methods are contained in NAVAJO_DONE
+
+It is important to realize that ordering is crucial.
+
+##### Eventstream
+A stream of event streams. A bit meta, but if I call a service (reactive or not) I get back a stream of events. The ‘msg.call.eventstream’ transformer returns these, I’ll get to that later.
+
+##### Data
+A piece of binary data, without any wrapping or context, modeled by a byte array.
 

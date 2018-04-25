@@ -33,4 +33,50 @@ In classic blocking code it is really difficult to cancel something. Take the fo
  - The service queries a database, and starts retrieving a (big) data set
  - .. but the client drops its connection for whatever reason
 
+In our ‘classic’ situation, our script will continue doing everything and crash when trying to write the result set back to the client.
+
+Reactive scripts can propagate the ‘cancel’ to the source. In this case, when the connection is dropped, it can inform the database that it can stop retrieving data.
+
+Again, when everything is running smooth this seems an academic edge case, but when the load is high and networks get saturated it degrades much more gracefully.
+
+#### Reactive Streams
+The reactive Navajo scripts are based on reactive streams API’s. 
+Reactive streams is a project (originally ported from dotnet) to make working with non blocking data sources a bit easier.
+
+The fundamental difference between a script and a stream is that a script is a series of instructions that we follow sequentially:
+
+A script would do for example (very much pseudo code):
+ $> Query database
+ $> For each row:
+	- add output row to response
+ $> write response to client
+
+I assume this is pretty familiar: It will move through these ‘instructions’ sequentially, and loop over every row.
+
+A (reactive) stream would do something like this:
+
+ $> Query database | transform row to output row | write to client
+
+(if you understand my unix pipe ‘|’ usage)
+
+This will build the pipeline, and activate it. The pipeline will run until 1) the source (the database) has no more data to give and completes, or 2) the sink (the client) indicates that it is no longer interested in data.
+There is no notion of sequential instructions, but there is a notion of sequential processors on an ‘assembly line’
+
+It seems similar, but it does require a change in thinking. Some things you can easily do in a script but not in a reactive stream, and some things that are impossible in a script are easy in a stream.
+
+Decent intro to reactive streams in Java, it’s worth a read:
+https://dzone.com/articles/what-are-reactive-streams-in-java
+
+### Examples
+````
+<reactive>
+	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
+		<param name="query">{}</param>
+		<stream messageName="Club" isArray.eval="true"/>
+	</source.mongo>
+</reactive>
+````
+
+A reactive script has an optional ‘reactive’ top level tag, and reside in the ‘reactive/’ folder of a navajo project.
+The top level tag contains one or more ‘source.*’ tags. If there is just one top level source, you can omit the reactive tag, so it could look like:
 

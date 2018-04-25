@@ -208,7 +208,7 @@ frank@MacBook-Frank-2:~$ curl -H "X-Navajo-Service:mongobasic" -H "X-Navajo-user
                                  Dload  Upload   Total   Spent    Left  Speed
 100  120M    0  120M    0     0  7168k      0 --:--:--  0:00:17 --:--:-- 8186k
 ```
-This basically downloads the entire club collection from the KNVB, and returns 120M of XML data. This is something you can not do with a regular script, it would completely cripple the application server, but the reactive script runs fine and spits out the data in a few seconds.
+This basically downloads the entire club collection from the KNVB, and returns 120M of XML data. This is something you can not do with a regular script, it would completely cripple the application server, but the reactive script runs fine and spits out the data in a few seconds. You could also try to run this script form the tester.js in Navajo, but that will simply make your browser run out of memory.
 
 This is nice as a demo, but nobody wants a 120M XML file, lets add another transformer:
 
@@ -231,6 +231,81 @@ Remember that it does not query everything and throws away everything beyond the
 
 Generally though, this should be pretty efficient, nearly as efficient as propagating the ‘take’ to the database, in this case by using ‘limit’ in mongodb.
 
-I've implemented some transformers that seemed useful to me, and I try to use the same names as the ones defined in the Reactive Streams library. 
+I've implemented some transformers that seemed useful to me, and I try to use the same names as the ones defined in the Reactive Streams library [http://reactivex.io/documentation/operators/take.html]. Browsing this documentation is useful getting used to the concepts and language.
+
+#### Mappers
+Let’s introduce another class of operator: the mapper.
+```xml
+	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
+		<param name="query">{}</param>
+		<deleteAll name="Dispensation"/>
+		<msg.stream.event messageName="Club" isArray.eval="true"/>
+	</source.mongo>
+```
+
+I’ve added the ‘deleteAll’ mapper. A mapper is like a transformer, but only affects one message at the time, and it will always take a message and supply a message.
+
+The ‘deleteAll’ mapper deletes a sub message from each message that passes through.
+
+Mappers are pretty easy to make (essentially a message->message function) and I haven’t put in a lot of effort to make them complete or intuitive. Right now there following exist:
+set,setkv,store,delete,deleteAll,rename,dump,saveAll,save,store
+
+I’ll get back later on the more exotic ones.
+
+Again, you can configure parameters in the same way as sources or transformers
+
+It is important to understand the difference between a mapper and a transformer, as it can be a bit subtle. A transformer affects the stream, a mapper affects the items of a stream.
+
+By extension, a transformer could also affect the messages inside the stream, but a mapper only has a perspective of one message at a time, and every input message results in exactly one output message.
+
+That said, in many situations you can use them interchangeably: In a source you can mix transformers and mappers freely (In reality, the compiler will create a 'single' transformer around every mapper)
+
+Another example, now a different data source, a SQL data source:
+```xml
+	<source.sql resource="default">
+		<param name="query">select * from ORGANIZATION</param>
+		<stream messageName="Club" isArray.eval="true"/>
+	</source.sql>
+```
+It’s pretty much the same. The query language is obviously different, and the collection and operation isn’t needed, but for the rest it is completely compatible.
+
+### Binary data
+Reactive scripts can also return binary data directly, without encoding it as base64 and wrapping it in XML. It does require the client to be cool with it though, and check the Content-Type of the response before trying to parse it as XML.
+
+```xml
+<reactive mime="text/csv;UTF-8">
+	<source.mongo resource="aaa" collection="User" operation="find">
+		<param name="query">{}</param>
+		<take count.eval="10"/>
+		<csv columns="username,source,activated,replicated" delimiter=","/>
+	</source.mongo>
+</reactive>
+```
+It queries a mongo database in this case, and uses the ‘csv’ transformer.
+The CSV transformer has output type ‘binary’, and because it is the last transformer of the source, it means that the effective output type of the source is now binary, and it will simply stream that to the client.
+
+To add some metadata, you can add a mime type to the top level, so the client knows what’s coming based on the response header.
+#### Reducing
+Let’s do a bit more hard-core example. Until now, we only had one source, but sometimes we’d like to combine sources. I’ll use two SQL sources now, but we can mix and matchany kind of data source.
+
+```xml
+	<source.sql resource="sportlinkkernel">
+		<param name="query">select * from ORGANIZATION</param>
+		<mergeSingle>
+			<source.sql resource="sportlinkkernel">
+				<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
+				<param.eval>[ORGANIZATIONID]</param.eval>
+				<reduce>
+					<save to.eval=“[ATTRIBNAME]" value.eval="[ATTRIBVALUE]"/>
+				</reduce>
+			</source.sql>
+			<store name="Attributes"/>
+		</mergeSingle>
+		<msg.stream.event messageName="Club" isArray.eval="false"/>
+	</source.sql>
+```
+
+
+
 
 

@@ -80,3 +80,36 @@ https://dzone.com/articles/what-are-reactive-streams-in-java
 A reactive script has an optional ‘reactive’ top level tag, and reside in the ‘reactive/’ folder of a navajo project.
 The top level tag contains one or more ‘source.*’ tags. If there is just one top level source, you can omit the reactive tag, so it could look like:
 
+````
+<source.mongo resource="mongoreplicate" collection="Club" operation="find">
+	<param name="query">{}</param>
+	<stream messageName="Club" isArray.eval="true"/>
+</source.mongo>
+````
+#### Source
+A source tag is something that will emit zero or more messages, followed by an indication that that that source is done (or an error)
+
+A source takes parameters, this example, a mongo source (source.mongo) takes resource (string), collection (string), operation (string) and query (string)
+#### Parameters
+You can specify parameters in four ways: 
+
+(For this example, I’ll omit the other parameters.)
+
+You can supply a string literal as a xml attribute
+
+````
+<reactive>
+	<source.mongo resource="mongoreplicate">
+	</source.mongo>
+</reactive>
+````
+You can supply a child tag called ‘param’, and add the string literal as xml content:
+````xml
+<reactive>
+	<source.mongo>
+		<param name="resource">mongoreplicate</param>
+	</source.mongo>
+</reactive>
+````
+
+

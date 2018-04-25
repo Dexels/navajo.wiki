@@ -157,21 +157,21 @@ A message with a submessage will have the following events:
 There are other events, these are the types:
 
 ```java
-	public enum NavajoEventTypes {
-		MESSAGE_STARTED,
-		MESSAGE,
-		ARRAY_STARTED,
-		ARRAY_ELEMENT,
-		ARRAY_DONE,
-		NAVAJO_DONE,
-		NAVAJO_STARTED,
-		ARRAY_ELEMENT_STARTED,
-		MESSAGE_DEFINITION_STARTED,
-		MESSAGE_DEFINITION,
-		BINARY_STARTED,
-		BINARY_CONTENT,
-		BINARY_DONE
-	}
+public enum NavajoEventTypes {
+	MESSAGE_STARTED,
+	MESSAGE,
+	ARRAY_STARTED,
+	ARRAY_ELEMENT,
+	ARRAY_DONE,
+	NAVAJO_DONE,
+	NAVAJO_STARTED,
+	ARRAY_ELEMENT_STARTED,
+	MESSAGE_DEFINITION_STARTED,
+	MESSAGE_DEFINITION,
+	BINARY_STARTED,
+	BINARY_CONTENT,
+	BINARY_DONE
+}
 ```
 With those we can reproduce any Navajo object. (Note that properties and selections are contained in MESSAGE or ARRAY_ELEMENT, and any header elements are contained in NAVAJO_STARTED. Methods are contained in NAVAJO_DONE
 
@@ -182,4 +182,55 @@ A stream of event streams. A bit meta, but if I call a service (reactive or not)
 
 #### Data
 A piece of binary data, without any wrapping or context, modeled by a byte array.
+
+### Transformers
+Let’s get back to our example:
+```xml
+<reactive>
+	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
+		<param name="query">{}</param>
+		<stream messageName="Club" isArray.eval="true"/>
+	</source.mongo>
+</reactive>
+```
+The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the ‘json style’ messages), and transforms it into ‘TML style’ events.
+Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ‘.eval’ if they need to be evaluated as an expression, or by param / param.eval sub tags)
+The 'stream' transformer only works on 'Msg' style streams, and will always will return a event type stream. If the types mismatch, the stream will generate a compilation error before starting.
+
+For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameters is supplied, the compiler will throw an error before starting.
+
+This script is an example of what you can do with a reactive script. You could code this in a regular script without any problem, but the server will simply run out of memory (at least for a large union). It essentially downloads the entire club collection from MongoDb and transforms it to XML.
+
+We could run this using curl:
+```bash
+frank@MacBook-Frank-2:~$ curl -H "X-Navajo-Service:mongobasic" -H "X-Navajo-username:ROOT" -H "X-Navajo-password:R20T" localhost:9090/stream/KNVB >output
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  120M    0  120M    0     0  7168k      0 --:--:--  0:00:17 --:--:-- 8186k
+```
+This basically downloads the entire club collection from the KNVB, and returns 120M of XML data. This is something you can not do with a regular script, it would completely cripple the application server, but the reactive script runs fine and spits out the data in a few seconds.
+
+This is nice as a demo, but nobody wants a 120M XML file, lets add another transformer:
+
+```xml
+<reactive>
+	<source.mongo resource="mongoreplicate" collection=“Club” operation="find">
+		<param name="query">{}</param>
+		<take count.eval="10"/>
+		<stream messageName="Club" isArray.eval="true"/>
+	</source.mongo>
+</reactive>
+```
+I’ve added the ‘take’ transformer. The ‘take’ transformer will accept the supplied number of items, and then signal the source that it should stop emitting, so this transformer will emit the first 10 documents from this query.
+
+The ‘count’ parameter should be an integer, and you can configure transformers exactly the same way as sources. In this case though, you can’t use a string literal as it is not a string, so you should use some kind of expression.
+
+Again the name ‘take’ means that the take operator takes messages and emits messages.
+
+Remember that it does not query everything and throws away everything beyond the first 10, it will actively cancel the source. If the source will respect that or not depends on the implementation of the source though. If you build a naïve source that just keeps on emitting the ‘take’ transformer will discard them, but you might waste a lot of resources.
+
+Generally though, this should be pretty efficient, nearly as efficient as propagating the ‘take’ to the database, in this case by using ‘limit’ in mongodb.
+
+I've implemented some transformers that seemed useful to me, and I try to use the same names as the ones defined in the Reactive Streams library. 
+
 

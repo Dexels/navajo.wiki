@@ -311,6 +311,21 @@ Note the ‘reduce’ transformer. The reduce transformer takes a stream of mess
 
 But if you think about it, that is something we want now: We want to take the stream of ORGANIZATIONATTRIBUTE records, and condense it into one single message. So as the records stream in, we need to remember the ones that came before.
 
+Before I'll get into this one, I want do do a slightly simpler example.
+
+```xml
+<source.mongo  resource="mongoreplicate" collection="Club" operation="find" query="{}">
+	<reduce>
+		<save to="Count" value:="[@Count] + [InsertCount]"/>
+	</reduce>
+	<set Total:="[@Count]"/>
+	<stream messageName="Counted" isArray:="false"/>
+</source.mongo>
+```
+In a nutshell: Query the club collection, and count the number of clubs (again, you could simply do a count in the database, but that isn't the point now)
+
+
+
 According to Mozilla:
 ```
 The reduce() method applies a function against an accumulator and each element in the stream (from left to right) to reduce it to a single value.

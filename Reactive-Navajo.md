@@ -134,18 +134,18 @@ If you are using string literals you’d generally use option 1 or 2 (I created 
 
 For short params I’d say use an attribute, for long ones (or ones that contain quotes) use a child tag.
 
-####Type
+### Type
 All sources have a type. This is a different kind of type than the regular ‘string, integer etc.’ type. This types are a bit more on macro level.
 
 The most common one, at this time all sources emit those is:
 
-#####Msg
+##### Msg
 The most common one, all sources (for now) emit those. A message source is a source of 0 or more immutable messages (Instances of the ImmutableMessage class). Like a JSON object, each message can have named properties of all the types known to Navajo (except binaries), named sub-messages, and named lists of submessages.
 
-#####Singlemessage
+##### Singlemessage
 One single message. Not zero, not more than one. Matters for some of the transformers, we will use it in the reducer. For the rest, it is the same as a Msg
 
-#####Event
+##### Event
 A stream of message events. An event is a streamed version of a message. The best way to look at this as xml tags. For example a message has a start event and an end event. 
 A message with a submessage will have the following events:
 
@@ -177,9 +177,9 @@ With those we can reproduce any Navajo object. (Note that properties and selecti
 
 It is important to realize that ordering is crucial.
 
-##### Eventstream
+#### Eventstream
 A stream of event streams. A bit meta, but if I call a service (reactive or not) I get back a stream of events. The ‘msg.call.eventstream’ transformer returns these, I’ll get to that later.
 
-##### Data
+#### Data
 A piece of binary data, without any wrapping or context, modeled by a byte array.
 

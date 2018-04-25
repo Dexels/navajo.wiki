@@ -104,12 +104,12 @@ You can supply a string literal as a xml attribute
 </reactive>
 ````
 You can supply a child tag called ‘param’, and add the string literal as xml content:
-````xml
+```xml
 <reactive>
 	<source.mongo>
 		<param name="resource">mongoreplicate</param>
 	</source.mongo>
 </reactive>
-````
+```
 
 

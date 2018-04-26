@@ -435,22 +435,47 @@ Before I'll get into this one, I want do do a slightly simpler example.
 	<stream messageName="Counted" isArray:="false"/>
 </source.mongo>
 ```
-In a nutshell: Query the club collection, and count the number of clubs (again, you could simply do a count in the database, but that isn't the point now)
-
-
-
-According to Mozilla:
-```
-The reduce() method applies a function against an accumulator and each element in the stream (from left to right) to reduce it to a single value.
-```
-
-
+### Concatenating sources
+We can use more than one source on the top level script, these sources will be concatenated:
 ```xml
-<reduce>
-	<save to:=“[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
-</reduce>
+<reactive parallel="2">
+	<source.mongo resource="mongoreplicate" collection="Club" operation="find" query="{}">
+		<take count:="5"/>
+		<stream messageName="Club" isArray:="true"/>
+	</source.mongo>
+	<source.mongo resource="mongoreplicate" collection="Person" operation="find" query="{}">
+		<take count:="5"/>
+		<stream messageName="Person" isArray:="true"/>
+	</source.mongo>
+</reactive>
 ```
+No surprises there, but we can add a ‘parallel’ attribute to the top-level tag. This indicates how many of the sources can run at the same time (the default is 1). So in this case, it will start both queries at the same time. The first one will start streaming to the client, the second one can’t move its data to the client yet (as we do guarantee the order of the sources) so it will backpressure (=pausing a stream because the subscriber downstream can not accept message yet) after a few messages. When the first source is done, the second will stream to the client. In this case, the parallel execution will only get you about 10% better performance.
 
+We could allow fancier setups: We could allow the ‘prefetch’ of every source to be configurable (basically reduce latency at the cost of some memory), or even a setup for when we don’t need to guarantee the order at all. In that case, both sources can stream and mix the messages. In this case that would make no sense, as we would end up with an array of clubs and persons mixed randomly, but I have no doubt there are useful scenarios for this, and then the speed increase of parallel execution might be much greater.
 
+### External cancellation
+
+You can kill running reactive scripts much more effectively than blocking scripts. If you want to cancel a running reactive script for whatever reason, if all the sources and transformers behave, that should always be possible.
+
+This opens up some possibilities when dealing with scripts that are stuck. For example we could specify a max running time for a script, and if it takes longer it will cancel.
+We can’t really do that for a blocking script: We can close the connection to the client so it looks like it canceled to the client, but we can’t make the thread stop doing what it is doing. The only tools we have now is either make the code check often to see if it is still supposed to be running or by cancelling some external query like a database session.
+
+### Strong typing
+
+I distinct advantage of this programming style is that you get a lot less runtime errors if favour of compile time errors. In threaded code, we sequentially run through code and fail when we hit a piece of faulty code. Compilers etc. will catch the more obvious problems, but a lot can still go wrong.
+
+In this reactive model, we first build the pipeline, connect all the sources, transformers and mappers and only when that all worked out, we start connecting to sources and supplying data. Every error we can catch before we introduce external data and infrastructure is a win, as we can be sure that the error is in the code (and not some connection failure or something). If we do get a runtime error, we can make a lot more assumptions about the code itself, and start looking at unexpected behaviour of sources or unexpected kinds of data.
+
+We can also create much better error messages than usual, as we can explain what is wrong in a more ‘holistic’ setting, instead of having a error message that basically says “I crashed here”.
+
+Right now in Navajo I don’t eagerly compile reactive scripts, so if there is a problem in the code, it will only manifest itself when we run it (so the compile time errors still look quite a bit like runtime errors) but this is quite fixable, as compiling is pretty quick, a lot faster than Java or Scala.
+
+## Future work
+
+### JDBC
+At the moment, JDBC (the API we use to access all SQL databases) is a blocking API, so in terms of reducing thread blocking we don’t win anything compared to blocking code when connecting to a database (the memory consumption part still stands, though).
+There is work underway for a standard for non-blocking drivers for SQL databases, the API should arrive in Java ~~10~~ or 11.
+
+[https://blogs.oracle.com/java/jdbc-next:-a-new-asynchronous-api-for-connecting-to-a-database]
 
 

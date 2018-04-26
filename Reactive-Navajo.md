@@ -476,6 +476,6 @@ Right now in Navajo I don’t eagerly compile reactive scripts, so if there is a
 At the moment, JDBC (the API we use to access all SQL databases) is a blocking API, so in terms of reducing thread blocking we don’t win anything compared to blocking code when connecting to a database (the memory consumption part still stands, though).
 There is work underway for a standard for non-blocking drivers for SQL databases, the API should arrive in Java ~~10~~ or 11.
 
-[https://blogs.oracle.com/java/jdbc-next:-a-new-asynchronous-api-for-connecting-to-a-database]
+[[https://blogs.oracle.com/java/jdbc-next:-a-new-asynchronous-api-for-connecting-to-a-database]]
 
 

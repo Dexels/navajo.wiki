@@ -311,7 +311,7 @@ Remember that it does not query everything and throws away everything beyond the
 
 Generally though, this should be pretty efficient, nearly as efficient as propagating the ‘take’ to the database, in this case by using ‘limit’ in mongodb.
 
-I've implemented some transformers that seemed useful to me, and I try to use the same names as the ones defined in the Reactive Streams library [http://reactivex.io/documentation/operators/take.html]. Browsing this documentation is useful getting used to the concepts and language.
+I've implemented some transformers that seemed useful to me, and I try to use the same names as the ones defined in the Reactive Streams library [[http://reactivex.io/documentation/operators/take.html]]. Browsing this documentation is useful getting used to the concepts and language.
 
 #### Mappers
 Let’s introduce another class of operator: the mapper.
@@ -469,6 +469,37 @@ In this reactive model, we first build the pipeline, connect all the sources, tr
 We can also create much better error messages than usual, as we can explain what is wrong in a more ‘holistic’ setting, instead of having a error message that basically says “I crashed here”.
 
 Right now in Navajo I don’t eagerly compile reactive scripts, so if there is a problem in the code, it will only manifest itself when we run it (so the compile time errors still look quite a bit like runtime errors) but this is quite fixable, as compiling is pretty quick, a lot faster than Java or Scala.
+
+## Input Streaming
+Up until now we have only focused on streaming output, for example streaming a (large) result set from the database to the client.
+
+Another case would be streaming a large dataset from the client to a service. This case is a bit less common (our systems tend to be pretty read-heavy), so the effective gains will be less than streaming output, but the same logic applies: If I want to insert a large set of data into a dataset, it is not necessary to hold the whole document in memory.
+
+It does lower the cost of ‘chaining’ scripts together, and reduce code duplication.
+
+TODO: Better examples
+
+## Integration with NavaScript
+
+Calling regular scripts from reactive scripts works pretty easily. Using the ‘call’ transformer you can call another script, reactive or regular. There are still some loose ends, for example right now you can only call a script using a single message. Also, we can’t call reactive scripts from regular scripts at the moment.
+
+TODO
+
+## Integration with Navajo Tester
+All reactive scripts are now under the 'reactive' folder, and show up as such in the tester. However, when we call a script there we shouldn't add the 'reactive/' prefix, it basically is its own tree.
+
+
+## Reactive clients
+If we call a reactive script that both streams input and output, we get a funky situation that is totally legal in the HTTP sense, but not every client processes well.
+
+To be clear: In this case we connect and start uploading POST data, and while we are uploading, output data can already start to download.
+
+Not every client (even some versions of curl) deal with this well. Sometimes clients want to push the entire post before even attempting to read a response.
+
+This can lead to a sort of deadlock, because of how back pressure works: The server doesn’t want to waste memory by reading faster than it can write it. Generally that is exactly what you want: There is no use reading thousends of database records into memory when the client only accepts a few at a time.
+
+In this case though, if the client does not accept any response before it is done writing the request, it will simply hang forever trying to write the request.
+
 
 ## Future work
 

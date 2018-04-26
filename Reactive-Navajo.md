@@ -10,7 +10,7 @@ The primary reason for reactive scripts was performance: A reactive script can o
 
 #### Memory usage
 
-If I query a large result set, the whole thing must fit in memory, and then the response document also gets created in memory. This strains the application servers in itself (a sizeable part of the memory usage is request and response Navajo objects), and it limits the size of the result set. 
+If I query a large result set in NavaScript, the whole thing must fit in memory, and then the response document also gets created in memory. This strains the application servers in itself (a sizeable part of the memory usage is request and response Navajo objects), and it limits the size of the result set. 
 
 Right now we limit the number of elements in a Navajo array to 10000, just to avoid blowing up an app server because of an enthusiastic query.
 If we want bigger result sets, we need to do work arounds (like querying straight into a binary or something), and that greatly complicates further processing.
@@ -143,9 +143,7 @@ At this time, the following sources exist:
  - input: A stream of input. (Will be addressed later)
  - topicsubscriber: A subscription to a kafka topic
 
-I'd like to explain the single source, as we'll be using it often in examples. It takes an optional 'count' (by default 1) parameter that indicates how many items it will emit. It will emit empty messages.
-
-
+I'd like to explain the single source, as we'll be using it often in examples. It takes an optional 'count' (by default 1) parameter that indicates how many items it will emit. It will emit empty messages. I'll get back to the 'single' source after I've introduced transformers.
 
 ### Type
 All sources have a type. This is a different kind of type than the regular ‘string, integer etc.’ type. This types are a bit more on macro level.
@@ -236,6 +234,7 @@ Let's make *two* messages, and return an array:
 <source.single count:="2">
 	<stream messageName="Result" isArray:="true"/>
 </source.single>
+(If we stream two messages, but we transform it into a non-array message, it will only show the first)
 ```
 Result:
 ```xml
@@ -373,7 +372,33 @@ Until now, we've only addressed situations where we handle one message at a time
 
 The simplest example of this would be to count the number of items from a row. That number isn't depending on one item, it depends on all of them.
 
+A simple example:
+```xml
+<source.single count:="10">
+	<reduce>
+		<save to="Count" value:="[@Count] + 1" />
+	</reduce>
+	<set Total:="[@Count]" />
+	<stream messageName="Result" isArray:="false"/>
+</source.single>
+```
+We start with creating 10 empty messages. We offer all those messages to the 'reduce' transformer. The reduce transformer will not emit anything until the input is completed.
 
+The mappers inside the reducer (in this case 'save') have access to another message, the 'accumulator'. I've mapped it to the 'param message' of Navajo. This accumulator message carries over between the messages, and you can write to them using the 'save' mapper. You can read from it using param expressions ('[@Count]').
+
+Results in this TML:
+```xml
+<tml>
+   <header>
+      <transaction rpc_name="reduce/testreduce" rpc_usr="ROOT"/>
+      <callback/>
+      <client/>
+   </header>
+   <message name="Result">
+      <property name="Total" type="integer" value="10"/>
+   </message>
+</tml>
+```
 
 Let’s do a bit more hard-core example. Until now, we only had one source, but sometimes we’d like to combine sources. I’ll use two SQL sources now, but we can mix and match any kind of data source.
 

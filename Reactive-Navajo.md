@@ -134,6 +134,18 @@ The expression language is the same one as in Navajo and Tipi, you can use all t
 If you are using string literals you’d generally use option 1 or 2 (I created it to not always need the single-quotes-within-double-quotes as we have in Tipi)
 
 For short params I’d say use an attribute, for long ones (or ones that contain quotes) use a child tag.
+#### Other type of sources
+At this time, the following sources exist:
+
+ - sql: A query to a sql database
+ - mongo: A query to a mongo database
+ - single: One or more empty messages 
+ - input: A stream of input. (Will be addressed later)
+ - topicsubscriber: A subscription to a kafka topic
+
+I'd like to explain the single source, as we'll be using it often in examples. It takes an optional 'count' (by default 1) parameter that indicates how many items it will emit. It will emit empty messages.
+
+
 
 ### Type
 All sources have a type. This is a different kind of type than the regular ‘string, integer etc.’ type. This types are a bit more on macro level.
@@ -200,6 +212,49 @@ The 'stream' transformer only works on 'Msg' style streams, and will always will
 
 For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameters is supplied, the compiler will throw an error before starting.
 
+Let's do a few simple examples:
+```xml
+<source.single>
+	<stream messageName="Result" isArray:="false"/>
+</source.single>
+```
+This creates *one* empty message, and returns it as a single message (not an array) named 'Result':
+
+```xml
+<tml>
+   <header>
+      <transaction rpc_name="reduce/single" rpc_usr=""/>
+      <callback/>
+      <client/>
+   </header>
+   <message name="Result">
+   </message>
+</tml>
+```
+Let's make *two* messages, and return an array:
+```xml
+<source.single count:="2">
+	<stream messageName="Result" isArray:="true"/>
+</source.single>
+```
+Result:
+```xml
+<tml>
+   <header>
+      <transaction rpc_name="reduce/single" rpc_usr=""/>
+      <callback/>
+      <client/>
+   </header>
+   <message name="Result" type="array">
+      <message name="Result" index="0" type="array_element">
+      </message>
+      <message name="Result" index="1" type="array_element">
+      </message>
+   </message>
+</tml>
+```
+
+#### Performance
 This script is an example of what you can do with a reactive script. You could code this in a regular script without any problem, but the server will simply run out of memory (at least for a large union). It essentially downloads the entire club collection from MongoDb and transforms it to XML.
 
 We could run this using curl:
@@ -265,7 +320,7 @@ Another example, now a different data source, a SQL data source:
 ```xml
 	<source.sql resource="default">
 		<param name="query">select * from ORGANIZATION</param>
-		<stream messageName="Club" isArray:="true"/>
+		<stream messageName="Organization" isArray:="true"/>
 	</source.sql>
 ```
 It’s pretty much the same. The query language is obviously different, and the collection and operation isn’t needed, but for the rest it is completely compatible.
@@ -275,18 +330,26 @@ Reactive scripts can also return binary data directly, without encoding it as ba
 
 ```xml
 <reactive mime="text/csv;UTF-8">
-	<source.mongo resource="aaa" collection="User" operation="find">
-		<param name="query">{}</param>
-		<take count:="10"/>
-		<csv columns="username,source,activated,replicated" delimiter=","/>
-	</source.mongo>
+   <source.sql resource="sportlinkkernel">
+	<param name="query">select * from ORGANIZATION where ACTIVEENTITY=1 AND NAME like ?</param>
+	<param.eval>[Organization/Name]</param.eval>
+	<take count.eval="[/Organization/MaxCount]"/>
+	<csv columns="SHORTNAME,TYPEOFORGANIZATION,ORGANIZATIONID,NAME" labels="meh" delimiter=","/>
+   </source.sql>
 </reactive>
 ```
 It queries a mongo database in this case, and uses the ‘csv’ transformer.
 The CSV transformer has output type ‘binary’, and because it is the last transformer of the source, it means that the effective output type of the source is now binary, and it will simply stream that to the client.
 
 To add some metadata, you can add a mime type to the top level, so the client knows what’s coming based on the response header.
+
 #### Reducing
+Until now, we've only addressed situations where we handle one message at a time, but sometimes we need to do an operation that spans multiple messages.
+
+The simplest example of this would be to count the number of items from a row. That number isn't depending on one item, it depends on all of them.
+
+
+
 Let’s do a bit more hard-core example. Until now, we only had one source, but sometimes we’d like to combine sources. I’ll use two SQL sources now, but we can mix and match any kind of data source.
 
 ```xml

@@ -253,9 +253,34 @@ Result:
    </message>
 </tml>
 ```
+Let's add something into the messages:
+```xml
+<source.single>
+	<set SomeString="Monkey" AnInteger:="1+1" AnUpperCaseString:="ToUpper('uppercase')"/>
+	<stream messageName="Result" isArray:="false"/>
+</source.single>
+```
+The set mapper will change the empty message to contain a string ('Monkey' is a string literal so it is simple added as SomeString="Monkey". The other two properties are evaluated through the expression parser, as it is added as ':='.
+
+The result is:
+```xml
+<tml>
+   <header>
+      <transaction rpc_name="reduce/single" rpc_usr=""/>
+      <callback/>
+      <client/>
+   </header>
+   <message name="Result">
+      <property name="AnUpperCaseString" type="string" value="UPPERCASE"/>
+      <property name="AnInteger" type="integer" value="2"/>
+      <property name="SomeString" type="string" value="Monkey"/>
+   </message>
+</tml>
+```
+
 
 #### Performance
-This script is an example of what you can do with a reactive script. You could code this in a regular script without any problem, but the server will simply run out of memory (at least for a large union). It essentially downloads the entire club collection from MongoDb and transforms it to XML.
+The script that queried mongodb before is an example of what you can do with a reactive script. You could code this in a regular script without any problem, but the server will simply run out of memory (at least for a large union). It essentially downloads the entire club collection from MongoDb into memory and transforms it to XML.
 
 We could run this using curl:
 ```bash

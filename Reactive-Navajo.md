@@ -1,8 +1,8 @@
 ## Reactive Scripts in Navajo
 
-Over the last period of time I have built a reactive version of Navajo scripts. It is by no means ‘complete’, but I do think it starts to be useful to get some input. The core tech is pretty solid*, but there are some language design decisions I’m not at all sure about, but the language itself can be changed very easily.
+Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete', but I do think it starts to be useful to get some input, and real use cases are more and more frequent. The core tech iAs pretty solid*, but there are some language design decisions I’m not at all sure about, but the language itself can be changed very easily.
 
-It is not supposed to replace navascript (or scala for that matter), it’s just another tool to address certain problems.
+It is not supposed to replace navascript (or scala for that matter), it's just another tool to address certain problems.
 
 The primary reason for reactive scripts was performance: A reactive script can often do the same thing with less resources, but over time I have grown fond of the functional style of programming.
 
@@ -10,7 +10,7 @@ The primary reason for reactive scripts was performance: A reactive script can o
 
 #### Memory usage
 
-If I query a large result set in NavaScript, the whole thing must fit in memory, and then the response document also gets created in memory. This strains the application servers in itself (a sizeable part of the memory usage is request and response Navajo objects), and it limits the size of the result set. 
+If I query a large result set in NavaScript, the whole thing must fit in memory, and then the response document also gets created in memory. This strains the application servers in itself (a sizeable part of the memory usage is request and response Navajo objects), and it limits the size of the result set.
 
 Right now we limit the number of elements in a Navajo array to 10000, just to avoid blowing up an app server because of an enthusiastic query.
 If we want bigger result sets, we need to do work arounds (like querying straight into a binary or something), and that greatly complicates further processing.
@@ -20,12 +20,12 @@ So for example, if I query 10000 rows from some data source, it will create 1000
 This is inefficient, as  in most cases we could save time by starting to stream data to the client much earlier, and save memory by not putting the entire result set in memory at the same time.
 
 If we want to do this, we do have to make some sacrifices:
- - In regular Navajo, we can change anything we want in the response for as long as the script runs. If we stream data to the client, we can only change it until we’ve streamed it to the client.
+ - In regular Navajo, we can change anything we want in the response for as long as the script runs. If we stream data to the client, we can only change it until we've streamed it to the client.
 
- - Error handling can be harder. If we encounter an error while running, we can’t easily ‘throw’ and exception and return a HTTP 500 error or something, as we are already streaming results. We can’t totally hide this effect for clients, so we do need to be careful if we rewrite a script as being reactive. It might start streaming a response, encounter an error and abort half way through. The client should be aware of that and make a decision on how to deal with this situation.
+ - Error handling can be harder. If we encounter an error while running, we can't easily 'throw' and exception and return a HTTP 500 error or something, as we are already streaming results. We can't totally hide this effect for clients, so we do need to be careful if we rewrite a script as being reactive. It might start streaming a response, encounter an error and abort half way through. The client should be aware of that and make a decision on how to deal with this situation.
 
 #### Thread usage
-We block a lot of threads now. Every time we run a script, whenever we need to wait for network traffic to a client, a database or basically anything external, that thread is blocked. It still consumes quite a bit of memory and CPU. With all the power of modern servers, each server still can have only a few hundred threads. 
+We block a lot of threads now. Every time we run a script, whenever we need to wait for network traffic to a client, a database or basically anything external, that thread is blocked. It still consumes quite a bit of memory and CPU. With all the power of modern servers, each server still can have only a few hundred threads.
 
 #### Cancellation
 In classic blocking code it is really difficult to cancel something. Take the following example:
@@ -33,14 +33,14 @@ In classic blocking code it is really difficult to cancel something. Take the fo
  - The service queries a database, and starts retrieving a (big) data set
  - .. but the client drops its connection for whatever reason
 
-In our ‘classic’ situation, our script will continue doing everything and crash when trying to write the result set back to the client.
+In our 'classic' situation, our script will continue doing everything and crash when trying to write the result set back to the client.
 
-Reactive scripts can propagate the ‘cancel’ to the source. In this case, when the connection is dropped, it can inform the database that it can stop retrieving data.
+Reactive scripts can propagate the 'cancel' to the source. In this case, when the connection is dropped, it can inform the database that it can stop retrieving data.
 
 Again, when everything is running smooth this seems an academic edge case, but when the load is high and networks get saturated it degrades much more gracefully.
 
 #### Reactive Streams
-The reactive Navajo scripts are based on reactive streams API’s. 
+The reactive Navajo scripts are based on reactive streams API's.
 Reactive streams is a project (originally ported from dotnet) to make working with non blocking data sources a bit easier.
 
 The fundamental difference between a script and a stream is that a script is a series of instructions that we follow sequentially:
@@ -51,20 +51,20 @@ A script would do for example (very much pseudo code):
 	- add output row to response
  $> write response to client
 
-I assume this is pretty familiar: It will move through these ‘instructions’ sequentially, and loop over every row.
+I assume this is pretty familiar: It will move through these 'instructions' sequentially, and loop over every row.
 
 A (reactive) stream would do something like this:
 
  $> Query database | transform row to output row | write to client
 
-(if you understand my unix pipe ‘|’ usage)
+(if you understand my unix pipe '|' usage)
 
 This will build the pipeline, and activate it. The pipeline will run until 1) the source (the database) has no more data to give and completes, or 2) the sink (the client) indicates that it is no longer interested in data.
-There is no notion of sequential instructions, but there is a notion of sequential processors on an ‘assembly line’
+There is no notion of sequential instructions, but there is a notion of sequential processors on an 'assembly line'
 
 It seems similar, but it does require a change in thinking. Some things you can easily do in a script but not in a reactive stream, and some things that are impossible in a script are easy in a stream.
 
-Decent intro to reactive streams in Java, it’s worth a read:
+Decent intro to reactive streams in Java, it's worth a read:
 https://dzone.com/articles/what-are-reactive-streams-in-java
 
 ### Examples
@@ -77,8 +77,8 @@ https://dzone.com/articles/what-are-reactive-streams-in-java
 </reactive>
 ```
 
-A reactive script has an optional ‘reactive’ top level tag, and reside in the ‘reactive/’ folder of a navajo project.
-The top level tag contains one or more ‘source.*’ tags. If there is just one top level source, you can omit the reactive tag, so it could look like:
+A reactive script has an optional 'reactive' top level tag, and reside in the 'reactive/' folder of a navajo project.
+The top level tag contains one or more 'source.' tags. If there is just one top level source, you can omit the reactive tag, so it could look like:
 
 ```xml
 <source.mongo resource="mongoreplicate" collection="Club" operation="find">
@@ -86,14 +86,15 @@ The top level tag contains one or more ‘source.*’ tags. If there is just one
 	<stream messageName="Club" isArray:="true"/>
 </source.mongo>
 ```
+
 #### Source
 A source tag is something that will emit zero or more messages, followed by an indication that that that source is done (or an error)
 
 A source takes parameters, this example, a mongo source (source.mongo) takes resource (string), collection (string), operation (string) and query (string)
 #### Parameters
-You can specify parameters in four ways: 
+You can specify parameters in four ways:
 
-(For this example, I’ll omit the other parameters.)
+(For this example, I'll omit the other parameters.)
 
 You can supply a string literal as a xml attribute
 
@@ -103,7 +104,7 @@ You can supply a string literal as a xml attribute
 	</source.mongo>
 </reactive>
 ```
-You can supply a child tag called ‘param’, and add the string literal as xml content:
+You can supply a child tag called 'param', and add the string literal as xml content:
 ```xml
 <reactive>
 	<source.mongo>
@@ -111,7 +112,7 @@ You can supply a child tag called ‘param’, and add the string literal as xml
 	</source.mongo>
 </reactive>
 ```
-You can supply an expression as an attribute, if you append ‘:’ to the attribute name:
+You can supply an expression as an attribute, if you append ':' to the attribute name:
 (It gives a sort of Pascal like style to the language)
 ```xml
 <reactive>
@@ -119,7 +120,7 @@ You can supply an expression as an attribute, if you append ‘:’ to the attri
 	</source.mongo>
 </reactive>
 ```
-You can supply a child tag called ‘param.eval’ and add an expression as xml content
+You can supply a child tag called 'param.eval' and add an expression as xml content
 ```xml
 <reactive>
 	<source.mongo>
@@ -127,26 +128,41 @@ You can supply a child tag called ‘param.eval’ and add an expression as xml 
 	</source.mongo>
 </reactive>
 ```
-The resources are generally the same as the others in Navajo. So right now for SQL, MongoDB and Kafka you can use all the datasources you are used to using. 
+The resources are generally the same as the others in Navajo. So right now for SQL, MongoDB and Kafka you can use all the datasources you are used to using.
 
 The expression language is the same one as in Navajo and Tipi, you can use all the keywords and functions.
 
-If you are using string literals you’d generally use option 1 or 2 (I created it to not always need the single-quotes-within-double-quotes as we have in Tipi)
+If you are using string literals you'd generally use option 1 or 2 (I created it to not always need the single-quotes-within-double-quotes as we have in Tipi)
 
-For short params I’d say use an attribute, for long ones (or ones that contain quotes) use a child tag.
+For short params I'd say use an attribute, for long ones (or ones that contain quotes) use a child tag.
+
+#### Unnamed Parameters
+
+Sometimes we want add an arbitrary number of parameters with no particular name. For example, if we add query parameters to a database query:
+```xml
+<source.sql resource="sportlinkkernel">
+	<param name="query">select * from ORGANIZATION where ORGANIZATIONID=?</param>
+	<param.eval>[/Club/ClubIdentifier]</param.eval>
+	<stream messageName="Club" isArray.eval="false"/>
+</source.sql>
+```
+As expected, every '?' gets replaced with one of the parameters (use param for string literals, param.eval for expressions). The number of unnamed parameters should match up with the number of question marks, but this is not enforced at all by the language: The source component simply gets a list of parameters.
+
+
+
 #### Other type of sources
 At this time, the following sources exist:
 
  - sql: A query to a sql database
  - mongo: A query to a mongo database
- - single: One or more empty messages 
+ - single: One or more empty messages
  - input: A stream of input. (Will be addressed later)
  - topicsubscriber: A subscription to a kafka topic
 
 I'd like to explain the single source, as we'll be using it often in examples. It takes an optional 'count' (by default 1) parameter that indicates how many items it will emit. It will emit empty messages. I'll get back to the 'single' source after I've introduced transformers.
 
 ### Type
-All sources have a type. This is a different kind of type than the regular ‘string, integer etc.’ type. This types are a bit more on macro level.
+All sources have a type. This is a different kind of type than the regular 'string, integer etc.' type. This types are a bit more on macro level.
 
 The most common one, at this time all sources emit those is:
 
@@ -157,7 +173,7 @@ The most common one, all sources (for now) emit those. A message source is a sou
 One single message. Not zero, not more than one. Matters for some of the transformers, we will use it in the reducer. For the rest, it is the same as a Msg
 
 ##### Event
-A stream of message events. An event is a streamed version of a message. The best way to look at this as xml tags. For example a message has a start event and an end event. 
+A stream of message events. An event is a streamed version of a message. The best way to look at this as xml tags. For example a message has a start event and an end event.
 A message with a submessage will have the following events:
 
  - [messagestart name=outer]
@@ -189,13 +205,13 @@ With those we can reproduce any Navajo object. (Note that properties and selecti
 It is important to realize that ordering is crucial.
 
 #### Eventstream
-A stream of event streams. A bit meta, but if I call a service (reactive or not) I get back a stream of events. The ‘msg.call.eventstream’ transformer returns these, I’ll get to that later.
+A stream of event streams. A bit meta, but if I call a service (reactive or not) I get back a stream of events. The 'msg.call.eventstream' transformer returns these, I'll get to that later.
 
 #### Data
 A piece of binary data, without any wrapping or context, modeled by a byte array.
 
 ### Transformers
-Let’s get back to our example:
+Let's get back to our example:
 ```xml
 <reactive>
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
@@ -283,7 +299,7 @@ The script that queried mongodb before is an example of what you can do with a r
 
 We could run this using curl:
 ```bash
-frank@MacBook-Frank-2:~$ curl -H "X-Navajo-Service:mongobasic" -H "X-Navajo-username:ROOT" -H "X-Navajo-password:R20T" localhost:9090/stream/KNVB >output
+frank@MacBook-Frank-2:~$ curl -H "X-Navajo-Service:mongobasic" -H "X-Navajo-username:username" -H "X-Navajo-password:password" localhost:9090/stream/KNVB >output
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100  120M    0  120M    0     0  7168k      0 --:--:--  0:00:17 --:--:-- 8186k
@@ -312,6 +328,24 @@ Remember that it does not query everything and throws away everything beyond the
 Generally though, this should be pretty efficient, nearly as efficient as propagating the ‘take’ to the database, in this case by using ‘limit’ in mongodb.
 
 I've implemented some transformers that seemed useful to me, and I try to use the same names as the ones defined in the Reactive Streams library [[http://reactivex.io/documentation/operators/take.html]]. Browsing this documentation is useful getting used to the concepts and language.
+
+#### Methods
+In navascript we have a notion of methods: A list of sort of hyperlinks to other scripts that we suggest could be run with the output of this script as input.
+
+As far as I know, we only use it in the tester, but it really does help to debug, so I added it to the reactive language as well.
+
+It looks something like this:
+```xml
+<reactive methods="club/ProcessQueryClub,club/ProcessQueryReactiveClub">
+	<source.single>
+		<set ClubIdentifier="BBFX31R"/>
+		<stream messageName="Club" isArray.eval="false"/>
+	</source.single>
+</reactive>
+```
+The top level 'reactive' takes an methods attribute of comma separated methods. The scripts can be both reactive and navascript scripts.
+
+
 
 #### Mappers
 Let’s introduce another class of operator: the mapper.
@@ -410,7 +444,7 @@ Let’s do a bit more hard-core example. Until now, we only had one source, but 
 				<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
 				<param.eval>[ORGANIZATIONID]</param.eval>
 				<reduce>
-					<save to:=“[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
+					<save to:="[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
 				</reduce>
 			</source.sql>
 			<store name="Attributes"/>
@@ -418,6 +452,7 @@ Let’s do a bit more hard-core example. Until now, we only had one source, but 
 		<msg.stream.event messageName="Club" isArray:="false"/>
 	</source.sql>
 ```
+
 The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you’d just do one single query and join the tables, but for now pretend these are different data sources)
 
 Note the ‘reduce’ transformer. The reduce transformer takes a stream of messages, and when the source has terminated it emits a single message. In most of the reactive streams model, there is not really a notion of mutable state. We have all kind of operators, something goes in, something goes out, but nothing really mutates.
@@ -453,6 +488,50 @@ No surprises there, but we can add a ‘parallel’ attribute to the top-level t
 
 We could allow fancier setups: We could allow the ‘prefetch’ of every source to be configurable (basically reduce latency at the cost of some memory), or even a setup for when we don’t need to guarantee the order at all. In that case, both sources can stream and mix the messages. In this case that would make no sense, as we would end up with an array of clubs and persons mixed randomly, but I have no doubt there are useful scenarios for this, and then the speed increase of parallel execution might be much greater.
 
+### Transformers 2
+
+We have talked about transformers, how they can change the contents of a flow (like the stream transformer, that takes a stream of messages, and returns a stream of 'xml-style' events), or transformers that modify the stream itself, like 'take count=10', that will allow a maximum of 10 items to pass though, and cancels the stream.
+
+But transformers can do much more. The input stream and the output stream don't need to be related at all, and they can connect to anything. For this I'd like to introduce the mongo insert transformer.
+
+```xml
+<source.single>
+	<set animal="monkey"/>
+	<mongoinsert collection="inserttest" resource="mongoreplicate"/>
+	<stream messageName="Inserts" isArray.eval="true"/>
+</source.single>
+```
+We create a single message, with a single property animal=monkey.
+The mongoinsert transformer will then insert that message into the collection.
+
+When complete, it will return a stream of messages with a property 'Inserted'=n, where n is the number of inserted items.
+
+In itself, this is a pretty elegant way of inserting data into mongo db, but it gets more interesting when we also use a mongo source:
+
+```xml
+<source.mongo  resource="mongoreplicate" collection="Club" operation="find" query="{}">
+	<filter filter:="[communityofbusiness] == 'Amsterdam'"/>
+
+	<mongoinsert collection="inserttest" resource="mongoreplicate" buffer:="100"/>
+	<reduce>
+		<save to="Count" value:="[@Count] + [InsertCount]"/>
+	</reduce>
+	<set Total:="[@Count]"/>
+	<stream messageName="Inserted" isArray:="false"/>
+</source.mongo>
+```
+TODO Add tml response
+What do we do here?
+ - We query the entire Club collection
+ - We filter only the documents with communityofbusiness = Amsterdam (ok, ok it would make more sense to put that into the query, but you get the point)
+ - We insert it into another collection: inserttest
+ - We reduce the stream of 'inserted' messages, to calculate the grand total of all inserted messages.
+
+ Note that mongoinsert is pretty smart in the sense that it will buffer the input and use 'bulk insert' to efficiently insert all the documents.
+
+My point is that the mongoinsert is essentially a sink that eats all the messages, and uses its output to give feedback about how it is doing.
+
+
 ### External cancellation
 
 You can kill running reactive scripts much more effectively than blocking scripts. If you want to cancel a running reactive script for whatever reason, if all the sources and transformers behave, that should always be possible.
@@ -470,12 +549,38 @@ We can also create much better error messages than usual, as we can explain what
 
 Right now in Navajo I don’t eagerly compile reactive scripts, so if there is a problem in the code, it will only manifest itself when we run it (so the compile time errors still look quite a bit like runtime errors) but this is quite fixable, as compiling is pretty quick, a lot faster than Java or Scala.
 
-## Input Streaming
+
+## Input
+We haven't addressed input documents yet, and with good reason as it is usually not that interesting. We can use regular tml expressions to query either the 'current' message: [submessage/property] or we can use an absolute path. This implies, though, that the entire input message is present when we start running our script.
+
+This is usually fine, as input is often not that big, but absolutely requiring that the input message is in memory seemed counter to the reactive principles, so I've created an alternative method of input that makes a different trade-off.
+
+### Input Streaming
 Up until now we have only focused on streaming output, for example streaming a (large) result set from the database to the client.
 
 Another case would be streaming a large dataset from the client to a service. This case is a bit less common (our systems tend to be pretty read-heavy), so the effective gains will be less than streaming output, but the same logic applies: If I want to insert a large set of data into a dataset, it is not necessary to hold the whole document in memory.
 
 It does lower the cost of ‘chaining’ scripts together, and reduce code duplication.
+
+So what does input streaming change:
+
+ - You define *one* source.input that will be a source made of input messages.
+ - Absolute paths [/message/property] are no longer allowed.
+
+Because of the structure of TML, we need to make some additional sacrifices.
+ - We can only stream *one* (array)messages
+ - All other messages are completely inaccessible.
+
+We might be able to loosen these up a bit (for example, messages emitted *before* the streaming message could be made accessible), but all these cases seem to be a bit niche, and I'll wait for an actual use case before diving in.
+
+```xml
+<source.input name="Item">
+	<msg.stream.event messageName="Bla" isArray.eval="true"/>
+</source.input>
+```
+The presence of an input
+
+
 
 TODO: Better examples
 
@@ -509,4 +614,5 @@ There is work underway for a standard for non-blocking drivers for SQL databases
 
 [[https://blogs.oracle.com/java/jdbc-next:-a-new-asynchronous-api-for-connecting-to-a-database]]
 
-
+### Calling Reactive Scripts from navascript
+Right now we can easiliy use navascript form reactive scripts, but not really the other way around.

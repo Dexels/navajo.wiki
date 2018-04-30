@@ -1,6 +1,6 @@
 ## Reactive Scripts in Navajo
 
-Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete', but I do think it starts to be useful to get some input, and real use cases are more and more frequent. The core tech iAs pretty solid*, but there are some language design decisions I’m not at all sure about, but the language itself can be changed very easily.
+Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete', but I do think it starts to be useful to get some input, and real use cases are more and more frequent. The core tech iAs pretty solid*, but there are some language design decisions I'm not at all sure about, but the language itself can be changed very easily.
 
 It is not supposed to replace navascript (or scala for that matter), it's just another tool to address certain problems.
 
@@ -220,8 +220,8 @@ Let's get back to our example:
 	</source.mongo>
 </reactive>
 ```
-The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the ‘json style’ messages), and transforms it into ‘TML style’ events.
-Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ‘:’ if they need to be evaluated as an expression, or by param / param.eval sub tags)
+The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
+Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ':' if they need to be evaluated as an expression, or by param / param.eval sub tags)
 The 'stream' transformer only works on 'Msg' style streams, and will always will return a event type stream. If the types mismatch, the stream will generate a compilation error before starting.
 
 For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameters is supplied, the compiler will throw an error before starting.
@@ -310,22 +310,22 @@ This is nice as a demo, but nobody wants a 120M XML file, lets add another trans
 
 ```xml
 <reactive>
-	<source.mongo resource="mongoreplicate" collection=“Club” operation="find">
+	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
 		<param name="query">{}</param>
 		<take count:="10"/>
 		<stream messageName="Club" isArray:="true"/>
 	</source.mongo>
 </reactive>
 ```
-I’ve added the ‘take’ transformer. The ‘take’ transformer will accept the supplied number of items, and then signal the source that it should stop emitting, so this transformer will emit the first 10 documents from this query.
+I've added the 'take' transformer. The take transformer will accept the supplied number of items, and then signal the source that it should stop emitting, so this transformer will emit the first 10 documents from this query.
 
-The ‘count’ parameter should be an integer, and you can configure transformers exactly the same way as sources. In this case though, you can’t use a string literal as it is not a string, so you should use some kind of expression.
+The 'count' parameter should be an integer, and you can configure transformers exactly the same way as sources. In this case though, you can't use a string literal as it is not a string, so you should use some kind of expression.
 
-Again the name ‘take’ means that the take operator takes messages and emits messages.
+Again the name 'take' means that the take operator takes messages and emits messages.
 
-Remember that it does not query everything and throws away everything beyond the first 10, it will actively cancel the source. If the source will respect that or not depends on the implementation of the source though. If you build a naïve source that just keeps on emitting the ‘take’ transformer will discard them, but you might waste a lot of resources.
+Remember that it does not query everything and throws away everything beyond the first 10, it will actively cancel the source. If the source will respect that or not depends on the implementation of the source though. If you build a naïve source that just keeps on emitting the'take' transformer will discard them, but you might waste a lot of resources.
 
-Generally though, this should be pretty efficient, nearly as efficient as propagating the ‘take’ to the database, in this case by using ‘limit’ in mongodb.
+Generally though, this should be pretty efficient, nearly as efficient as propagating the 'take' to the database, in this case by using 'limit' in mongodb.
 
 I've implemented some transformers that seemed useful to me, and I try to use the same names as the ones defined in the Reactive Streams library [[http://reactivex.io/documentation/operators/take.html]]. Browsing this documentation is useful getting used to the concepts and language.
 
@@ -348,7 +348,7 @@ The top level 'reactive' takes an methods attribute of comma separated methods. 
 
 
 #### Mappers
-Let’s introduce another class of operator: the mapper.
+Let's introduce another class of operator: the mapper.
 ```xml
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
 		<param name="query">{}</param>
@@ -357,14 +357,14 @@ Let’s introduce another class of operator: the mapper.
 	</source.mongo>
 ```
 
-I’ve added the ‘deleteAll’ mapper. A mapper is like a transformer, but only affects one message at the time, and it will always take a message and supply a message.
+I've added the 'deleteAll' mapper. A mapper is like a transformer, but only affects one message at the time, and it will always take a message and supply a message.
 
-The ‘deleteAll’ mapper deletes a sub message from each message that passes through.
+The 'deleteAll' mapper deletes a sub message from each message that passes through.
 
-Mappers are pretty easy to make (essentially a message->message function) and I haven’t put in a lot of effort to make them complete or intuitive. Right now there following exist:
+Mappers are pretty easy to make (essentially a message->message function) and I haven't put in a lot of effort to make them complete or intuitive. Right now there following exist:
 set,setkv,store,delete,deleteAll,rename,dump,saveAll,save,store
 
-I’ll get back later on the more exotic ones.
+I'll get back later on the more exotic ones.
 
 Again, you can configure parameters in the same way as sources or transformers
 
@@ -381,7 +381,7 @@ Another example, now a different data source, a SQL data source:
 		<stream messageName="Organization" isArray:="true"/>
 	</source.sql>
 ```
-It’s pretty much the same. The query language is obviously different, and the collection and operation isn’t needed, but for the rest it is completely compatible.
+It's pretty much the same. The query language is obviously different, and the collection and operation isn't needed, but for the rest it is completely compatible.
 
 ### Binary data
 Reactive scripts can also return binary data directly, without encoding it as base64 and wrapping it in XML. It does require the client to be cool with it though, and check the Content-Type of the response before trying to parse it as XML.
@@ -396,10 +396,10 @@ Reactive scripts can also return binary data directly, without encoding it as ba
    </source.sql>
 </reactive>
 ```
-It queries a mongo database in this case, and uses the ‘csv’ transformer.
-The CSV transformer has output type ‘binary’, and because it is the last transformer of the source, it means that the effective output type of the source is now binary, and it will simply stream that to the client.
+It queries a mongo database in this case, and uses the 'csv' transformer.
+The CSV transformer has output type 'binary', and because it is the last transformer of the source, it means that the effective output type of the source is now binary, and it will simply stream that to the client.
 
-To add some metadata, you can add a mime type to the top level, so the client knows what’s coming based on the response header.
+To add some metadata, you can add a mime type to the top level, so the client knows what's coming based on the response header.
 
 #### Reducing
 Until now, we've only addressed situations where we handle one message at a time, but sometimes we need to do an operation that spans multiple messages.
@@ -434,7 +434,7 @@ Results in this TML:
 </tml>
 ```
 
-Let’s do a bit more hard-core example. Until now, we only had one source, but sometimes we’d like to combine sources. I’ll use two SQL sources now, but we can mix and match any kind of data source.
+Let's do a bit more hard-core example. Until now, we only had one source, but sometimes we'd like to combine sources. I'll use two SQL sources now, but we can mix and match any kind of data source.
 
 ```xml
 	<source.sql resource="sportlinkkernel">
@@ -453,9 +453,9 @@ Let’s do a bit more hard-core example. Until now, we only had one source, but 
 	</source.sql>
 ```
 
-The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you’d just do one single query and join the tables, but for now pretend these are different data sources)
+The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you'd just do one single query and join the tables, but for now pretend these are different data sources)
 
-Note the ‘reduce’ transformer. The reduce transformer takes a stream of messages, and when the source has terminated it emits a single message. In most of the reactive streams model, there is not really a notion of mutable state. We have all kind of operators, something goes in, something goes out, but nothing really mutates.
+Note the 'reduce' transformer. The reduce transformer takes a stream of messages, and when the source has terminated it emits a single message. In most of the reactive streams model, there is not really a notion of mutable state. We have all kind of operators, something goes in, something goes out, but nothing really mutates.
 
 But if you think about it, that is something we want now: We want to take the stream of ORGANIZATIONATTRIBUTE records, and condense it into one single message. So as the records stream in, we need to remember the ones that came before.
 
@@ -484,9 +484,9 @@ We can use more than one source on the top level script, these sources will be c
 	</source.mongo>
 </reactive>
 ```
-No surprises there, but we can add a ‘parallel’ attribute to the top-level tag. This indicates how many of the sources can run at the same time (the default is 1). So in this case, it will start both queries at the same time. The first one will start streaming to the client, the second one can’t move its data to the client yet (as we do guarantee the order of the sources) so it will backpressure (=pausing a stream because the subscriber downstream can not accept message yet) after a few messages. When the first source is done, the second will stream to the client. In this case, the parallel execution will only get you about 10% better performance.
+No surprises there, but we can add a 'parallel' attribute to the top-level tag. This indicates how many of the sources can run at the same time (the default is 1). So in this case, it will start both queries at the same time. The first one will start streaming to the client, the second one can't move its data to the client yet (as we do guarantee the order of the sources) so it will backpressure (=pausing a stream because the subscriber downstream can not accept message yet) after a few messages. When the first source is done, the second will stream to the client. In this case, the parallel execution will only get you about 10% better performance.
 
-We could allow fancier setups: We could allow the ‘prefetch’ of every source to be configurable (basically reduce latency at the cost of some memory), or even a setup for when we don’t need to guarantee the order at all. In that case, both sources can stream and mix the messages. In this case that would make no sense, as we would end up with an array of clubs and persons mixed randomly, but I have no doubt there are useful scenarios for this, and then the speed increase of parallel execution might be much greater.
+We could allow fancier setups: We could allow the 'prefetch' of every source to be configurable (basically reduce latency at the cost of some memory), or even a setup for when we don't need to guarantee the order at all. In that case, both sources can stream and mix the messages. In this case that would make no sense, as we would end up with an array of clubs and persons mixed randomly, but I have no doubt there are useful scenarios for this, and then the speed increase of parallel execution might be much greater.
 
 ### Transformers 2
 
@@ -537,7 +537,7 @@ My point is that the mongoinsert is essentially a sink that eats all the message
 You can kill running reactive scripts much more effectively than blocking scripts. If you want to cancel a running reactive script for whatever reason, if all the sources and transformers behave, that should always be possible.
 
 This opens up some possibilities when dealing with scripts that are stuck. For example we could specify a max running time for a script, and if it takes longer it will cancel.
-We can’t really do that for a blocking script: We can close the connection to the client so it looks like it canceled to the client, but we can’t make the thread stop doing what it is doing. The only tools we have now is either make the code check often to see if it is still supposed to be running or by cancelling some external query like a database session.
+We can't really do that for a blocking script: We can close the connection to the client so it looks like it canceled to the client, but we can't make the thread stop doing what it is doing. The only tools we have now is either make the code check often to see if it is still supposed to be running or by cancelling some external query like a database session.
 
 ### Strong typing
 
@@ -545,9 +545,9 @@ I distinct advantage of this programming style is that you get a lot less runtim
 
 In this reactive model, we first build the pipeline, connect all the sources, transformers and mappers and only when that all worked out, we start connecting to sources and supplying data. Every error we can catch before we introduce external data and infrastructure is a win, as we can be sure that the error is in the code (and not some connection failure or something). If we do get a runtime error, we can make a lot more assumptions about the code itself, and start looking at unexpected behaviour of sources or unexpected kinds of data.
 
-We can also create much better error messages than usual, as we can explain what is wrong in a more ‘holistic’ setting, instead of having a error message that basically says “I crashed here”.
+We can also create much better error messages than usual, as we can explain what is wrong in a more 'holistic' setting, instead of having a error message that basically says 'I crashed here'.
 
-Right now in Navajo I don’t eagerly compile reactive scripts, so if there is a problem in the code, it will only manifest itself when we run it (so the compile time errors still look quite a bit like runtime errors) but this is quite fixable, as compiling is pretty quick, a lot faster than Java or Scala.
+Right now in Navajo I don't eagerly compile reactive scripts, so if there is a problem in the code, it will only manifest itself when we run it (so the compile time errors still look quite a bit like runtime errors) but this is quite fixable, as compiling is pretty quick, a lot faster than Java or Scala.
 
 
 ## Input
@@ -560,7 +560,7 @@ Up until now we have only focused on streaming output, for example streaming a (
 
 Another case would be streaming a large dataset from the client to a service. This case is a bit less common (our systems tend to be pretty read-heavy), so the effective gains will be less than streaming output, but the same logic applies: If I want to insert a large set of data into a dataset, it is not necessary to hold the whole document in memory.
 
-It does lower the cost of ‘chaining’ scripts together, and reduce code duplication.
+It does lower the cost of 'chaining' scripts together, and reduce code duplication.
 
 So what does input streaming change:
 
@@ -586,7 +586,7 @@ TODO: Better examples
 
 ## Integration with NavaScript
 
-Calling regular scripts from reactive scripts works pretty easily. Using the ‘call’ transformer you can call another script, reactive or regular. There are still some loose ends, for example right now you can only call a script using a single message. Also, we can’t call reactive scripts from regular scripts at the moment.
+Calling regular scripts from reactive scripts works pretty easily. Using the 'call' transformer you can call another script, reactive or regular. There are still some loose ends, for example right now you can only call a script using a single message. Also, we can't call reactive scripts from regular scripts at the moment.
 
 TODO
 
@@ -601,7 +601,7 @@ To be clear: In this case we connect and start uploading POST data, and while we
 
 Not every client (even some versions of curl) deal with this well. Sometimes clients want to push the entire post before even attempting to read a response.
 
-This can lead to a sort of deadlock, because of how back pressure works: The server doesn’t want to waste memory by reading faster than it can write it. Generally that is exactly what you want: There is no use reading thousends of database records into memory when the client only accepts a few at a time.
+This can lead to a sort of deadlock, because of how back pressure works: The server doesn't want to waste memory by reading faster than it can write it. Generally that is exactly what you want: There is no use reading thousends of database records into memory when the client only accepts a few at a time.
 
 In this case though, if the client does not accept any response before it is done writing the request, it will simply hang forever trying to write the request.
 
@@ -609,7 +609,7 @@ In this case though, if the client does not accept any response before it is don
 ## Future work
 
 ### JDBC
-At the moment, JDBC (the API we use to access all SQL databases) is a blocking API, so in terms of reducing thread blocking we don’t win anything compared to blocking code when connecting to a database (the memory consumption part still stands, though).
+At the moment, JDBC (the API we use to access all SQL databases) is a blocking API, so in terms of reducing thread blocking we don't win anything compared to blocking code when connecting to a database (the memory consumption part still stands, though).
 There is work underway for a standard for non-blocking drivers for SQL databases, the API should arrive in Java ~~10~~ or 11.
 
 [[https://blogs.oracle.com/java/jdbc-next:-a-new-asynchronous-api-for-connecting-to-a-database]]

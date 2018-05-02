@@ -21,6 +21,8 @@ Navajo for developers:
 
 [[Roadmap]]
 
+[[navajo - Cheatsheet]]
+
 Tipi for users:
 
 [[Developing and running a Tipi Vaadin application]]

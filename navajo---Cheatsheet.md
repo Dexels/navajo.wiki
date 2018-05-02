@@ -1,4 +1,3 @@
-# navascript - Cheatsheet
 ## Conditions
 Conditions can be used in all statements e.g. validations, parameters, properties, sqlMap and more.
 

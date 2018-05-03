@@ -24,7 +24,7 @@ Validations are being processed before any other part of the navascript is (even
 
 ## Declarations
 - __Parameters__:
-  Parameters can be referred to by writing *[/@ParamName]*. To change the value of the param you need to the same main construction of the param (You don't need to )
+  Parameters can be referred to by writing *[/@ParamName]*. To change the value of the param you need to the same main construction of the param (You don't need to ). A param is not allowed to be null, when using that param in comparison with another another value through a function.
   ``` xml
     <!-- Parameters can have an if-else construct like the one in the following example -->
     <param name="ParamName">
@@ -98,8 +98,8 @@ There are two types of messages the ones that are incoming (saved to the in-doc)
   <field name="emptyMaps">
     <!-- the reference contains the message name you want to loop over -->
     <map ref="/MessageName">
-		<!-- Your work can be done here -->
- 		</map>
+        <!-- Your work can be done here -->
+    </map>
   </field>
 </map.arraymessage>
 ```
@@ -120,20 +120,19 @@ The out-doc looping mechanism only works on array-messages! To test this you can
   <navajomap.createproperty name="'/MessageName/PropertyName'" value="[/@ParamName]" />
   <navajomap.callwebservice name="'pathName/WebserviceName'" append="'/'" appendTo="'/'"/>
   <!-- append adds message from webservice to where the web service is used  whereas appendTo copies the message to another format -->
-	<navajomap.messagePointer value="'/MessageName'" />
-
-	<debug value="'NrOfMatchesFound: ' + Size( $messages )"/>
+  <navajomap.messagePointer value="'/MessageName'" />
+  <debug value="'NrOfMatchesFound: ' + Size( $messages )"/>
 </map.navajomap>
 
 
 <map.joinmessage>
 <joinmessage.join message1="'/[MessageNameToLoop]'" ignoreSource="[true/false]" type="'[inner/outer]'" surpressProperties="'PropertyName1;PropertyName2'" orderby="'PropertyName, PropertyName1'"/>
-	<message name="MatchPersons">
-		<map ref="resultMessage">
-		<!— Here you can loop over the message -->
+    <message name="MatchPersons">
+        <map ref="resultMessage">
+	    <!— Here you can loop over the message -->
 
-		</map>
-	</message>
+	</map>
+    </message>
 </map.joinmessage>
 
 ```

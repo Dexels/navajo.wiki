@@ -3,7 +3,7 @@ Conditions can be used in all statements e.g. validations, parameters, propertie
 
 Conditions can contain:
 * SingleValueQuery: e.g. SingleValueQuery('_transactionContext_: _query_', _parameters_ ) == '1'
-* ==, != , >=, <= , ! , > , < : these can be used in almost all situations where a condition is being made. Exception is the Query where you should use the ascii signs e.g. &gt; for >
+* ==, != , >=, <= , ! , > , < : these can be used in almost all situations where a condition is being made. Exception is the Query where you should use the ascii signs e.g. \&gt; for >
 * AND, OR are used to add multiple conditions
 
 ## Validations

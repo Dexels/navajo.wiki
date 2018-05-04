@@ -599,6 +599,47 @@ The presence of an input
 
 TODO: Better examples
 
+## Parallel processing
+When we want to do computationally intensive operations we might want to spread it out over all our available cores. 
+
+Let's take a simple example:
+ - We make 100 messages
+ - Add an index property, to see the original order
+ - We create a random password of 20 charachters
+ - Create a secure hash of this password. Depending on the number of iterations (250000 in this case), this is computationally intensive.
+ - Serialize back to TML messages
+
+```xml
+<source.single count:="100">
+	<set password:="RandomString(20) index:="[@index]""/>
+	<set encrypted:="HashStringSecure( [password], 250000)"/>
+	<stream messageName="Output" isArray:="true"/>
+</source.single>
+```
+This, even though it is non blocking code, all code runs in order. It is not necessarily all on the same thread (it is, because that is how the single source works, but it respects the original order)
+
+This runs in 62s.
+
+We could sacrifice the strict order, but improve the performance by using all cores and put a 'parallel' operator in the script:
+ 
+```xml
+<source.single count:="100">
+	<set password:="RandomString(20)" index:="[@index]"/>
+	<parallel>
+		<set encrypted:="HashStringSecure( [password], 250000)"/>
+	</parallel> 
+	<stream messageName="Output" isArray:="true"/>
+</source.single>
+```
+
+This runs in 17s, so quite a bit better. Be aware though that there are no longer guarantees of ordering, as you could see in the scrambled indexes.
+
+
+ 
+
+
+17:46:11.785 INFO  c.d.n.d.s.api.StreamScriptContext - Stream Context event service: mongo/ParallelTest uuid: 3a28c61f-22d1-4720-b8e5-1003f441e67d message: source completed
+
 ## Integration with NavaScript
 
 Calling regular scripts from reactive scripts works pretty easily. Using the 'call' transformer you can call another script, reactive or regular. There are still some loose ends, for example right now you can only call a script using a single message. Also, we can't call reactive scripts from regular scripts at the moment.
@@ -628,7 +669,13 @@ Results in something like:
 } ]
 ```
 
+The 'id' is a UUID that can be used to cancel a script, using the cancel command:
+```bash
+http://localhost:9090/stream?cancel=ef0e87bd-c75c-46d4-b102-1d5024c53643
+```
+That will cancel the input and output streams of the reactive scripts. It's up to the sources to actually deal with this, but as far as I know all the sources do that well.
 
+TODO Integrate in tester.js  
 
 ## Reactive clients
 If we call a reactive script that both streams input and output, we get a funky situation that is totally legal in the HTTP sense, but not every client processes well.

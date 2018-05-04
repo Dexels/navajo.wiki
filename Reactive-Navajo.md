@@ -453,7 +453,7 @@ Let's do a bit more hard-core example. Until now, we only had one source, but so
 	</source.sql>
 ```
 
-The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you'd just do one single query and join the tables, but for now pretend these are different data sources)
+The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you'd just do one single query and join the tables, but for now pretend these are different data sources or a non-SQL database)
 
 Note the 'reduce' transformer. The reduce transformer takes a stream of messages, and when the source has terminated it emits a single message. In most of the reactive streams model, there is not really a notion of mutable state. We have all kind of operators, something goes in, something goes out, but nothing really mutates.
 
@@ -520,7 +520,22 @@ In itself, this is a pretty elegant way of inserting data into mongo db, but it 
 	<stream messageName="Inserted" isArray:="false"/>
 </source.mongo>
 ```
-TODO Add tml response
+The response looks like this:
+```
+<tml>
+   <header>
+      <transaction rpc_name="mongo/InsertDocument" rpc_usr=""/>
+      <callback/>
+      <client/>
+   </header>
+   <message name="Inserts" type="array">
+      <message name="Inserts" index="0" type="array_element">
+         <property name="InsertCount" type="integer" value="1"/>
+      </message>
+   </message>
+</tml>
+```
+
 What do we do here?
  - We query the entire Club collection
  - We filter only the documents with communityofbusiness = Amsterdam (ok, ok it would make more sense to put that into the query, but you get the point)
@@ -592,6 +607,27 @@ TODO
 
 ## Integration with Navajo Tester
 All reactive scripts are now under the 'reactive' folder, and show up as such in the tester. However, when we call a script there we shouldn't add the 'reactive/' prefix, it basically is its own tree.
+
+## Running script and cancelling running scripts
+You can can list all running scripts by adding the 'list' param:
+
+```bash
+curl http://localhost:9090/stream?list=true
+```
+
+Results in something like:
+```json
+[ {
+  "id" : "ef0e87bd-c75c-46d4-b102-1d5024c53643",
+  "service" : "mongo/ProcessHashMySqlPassword",
+  "tenant" : "KNVB",
+  "deployment" : "test",
+  "username" : "ROOT",
+  "started" : 1525446825468,
+  "running" : 6695
+} ]
+```
+
 
 
 ## Reactive clients

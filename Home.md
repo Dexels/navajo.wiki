@@ -9,6 +9,8 @@ Navajo for users:
 
 [[Retrieving binaries using Maven]]
 
+[[Reactive Navajo]]
+
 Navajo for developers:
 
 [[Developing Navajo: Setting up]]

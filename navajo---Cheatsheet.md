@@ -165,23 +165,3 @@ To be able to write some debug statements to the console it is necessary to writ
 ```
 
 It is possible to also write variables inside the debug statement. The debug doesn't work  if there is a validation that is triggered inside the webservice. This is because the validations go even before the debug's can be written to the console. In such a case it is possible to set *debug=true* inside the navascript tag to see all the incoming messages as well as the outgoing messages. To just see one of those messages (either incoming or outgoing) it is possible to set the debug to either *request* for incoming statements or *reponse* for outgoing messages.
-
-# Helpful files
-In the following parts are useful files written down which can help to e.g. figure out where the different connections go to.
-
-## General
-  - __lazytreelistener.properties__ - contains the webservice -> called when right clicking in a tree view
-  - __navajo/functions/functions.xml__ - contains available functions
-  - __navajo/adapter/adapters.xml__ - contains which information can be used for which map
-  - __resource.xml__ - db connections
-
-
-## Client
-  - __ProcessGetUI__ - shows which tabs will be shown for which union or under which condition they will be shown
-  - __validations.properties__ - contains all validation codes
-  - __menulabels.properties__ - contains label names -> used to find the action in menuaction
-  - __menuaction.properties__ - connects the labels with the different actions eg.: web services
-
-## Club
-  - __mymenu.xml__ - shows the menus of the club
-  - __start.xml__ - here all the screens have to be defined for when they will be called

@@ -70,18 +70,18 @@ A reactive 'conversation' would go something like this
  - (up) I'd like to query this data and subscribe the result
  - (down) Ok, ready when you are
  - (up) Give n messages of data
- - (down) <Gives some messages>
- - (down) <Gives some messages>
- - (down) <Gives some messages> (In total not more than n)
+ - (down) (Gives some messages)
+ - (down) (Gives some messages)
+ - (down) (Gives some messages) (In total not more than n)
  - (up) Give n messages of data
- - (down) <Gives some messages>
+ - (down) (Gives some messages)
  - (down) That's all, bye!
  
  Or, the client can cancel:
  - (up) I'd like to query this data and subscribe the result
  - (down) Ok, ready when you are
  - (up) Give n messages of data
- - (down) <Gives some messages>
+ - (down) (Gives some messages)
  - (up) I've got all I want, nevermind more data
  - (down) Ok bye
 
@@ -276,8 +276,9 @@ Let's make *two* messages, and return an array:
 <source.single count:="2">
 	<stream messageName="Result" isArray:="true"/>
 </source.single>
-(If we stream two messages, but we transform it into a non-array message, it will only show the first)
 ```
+(If we stream two messages, but we transform it into a non-array message, it will only show the first)
+
 Result:
 ```xml
 <tml>
@@ -376,11 +377,11 @@ The top level 'reactive' takes an methods attribute of comma separated methods. 
 #### Mappers
 Let's introduce another class of operator: the mapper.
 ```xml
-	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
-		<param name="query">{}</param>
-		<deleteAll name="Dispensation"/>
-		<msg.stream.event messageName="Club" isArray:="true"/>
-	</source.mongo>
+<source.mongo resource="mongoreplicate" collection="Club" operation="find">
+	<param name="query">{}</param>
+	<deleteAll name="Dispensation"/>
+	<msg.stream.event messageName="Club" isArray:="true"/>
+</source.mongo>
 ```
 
 I've added the 'deleteAll' mapper. A mapper is like a transformer, but only affects one message at the time, and it will always take a message and supply a message.
@@ -433,6 +434,7 @@ Until now, we've only addressed situations where we handle one message at a time
 The simplest example of this would be to count the number of items from a row. That number isn't depending on one item, it depends on all of them.
 
 A simple example:
+
 ```xml
 <source.single count:="10">
 	<reduce>
@@ -442,11 +444,13 @@ A simple example:
 	<stream messageName="Result" isArray:="false"/>
 </source.single>
 ```
+
 We start with creating 10 empty messages. We offer all those messages to the 'reduce' transformer. The reduce transformer will not emit anything until the input is completed.
 
 The mappers inside the reducer (in this case 'save') have access to another message, the 'accumulator'. I've mapped it to the 'param message' of Navajo. This accumulator message carries over between the messages, and you can write to them using the 'save' mapper. You can read from it using param expressions ('[@Count]').
 
 Results in this TML:
+
 ```xml
 <tml>
    <header>
@@ -463,20 +467,20 @@ Results in this TML:
 Let's do a bit more hard-core example. Until now, we only had one source, but sometimes we'd like to combine sources. I'll use two SQL sources now, but we can mix and match any kind of data source.
 
 ```xml
-	<source.sql resource="sportlinkkernel">
-		<param name="query">select * from ORGANIZATION</param>
-		<mergeSingle>
-			<source.sql resource="sportlinkkernel">
-				<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
-				<param.eval>[ORGANIZATIONID]</param.eval>
-				<reduce>
-					<save to:="[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
-				</reduce>
-			</source.sql>
-			<store name="Attributes"/>
-		</mergeSingle>
-		<msg.stream.event messageName="Club" isArray:="false"/>
-	</source.sql>
+<source.sql resource="sportlinkkernel">
+	<param name="query">select * from ORGANIZATION</param>
+	<mergeSingle>
+		<source.sql resource="sportlinkkernel">
+			<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
+			<param.eval>[ORGANIZATIONID]</param.eval>
+			<reduce>
+				<save to:="[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
+			</reduce>
+		</source.sql>
+		<store name="Attributes"/>
+	</mergeSingle>
+	<msg.stream.event messageName="Club" isArray:="false"/>
+</source.sql>
 ```
 
 The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you'd just do one single query and join the tables, but for now pretend these are different data sources or a non-SQL database)
@@ -683,6 +687,7 @@ curl http://localhost:9090/stream?list=true
 ```
 
 Results in something like:
+
 ```json
 [ {
   "id" : "ef0e87bd-c75c-46d4-b102-1d5024c53643",
@@ -696,9 +701,11 @@ Results in something like:
 ```
 
 The 'id' is a UUID that can be used to cancel a script, using the cancel command:
+
 ```bash
 http://localhost:9090/stream?cancel=ef0e87bd-c75c-46d4-b102-1d5024c53643
 ```
+
 That will cancel the input and output streams of the reactive scripts. It's up to the sources to actually deal with this, but as far as I know all the sources do that well.
 
 TODO Integrate in tester.js  

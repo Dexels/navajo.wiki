@@ -1,6 +1,6 @@
 ## Reactive Scripts in Navajo
 
-Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete', but I do think it starts to be useful to get some input, and real use cases are more and more frequent. The core tech is pretty solid*, but there are some language design decisions I'm not at all sure about, but the language itself can be changed very easily.
+Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete, but I do think it starts to be useful to get some input, and real use cases are more and more frequent. The core tech is pretty solid*, but there are some language design decisions I'm not at all sure about, but the language itself can be changed very easily.
 
 It is not supposed to replace navascript (or scala for that matter), it's just another tool to address certain problems.
 
@@ -8,7 +8,7 @@ The primary reason for reactive scripts was performance: A reactive script can o
 
 #### Reactive Streams
 The reactive Navajo scripts are based on reactive streams API's.
-Reactive streams is a project (originally ported from dotnet) to make working with non blocking data sources a bit easier.
+Reactive streams is a project (originally ported from dotnet) to make working with non-blocking data sources a bit easier.
 
 The fundamental difference between a script and a stream is that a script is a series of instructions that we follow sequentially:
 
@@ -91,7 +91,7 @@ Again, when everything is running smooth this seems an academic edge case, but w
 #### Parallel execution
 In normal threaded code, it is pretty hard to spread an operation to run on multiple cores at the same time: Race conditions and subtle threading bugs are a risk, and if you get anything wrong it might hurt performance a lot or even crash the entire JVM.
 
-For reactive streams it is easier, as we make less assumptions about how 
+For reactive streams it is easier, as we don't define sequential order to instructions, but the order of transformations that need to be applied to a message.
 
 ### Examples
 ```xml
@@ -131,6 +131,7 @@ You can supply a string literal as a xml attribute
 </reactive>
 ```
 You can supply a child tag called 'param', and add the string literal as xml content:
+
 ```xml
 <reactive>
 	<source.mongo>
@@ -138,15 +139,19 @@ You can supply a child tag called 'param', and add the string literal as xml con
 	</source.mongo>
 </reactive>
 ```
+
 You can supply an expression as an attribute, if you append ':' to the attribute name:
 (It gives a sort of Pascal like style to the language)
+
 ```xml
 <reactive>
 	<source.mongo resource:="'mongoreplicate'">
 	</source.mongo>
 </reactive>
 ```
+
 You can supply a child tag called 'param.eval' and add an expression as xml content
+
 ```xml
 <reactive>
 	<source.mongo>
@@ -154,6 +159,7 @@ You can supply a child tag called 'param.eval' and add an expression as xml cont
 	</source.mongo>
 </reactive>
 ```
+
 The resources are generally the same as the others in Navajo. So right now for SQL, MongoDB and Kafka you can use all the datasources you are used to using.
 
 The expression language is the same one as in Navajo and Tipi, you can use all the keywords and functions.
@@ -165,6 +171,7 @@ For short params I'd say use an attribute, for long ones (or ones that contain q
 #### Unnamed Parameters
 
 Sometimes we want add an arbitrary number of parameters with no particular name. For example, if we add query parameters to a database query:
+
 ```xml
 <source.sql resource="sportlinkkernel">
 	<param name="query">select * from ORGANIZATION where ORGANIZATIONID=?</param>
@@ -172,6 +179,7 @@ Sometimes we want add an arbitrary number of parameters with no particular name.
 	<stream messageName="Club" isArray.eval="false"/>
 </source.sql>
 ```
+
 As expected, every '?' gets replaced with one of the parameters (use param for string literals, param.eval for expressions). The number of unnamed parameters should match up with the number of question marks, but this is not enforced at all by the language: The source component simply gets a list of parameters.
 
 
@@ -238,6 +246,7 @@ A piece of binary data, without any wrapping or context, modeled by a byte array
 
 ### Transformers
 Let's get back to our example:
+
 ```xml
 <reactive>
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
@@ -246,6 +255,7 @@ Let's get back to our example:
 	</source.mongo>
 </reactive>
 ```
+
 The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
 Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ':' if they need to be evaluated as an expression, or by param / param.eval sub tags)
 The 'stream' transformer only works on 'Msg' style streams, and will always will return a event type stream. If the types mismatch, the stream will generate a compilation error before starting.
@@ -253,6 +263,7 @@ The 'stream' transformer only works on 'Msg' style streams, and will always will
 For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameters is supplied, the compiler will throw an error before starting.
 
 Let's do a few simple examples:
+
 ```xml
 <source.single>
 	<stream messageName="Result" isArray:="false"/>
@@ -271,7 +282,9 @@ This creates *one* empty message, and returns it as a single message (not an arr
    </message>
 </tml>
 ```
+
 Let's make *two* messages, and return an array:
+
 ```xml
 <source.single count:="2">
 	<stream messageName="Result" isArray:="true"/>
@@ -280,6 +293,7 @@ Let's make *two* messages, and return an array:
 (If we stream two messages, but we transform it into a non-array message, it will only show the first)
 
 Result:
+
 ```xml
 <tml>
    <header>
@@ -296,6 +310,7 @@ Result:
 </tml>
 ```
 Let's add something into the messages:
+
 ```xml
 <source.single>
 	<set SomeString="Monkey" AnInteger:="1+1" AnUpperCaseString:="ToUpper('uppercase')"/>
@@ -305,6 +320,7 @@ Let's add something into the messages:
 The set mapper will change the empty message to contain a string ('Monkey' is a string literal so it is simple added as SomeString="Monkey". The other two properties are evaluated through the expression parser, as it is added as ':='.
 
 The result is:
+
 ```xml
 <tml>
    <header>
@@ -325,6 +341,7 @@ The result is:
 The script that queried mongodb before is an example of what you can do with a reactive script. You could code this in a regular script without any problem, but the server will simply run out of memory (at least for a large union). It essentially downloads the entire club collection from MongoDb into memory and transforms it to XML.
 
 We could run this using curl:
+
 ```bash
 frank@MacBook-Frank-2:~$ curl -H "X-Navajo-Service:mongobasic" -H "X-Navajo-username:username" -H "X-Navajo-password:password" localhost:9090/stream/KNVB >output
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -362,6 +379,7 @@ In navascript we have a notion of methods: A list of sort of hyperlinks to other
 As far as I know, we only use it in the tester, but it really does help to debug, so I added it to the reactive language as well.
 
 It looks something like this:
+
 ```xml
 <reactive methods="club/ProcessQueryClub,club/ProcessQueryReactiveClub">
 	<source.single>
@@ -376,6 +394,7 @@ The top level 'reactive' takes an methods attribute of comma separated methods. 
 
 #### Mappers
 Let's introduce another class of operator: the mapper.
+
 ```xml
 <source.mongo resource="mongoreplicate" collection="Club" operation="find">
 	<param name="query">{}</param>
@@ -402,6 +421,7 @@ By extension, a transformer could also affect the messages inside the stream, bu
 That said, in many situations you can use them interchangeably: In a source you can mix transformers and mappers freely (In reality, the compiler will create a 'single' transformer around every mapper)
 
 Another example, now a different data source, a SQL data source:
+
 ```xml
 	<source.sql resource="default">
 		<param name="query">select * from ORGANIZATION</param>
@@ -502,6 +522,7 @@ Before I'll get into this one, I want do do a slightly simpler example.
 ```
 ### Concatenating sources
 We can use more than one source on the top level script, these sources will be concatenated:
+
 ```xml
 <reactive parallel="2">
 	<source.mongo resource="mongoreplicate" collection="Club" operation="find" query="{}">
@@ -551,6 +572,7 @@ In itself, this is a pretty elegant way of inserting data into mongo db, but it 
 </source.mongo>
 ```
 The response looks like this:
+
 ```
 <tml>
    <header>
@@ -623,8 +645,8 @@ We might be able to loosen these up a bit (for example, messages emitted *before
 	<msg.stream.event messageName="Bla" isArray.eval="true"/>
 </source.input>
 ```
-The presence of an input
-
+The presence of an input source means that the stream goes into input-streaming mode, and all transformers will be applied to the stream of input messages.
+ 
 
 
 TODO: Better examples

@@ -2,14 +2,15 @@ Main product site:
 
 [http://navajo.nl/](http://navajo.nl/)
 
+**NEW:**
+
+[[Reactive Navajo]]
 
 Navajo for users:
 
 [[Downloading or building]]
 
 [[Retrieving binaries using Maven]]
-
-[[Reactive Navajo]]
 
 Navajo for developers:
 

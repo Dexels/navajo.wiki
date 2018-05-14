@@ -1,4 +1,4 @@
-![Cover](/images/cover.png)
+![Cover](images/cover.png)
 
 ## Reactive Scripts in Navajo
 

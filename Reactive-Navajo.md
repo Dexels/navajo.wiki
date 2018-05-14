@@ -1,3 +1,5 @@
+![Cover](/images/cover.png)
+
 ## Reactive Scripts in Navajo
 
 Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete, but I do think it starts to be useful to get some input, and real use cases are more and more frequent. The core tech is pretty solid*, but there are some language design decisions I'm not at all sure about, but the language itself can be changed very easily.

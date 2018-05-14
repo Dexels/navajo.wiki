@@ -2,7 +2,7 @@
 
 ## Reactive Scripts in Navajo
 
-Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete, but I do think it starts to be useful to get some input, and real use cases are more and more frequent. The core tech is pretty solid*, but there are some language design decisions I'm not at all sure about, but the language itself can be changed very easily.
+Over the last period of time I have built a reactive version of Navajo scripts. It is by no means complete, but I do think it starts to be useful to get some input, and real use cases are more and more frequent. 
 
 It is not supposed to replace navascript (or scala for that matter), it's just another tool to address certain problems.
 
@@ -575,7 +575,7 @@ In itself, this is a pretty elegant way of inserting data into mongo db, but it 
 ```
 The response looks like this:
 
-```
+```xml
 <tml>
    <header>
       <transaction rpc_name="mongo/InsertDocument" rpc_usr=""/>
@@ -753,6 +753,17 @@ At the moment, JDBC (the API we use to access all SQL databases) is a blocking A
 There is work underway for a standard for non-blocking drivers for SQL databases, the API should arrive in Java ~~10~~ or 11.
 
 [[https://blogs.oracle.com/java/jdbc-next:-a-new-asynchronous-api-for-connecting-to-a-database]]
+
+### Move away from XML
+The core tech is pretty solid, but there are some language design decisions I'm not at all sure about.
+
+In any case, the language itself can be changed pretty easily, as it is not that tightly coupled to the runtime as NavaScript. One way of making the language prettier and integrate better would be to lose the XML format, and create one single XText grammar that contains both the expression language and the reactive language. Once upon a time I tried to do that with NavaScript, but that turned out to be impossible, as the expression language and XML are fundamentally incompatible at the tokenizer level.
+
+Changing the language in such a fundamental way is not feasible for NavaScript. There are simply too many scripts in existence, no one will want to upgrade all of those, so if we would do that, we'd simply have another 'variant' of NavaScript that exists alongside the current NavaScript and TSL.
+
+For reactive scripts we don't have that problem: There is clearly no way to do reactive in NavaScript, so we need to change the language anyway, and this might be an excellent moment to do this. On the flip side, we don't know if for script writers this is enough of an improvement to adopt it broadly, and we'd invest quite an extra bit of time and effort before we can see if it's worth the effort.
+
+So I'd like to see if reactive scripts are popular with developers, and if so, accept that we'll need to rewrite some amount of code to adopt the new language implementation.
 
 ### Calling Reactive Scripts from navascript
 Right now we can easiliy use navascript form reactive scripts, but not really the other way around.

@@ -260,9 +260,9 @@ Let's get back to our example:
 
 The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
 Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ':' if they need to be evaluated as an expression, or by param / param.eval sub tags)
-The 'stream' transformer only works on 'Msg' style streams, and will always return a event type stream. If the types mismatch, the stream will generate a compilation error before starting.
+The 'stream' transformer only works on 'Msg' style streams, and will always return an event type stream. If the types mismatch, the stream will generate a compilation error before starting.
 
-For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameters is supplied, the compiler will throw an error before starting.
+For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameter is supplied, the compiler will throw an error before starting.
 
 Let's do a few simple examples:
 

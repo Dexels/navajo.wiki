@@ -200,7 +200,7 @@ I'd like to explain the single source, as we'll be using it often in examples. I
 ### Type
 All sources have a type. This is a different kind of type than the regular 'string, integer etc.' type. This types are a bit more on macro level.
 
-The most common one, at this time all sources emit those is:
+The most common one --at this time all sources emit those-- is:
 
 ##### Msg
 The most common one, all sources (for now) emit those. A message source is a source of 0 or more immutable messages (Instances of the ImmutableMessage class). Like a JSON object, each message can have named properties of all the types known to Navajo (except binaries), named sub-messages, and named lists of submessages.
@@ -260,7 +260,7 @@ Let's get back to our example:
 
 The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
 Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ':' if they need to be evaluated as an expression, or by param / param.eval sub tags)
-The 'stream' transformer only works on 'Msg' style streams, and will always will return a event type stream. If the types mismatch, the stream will generate a compilation error before starting.
+The 'stream' transformer only works on 'Msg' style streams, and will always return a event type stream. If the types mismatch, the stream will generate a compilation error before starting.
 
 For the stream transformer you need to supply a name for the message and whether it is an array message or not. Again, the typing is strong, so if a required parameter is missing, a parameter type is wrong, or an unsupported parameters is supplied, the compiler will throw an error before starting.
 

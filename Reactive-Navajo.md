@@ -258,7 +258,7 @@ Let's get back to our example:
 </reactive>
 ```
 
-The next tag you see is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
+The tag `<stream messageName="Club" isArray:="true"/>` is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
 Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ':' if they need to be evaluated as an expression, or by param / param.eval sub tags)
 The 'stream' transformer only works on 'Msg' style streams, and will always return an event type stream. If the types mismatch, the stream will generate a compilation error before starting.
 

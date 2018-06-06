@@ -489,20 +489,24 @@ Results in this TML:
 Let's do a bit more hard-core example. Until now, we only had one source, but sometimes we'd like to combine sources. I'll use two SQL sources now, but we can mix and match any kind of data source.
 
 ```xml
-<source.sql resource="sportlinkkernel">
-	<param name="query">select * from ORGANIZATION</param>
-	<mergeSingle>
-		<source.sql resource="sportlinkkernel">
-			<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
-			<param.eval>[ORGANIZATIONID]</param.eval>
-			<reduce>
-				<save to:="[ATTRIBNAME]" value:="[ATTRIBVALUE]"/>
-			</reduce>
-		</source.sql>
-		<store name="Attributes"/>
-	</mergeSingle>
-	<msg.stream.event messageName="Club" isArray:="false"/>
-</source.sql>
+<reactive parallel="5">
+	<source.sql resource="sportlinkkernel">
+		<param name="query">select * from ORGANIZATION</param>
+		<take count:="50"/>
+		<mergeSingle>
+			<source.sql resource="sportlinkkernel">
+				<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
+				<param.eval>[organizationid]</param.eval>
+				<filter filter:="!IsNull([attribname])"/>
+				<reduce debug:="false">
+					<save to:="ToLower([attribname])" value:="[attribvalue]"/>
+				</reduce>
+			</source.sql>
+			<store name="Attributes" debug:="false"/>
+		</mergeSingle>
+		<stream messageName="Club" isArray:="true"/>
+	</source.sql>
+</reactive>
 ```
 
 The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you'd just do one single query and join the tables, but for now pretend these are different data sources or a non-SQL database)

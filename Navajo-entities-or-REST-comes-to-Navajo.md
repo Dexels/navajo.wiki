@@ -29,6 +29,8 @@ A key property can is defined by the "key" attribute:
 ```
 
 The PersonId property is a key for the Person entity and it is a generated key, i.e. it is NOT necessary to pass the PersonId property for an insert (POST) since it is generated.
+For all other requests, a key is still a key, which means that for a PUT or for a DELETE it should be necessary,
+
 An entity can have multiple keys. An entity also support composite keys. A composite key is defined by adding an additional id to the key attribute:
 
 ```

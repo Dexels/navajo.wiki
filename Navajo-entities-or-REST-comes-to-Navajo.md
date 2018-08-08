@@ -28,7 +28,7 @@ A key property can is defined by the "key" attribute:
 </message>
 ```
 
-The PersonId property is a key for the Person entity and it is a generated key, i.e. it is NOT necessary to pass the PersonId property for an insert (PUT) since it is generated.
+The PersonId property is a key for the Person entity and it is a generated key, i.e. it is NOT necessary to pass the PersonId property for an insert (POST) since it is generated.
 An entity can have multiple keys. An entity also support composite keys. A composite key is defined by adding an additional id to the key attribute:
 
 ```

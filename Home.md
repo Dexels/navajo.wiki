@@ -24,7 +24,7 @@ Navajo for developers:
 
 [[Roadmap]]
 
-[[Navajo - cheat sheet]]
+[[Navajo cheat sheet]]
 
 Tipi for users:
 

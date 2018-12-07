@@ -171,9 +171,9 @@ It is possible to also write variables inside the debug statement. The debug doe
 You can add a wait to a service by adding the any param with a wait value in it:
 
 ``` xml
-    <param name="AnyName"> 
-    	<expression value="Wait (1000)"/>
-    </param>
+<param name="AnyName"> 
+    <expression value="Wait (1000)"/>
+</param>
 ```
 
 # Helpful files

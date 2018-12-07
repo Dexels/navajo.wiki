@@ -166,6 +166,16 @@ To be able to write some debug statements to the console it is necessary to writ
 
 It is possible to also write variables inside the debug statement. The debug doesn't work  if there is a validation that is triggered inside the webservice. This is because the validations go even before the debug's can be written to the console. In such a case it is possible to set *debug=true* inside the navascript tag to see all the incoming messages as well as the outgoing messages. To just see one of those messages (either incoming or outgoing) it is possible to set the debug to either *request* for incoming statements or *reponse* for outgoing messages.
 
+## Tricks
+
+You can add a wait to a service by adding the any param with a wait value in it:
+
+``` xml
+    <param name="AnyName"> 
+    	<expression value="Wait (1000)"/>
+    </param>
+```
+
 # Helpful files
 In the following parts are useful files written down which can help to e.g. figure out where the different connections go to.
 

@@ -117,7 +117,7 @@ mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
 
 I'll omit the tml, as it is pretty big, but it contains all submessages you'd expect and those will also be in the generated tml. The take will limit the amount of messages returned, the 'deleteAll' will delete a sub message.
 
-=== Integrating with NavaScript ===
+### Integrating with NavaScript
 
 We need to be able to integrate with existing scripts.
 An example:
@@ -147,6 +147,67 @@ single()
 
 The single and the set create a static piece of input (essentially the contents of the InitSearchClubs webservice). Then the tmlstream operator converts to tml, and then the call the navascript club/ProcessSearchClubs.
 
-The navascript will emit tmlstream and the final flatten transformer will transform tmlstream to tml.
+The navascript will emit tmlstream and the final flatten transformer will transform tmlstream to tml. I'll explain the different stream types later.
 
-=== Stream types ===
+### Using input
+
+All examples we've seen until now, we haven't used any input parameters. Let's change that.
+First, in order to use it from the Tester.js interface we need to be able to use methods. We can add methods by adding a header to a reactive script:
+
+```
+=>(methods='tutorial/searchorganization')
+single()
+	->set(Name='')
+	->tml(messageName='OrganizationSearch', isArray=false)
+```
+
+A header starts with =>, and the add some key/value pairs. There are some other possible header attributes, but the methods one here is a comma seperated list of methods.
+
+So when we run this, we get our static piece of tml, along with the method definition:
+
+```xml
+<tml>
+   <message name="OrganizationSearch">
+      <property name="Name" type="string" value=""/>
+   </message>
+   <methods>
+      <method name="tutorial/searchorganization"/>
+   </methods>
+</tml>
+```
+
+Now we can edit the search term in the tester, and invoke the searchorganization script:
+
+```
+sql(resource='sportlinkkernel'
+	,debug=true
+	,query='select * from organization where name like ?'
+	,[/OrganizationSearch/Name])
+		->take(2)
+		->tml(messageName='Organizations', isArray=true)
+```
+
+I use the unnamed variable [/OrganizationSearch/Name] to refer to the input document. The leading slash is important! With a leading slash we refer to the 'global' input document. If we'd omit the leading slash, we would be refering to the message that the transformer is processing.
+
+Let's make it a bit more concrete:
+
+```
+single()
+	->set(name='Jane')
+	->set(uppername=ToUpper([name]))
+	->tml(messageName='Person', isArray=false)
+```
+
+We create a single message, and add a 'name' property.
+Now in the second 'set' transformer, we refer to the 'name' property, simply by using a tml path (_without leading slash_).
+
+```xml
+<tml>
+   <message name="Person">
+      <property name="name" type="string" value="Jane"/>
+      <property name="uppername" type="string" value="JANE"/>
+   </message>
+</tml>
+```
+
+### Stream types

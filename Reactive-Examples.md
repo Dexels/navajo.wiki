@@ -210,4 +210,20 @@ Now in the second 'set' transformer, we refer to the 'name' property, simply by 
 </tml>
 ```
 
+Back to the input parameters: When we use the leading slash to address the input document.
+This works fine, but it does limit us on a fundamental level. The absolute paths implies that the whole input document is in memory. For simple cases like we've seen here, this is completely fine.
+
+But perhaps the input stream is huge. For example, if the input is a huge stream of thousands pf messages. In that case, we'd like to receive the input messages 'one at a time'
+
+We've got a dedicated source for that, called 'input'. It can be used for single messages as well as array streams, but the obvious use case is for the latter, as only there we get any memory footprint advantage.
+
+```
+input()
+	->set(multipliedbytwo=[number]*2)
+```
+
+This example will stream to all input messages, extract the number property, multiply it by to, and append it as a new property named 'multipliedbytwo'
+
+### Pipes
+
 ### Stream types

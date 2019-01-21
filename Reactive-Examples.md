@@ -1,0 +1,118 @@
+### Examples
+
+The structure of a reactive scripts is basically one or more 'pipelines'.
+A pipe line is a 'source' element (something that creates messages)
+
+```
+single()
+	->tml(messageName='SingleMessage', isArray=false)
+```
+
+The single() function will construct a 'message source'. In this case, a single() source will create exactly _one_ empty message.
+
+After that, the 'tml' transformer will transform all the messages to tml. The tml transformer needs a messageName and a isArray switch, so it knows what name to assign to the message and whether to turn it into an array message.
+
+When we run the above script it will return the following TML:
+
+(To save space, I'll omit the 'headers' from the resulting tml)
+
+```xml
+<tml>
+   <message name="SingleMessage">
+   </message>
+</tml>
+```
+
+So one, single, empty message.
+
+Let's add something to that message. For that we can use the 'set' transformer. The set transformer will add fields to every message that passes though.
+
+Something like this:
+
+```
+single()
+	->set(name='Jane')
+	->tml(messageName='Person', isArray=false)
+```
+
+The single() will create one empty message, the set transformer will add a 'name' field with a string type and value 'Jane', and finally the tml transformer will turn it into a simple message named 'Person':
+
+```xml
+<tml>
+   <message name="Person">
+      <property name="name" type="string" value="Jane"/>
+   </message>
+</tml>
+```
+
+Note that this whole pipeline _is_ a tml expression, and we an use any construct or function we like.
+
+```
+single()
+	->set(name=ToUpper('Jane'), BankAccount/balance=ToMoney(10))
+	->tml(messageName='Person', isArray=false)
+```
+
+Here we used the ToUpper function to capitalize the name, and ToMoney to create a property of type money.
+Also, when using 'set', I added a submessage 'BankAccount', which will reflect in the
+
+```xml
+<tml>
+   <message name="Person">
+      <message name="BankAccount">
+         <property name="balance" type="money" value="10.00"/>
+      </message>
+      <property name="name" type="string" value="JANE"/>
+   </message>
+</tml>
+```
+
+So using the combination of single and set we can create pretty much all 'static' messages we want.
+
+Let's get to some dynamic content, for example query a database:
+
+```
+sql(resource='sportlinkkernel',query='select * from organization where name like ?','Al%')
+	->take(2)
+	->tml(messageName='Organizations', isArray=true)
+```
+
+This introduces a few new features. The 'sql' source will query a database, and emit the result as a message stream. There are two required named parameters: 'resource' and 'query'. I guess those are obvious. Sources and transformers also can take a list of unnamed parameters. For the sql source, the unnamed parameters are used to replace the '?' template variables, very similar to how the SQLMap works.
+
+Secondly, we use the 'take' transformer, with a single unnamed variable. Take will accept the supplied number of messages, and unsubscribe afterwards. So in this case, it is like a 'max' operator on the above query.
+
+```xml
+<tml>
+   <message name="Organizations" type="array">
+      <message name="Organizations" index="0" type="array_element">
+         <property name="organizationid" type="string" value="XXXXXX"/>
+         <property name="updateby" type="string" value="#XXXXXX"/>
+         <property name="name" type="string" value="Alexandria"/>
+         <property name="lastupdate" type="timestamp" value="Thu Oct 19 20:47:10 CEST 2017"/>
+         <property name="shortname" type="string" value="Alexandria"/>
+         <property name="typeoforganization" type="string" value="CLUB"/>
+         <property name="activeentity" type="string" value="1"/>
+      </message>
+      <message name="Organizations" index="1" type="array_element">
+         <property name="organizationid" type="string" value="YYYYYY"/>
+         <property name="updateby" type="string" value="sandra.berends"/>
+         <property name="name" type="string" value="Alverna"/>
+         <property name="lastupdate" type="timestamp" value="Thu Sep 20 13:17:46 CEST 2018"/>
+         <property name="shortname" type="string" value="Alverna"/>
+         <property name="typeoforganization" type="string" value="CLUB"/>
+         <property name="activeentity" type="string" value="1"/>
+      </message>
+   </message>
+</tml>
+```
+
+If we query mongodb, it works exactly the same.
+
+```
+mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
+	->take(10)
+	->deleteAll(name='Dispensation')
+	->tml(messageName='Club',isArray=true)
+```
+
+I'll omit the tml, as it is pretty big, but it contains all submessages you'd expect and those will also be in the generated tml.

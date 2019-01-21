@@ -240,7 +240,36 @@ single(count=5,debug=true)
 	->tml(messageName='Result',isArray=true)
 ```
 
-We create a few static messages (ignore the '[@index] for now, I'll address this in the State messages section.) and we pass this stream to another service called input
+We create a few static messages (I'll explain the '[@index]' in detail later in the State messages section. For now, the [@index] expression will resolve to the 'serial number' of the message. So the first message will have a property: number=0, the second one number=1 etc.) and we pass this stream to another service called input using the 'pipe' transformer, and we get back the result of that service.
+Finally, we convert it into tml.
+
+If we use a very simple implementation of the 'input' service (the same as we used before in the previous section):
+
+```
+input()
+	->set(multipliedbytwo=[number]*2)
+```
+
+It will take the numbers emitted from the source and emit the transformed messages.
+
+The result (abbreviated a bit...):
+
+```xml
+<tml documentImplementation="SAXP">
+   <message name="Result" type="array">
+      <message name="Result" index="0" type="array_element">
+         <property name="number" type="integer" value="0"/>
+         <property name="multipliedbytwo" type="integer" value="0"/>
+      </message>
+      <message name="Result" index="1" type="array_element">
+         <property name="number" type="integer" value="1"/>
+         <property name="multipliedbytwo" type="integer" value="2"/>
+      </message>
+      <!-- ommitted the rest -->
+   </message>
+   <operations/>
+</tml>
+```
 
 ### Reducing
 

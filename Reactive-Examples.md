@@ -224,6 +224,26 @@ input()
 
 This example will stream to all input messages, extract the number property, multiply it by to, and append it as a new property named 'multipliedbytwo'
 
+It is important to realize that this strict will start running _before_ the input has been parsed. Therefore, the 'global' input paths won't work any more, as the input hasn't been completely parsed yet. In the future we might be able to comprimise a bit by allowing access to different messages based on their order, but I'd like to have a concrete use case first.
+
 ### Pipes
+
+So what if we want to call another reactive script from a reactive script? What is the reactive counterpart of the 'navajomap'?
+Fortunately for reactive scripts it is a little easier than regular scripts, as everything is read-only.
+
+Take a look at this 'pipe' operator:
+
+```
+single(count=5,debug=true)
+	->set(number=[@index])
+	->pipe(service='input')
+	->tml(messageName='Result',isArray=true)
+```
+
+We create a few static messages (ignore the '[@index] for now, I'll address this in the State messages section.) and we pass this stream to another service called input
+
+### Reducing
+
+### State messages
 
 ### Stream types

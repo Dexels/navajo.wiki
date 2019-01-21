@@ -115,4 +115,38 @@ mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
 	->tml(messageName='Club',isArray=true)
 ```
 
-I'll omit the tml, as it is pretty big, but it contains all submessages you'd expect and those will also be in the generated tml.
+I'll omit the tml, as it is pretty big, but it contains all submessages you'd expect and those will also be in the generated tml. The take will limit the amount of messages returned, the 'deleteAll' will delete a sub message.
+
+=== Integrating with NavaScript ===
+
+We need to be able to integrate with existing scripts.
+An example:
+
+```
+single()
+	->set(SearchName='',
+		CityName='amsterdam',
+		ShortName='',
+		ClubNameName='',
+		CommunityName='',
+		CommunityId='',
+		SportId='',
+		DistrictId='%',
+		HasIdeal=-1,
+		HasLite=-1,
+		ShowDissolved=true,
+		Union=-1,
+		OrganizationId='',
+		RegionCode='',
+		ClubApplication=-1)
+	->tmlstream(messageName='ClubSearch', isArray=false)
+	->call(service='club/ProcessSearchClubs',debug=false)
+	->flatten()
+
+```
+
+The single and the set create a static piece of input (essentially the contents of the InitSearchClubs webservice). Then the tmlstream operator converts to tml, and then the call the navascript club/ProcessSearchClubs.
+
+The navascript will emit tmlstream and the final flatten transformer will transform tmlstream to tml.
+
+=== Stream types ===

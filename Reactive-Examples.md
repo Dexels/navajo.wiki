@@ -224,7 +224,7 @@ input()
 
 This example will stream to all input messages, extract the number property, multiply it by to, and append it as a new property named 'multipliedbytwo'
 
-It is important to realize that this strict will start running _before_ the input has been parsed. Therefore, the 'global' input paths won't work any more, as the input hasn't been completely parsed yet. In the future we might be able to comprimise a bit by allowing access to different messages based on their order, but I'd like to have a concrete use case first.
+It is important to realize that this strict will start running _before_ the input has been parsed. Therefore, the 'global' input paths won't work if you have an 'input' source, as the input hasn't been parsed yet. In the future we might be able to comprimise a bit by allowing access to different messages based on their order, but I'd like to have a concrete use case first.
 
 ### Pipes
 
@@ -270,6 +270,29 @@ The result (abbreviated a bit...):
    <operations/>
 </tml>
 ```
+
+### Inserting Data
+
+Until now, we talked about transformers in the sense that we use a stream of messages and we 'modify' those messages in some way, like add or remove a property.
+Transformers can do more ambitious things. The message stream going into a transformer doesn't need to have anything to do with the message stream going out.
+
+For example, we can use a transformer to insert messages into a database.
+
+```
+single(count=6)
+	->set(name='Joe'+[@index],BankAccount/balance=ToDouble([@index]))
+	->sqlinsert(resource='sportlinkkernel'
+		,query='INSERT INTO TESTEXAMPLE VALUES (?,?)'
+		,[name]
+		,[BankAccount/balance]
+	)
+	->flattenmsg()
+	->tml(messageName='Inserted', isArray=true)
+```
+
+Here we create a few messages with a little bit of data, and then pass it to the 'sqlinsert' transformer, which takes, just like the sql source component, a named resource, a named query and a list of unnamed parameters.
+
+The sqlinsert produces a stream of 'update count' messages.
 
 ### Reducing
 

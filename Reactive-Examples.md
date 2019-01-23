@@ -294,8 +294,24 @@ Here we create a few messages with a little bit of data, and then pass it to the
 
 The sqlinsert produces a stream of 'update count' messages.
 
-### Reducing
-
-### State messages
-
 ### Stream types
+
+TODO Make a reference about all types of
+
+### Binaries
+
+We can use binary transformers to convert message streams while still streaming:
+
+Take a look at this example:
+
+```
+single(count=6)
+	->set(name='Joe'+[@index],BankAccount/balance=[@index])
+	->csv(delimiter=',',[name],ToString([BankAccount/balance]))
+```
+
+We create a few messages, and then we pass it to the csv transformer. The csv transformer transforms a message stream, and takes a named string parameter 'delimiter', and a list of unnamed parameters that represents the columns to include into the csv. In this case, '[name]' and 'ToString([BankAccount/balance])'.
+
+### Reducing & State messages
+
+Some of the transformers can store state.

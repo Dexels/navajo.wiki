@@ -404,6 +404,33 @@ Results in this TML:
 
 Let's do a bit more hard-core example. Until now, we only had one source, but sometimes we'd like to combine sources. I'll use two SQL sources now, but we can mix and match any kind of data source.
 
+To do that, I'd like to introduce that you can pass new pipelines into transformers (certain transformers at least).
+
+Take a look at this 'join' transformer:
+
+```
+single()
+	->set(somestring='blob')
+	->join(
+		    ->single()
+			->set(sub='subprop'),
+		set(moved=[sub],constant='iamconstant',tryagain=[@somestring]),
+		set(someint=3)
+	)
+	->tml(messageName='Test',isArray=false)
+```
+
+We create a single message, give it a property (somestring), and pass it into the join transformer.
+The first parameter of a join transformer is another pipeline:
+```
+->single()
+			->set(sub='subprop'),
+```
+in this case a single message with a poperty called sub.
+This sub stream should only deliver one messages, so usually it should end with something like a 'reduce' or a 'first'.
+
+The subsequent parameters are functions on how to combine the two messages (There are two relevant messages in this situation: 1) the message thats passing through the transformer right now.
+
 ```xml
 <reactive parallel="5">
 	<source.sql resource="sportlinkkernel">

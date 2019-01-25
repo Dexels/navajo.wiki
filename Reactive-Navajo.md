@@ -75,11 +75,11 @@ A reactive 'conversation' would go something like this
 
 - (up) I'd like to query this data and subscribe the result
 - (down) Ok, ready when you are
-- (up) Give n messages of data
+- (up) I'm ready to receive n messages of data
 - (down) (Gives some messages)
 - (down) (Gives some messages)
 - (down) (Gives some messages) (In total not more than n)
-- (up) Give n messages of data
+- (up) I'm ready to receive n (more) messages of data
 - (down) (Gives some messages)
 - (down) That's all, bye!
 
@@ -102,224 +102,20 @@ For reactive streams it is easier, as we don't define sequential order to instru
 
 ### Examples
 
-The structure of a reactive scripts is basically one or more 'pipelines'.
-A pipe line is a 'source' element (something that creates messages)
+I made a pretty hands-on set of examples here:
 
-```
-single()
-	->tml(messageName='SingleMessage', isArray=false)
-```
-
-The single() function will construct a 'message source'. In this case, a single() source will create exactly _one_ empty message.
-
-After that, the 'tml' transformer will transform all the messages to tml. The tml transformer needs a messageName and a isArray switch, so it knows what name to assign to the message and whether to turn it into an array message.
-
-When we run the above script it will return the following TML:
-
-(To save space, I'll omit the 'headers' from the resulting tml)
-
-```xml
-<tml>
-   <message name="SingleMessage">
-   </message>
-</tml>
-```
-
-So one, single, empty message.
-
-Let's add something to that message. For that we can use the 'set' transformer. The set transformer will add fields to every message that passes though.
-
-Something like this:
-
-```
-single()
-	->set(name='Jane')
-	->tml(messageName='Person', isArray=false)
-```
-
-The single() will create one empty message, the set transformer will add a 'name' field with a string type and value 'Jane', and finally the tml transformer will turn it into a simple message named 'Person':
-
-```xml
-<tml>
-   <message name="Person">
-      <property name="name" type="string" value="Jane"/>
-   </message>
-</tml>
-```
-
-Note that this whole pipeline _is_ a tml expression, and we an use any construct or function we like.
-
-```
-single()
-	->set(name=ToUpper('Jane'), BankAccount/balance=ToMoney(10))
-	->tml(messageName='Person', isArray=false)
-```
-
-Here we used the ToUpper function to capitalize the name, and ToMoney to create a property of type money.
-Also, when using 'set', I added a submessage 'BankAccount', which will reflect in the
-
-```xml
-<tml>
-   <message name="Person">
-      <message name="BankAccount">
-         <property name="balance" type="money" value="10.00"/>
-      </message>
-      <property name="name" type="string" value="JANE"/>
-   </message>
-</tml>
-```
-
-So using the combination of single and set we can create pretty much all 'static' messages we want.
-
-Let's get to some dynamic content, for example query a database:
-
-```
-sql(resource='sportlinkkernel',query='select * from organization where name like ?','Al%')
-	->take(2)
-	->tml(messageName='Organizations', isArray=true)
-```
-
-This introduces a few new features. The 'sql' source will query a database, and emit the result as a message stream. There are two required named parameters: 'resource' and 'query'. I guess those are obvious. Sources and transformers also can take a list of unnamed parameters. For the sql source, the unnamed parameters are used to replace the '?' template variables, very similar to how the SQLMap works.
-
-Secondly, we use the 'take' transformer, with a single unnamed variable. Take will accept the supplied number of messages, and unsubscribe afterwards. So in this case, it is like a 'max' operator on the above query.
-
-```xml
-<tml>
-   <message name="Organizations" type="array">
-      <message name="Organizations" index="0" type="array_element">
-         <property name="organizationid" type="string" value="XXXXXX"/>
-         <property name="updateby" type="string" value="#XXXXXX"/>
-         <property name="name" type="string" value="Alexandria"/>
-         <property name="lastupdate" type="timestamp" value="Thu Oct 19 20:47:10 CEST 2017"/>
-         <property name="shortname" type="string" value="Alexandria"/>
-         <property name="typeoforganization" type="string" value="CLUB"/>
-         <property name="activeentity" type="string" value="1"/>
-      </message>
-      <message name="Organizations" index="1" type="array_element">
-         <property name="organizationid" type="string" value="YYYYYY"/>
-         <property name="updateby" type="string" value="sandra.berends"/>
-         <property name="name" type="string" value="Alverna"/>
-         <property name="lastupdate" type="timestamp" value="Thu Sep 20 13:17:46 CEST 2018"/>
-         <property name="shortname" type="string" value="Alverna"/>
-         <property name="typeoforganization" type="string" value="CLUB"/>
-         <property name="activeentity" type="string" value="1"/>
-      </message>
-   </message>
-</tml>
-```
-
-If we query mongodb, it works exactly the same.
-
-```
-mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
-	->take(10)
-	->deleteAll(name='Dispensation')
-	->tml(messageName='Club',isArray=true)
-```
-
-I'll omit the tml, as it is pretty big, but it contains all submessages you'd expect and those will also be in the generated tml.
-
-```xml
-<reactive>
-	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
-		<param name="query">{}</param>
-		<stream messageName="Club" isArray:="true"/>
-	</source.mongo>
-</reactive>
-```
-
-A reactive script has an optional 'reactive' top level tag, and reside in the 'reactive/' folder of a navajo project.
-The top level tag contains one or more 'source.' tags. If there is just one top level source, you can omit the reactive tag, so it could look like:
-
-```xml
-<source.mongo resource="mongoreplicate" collection="Club" operation="find">
-	<param name="query">{}</param>
-	<stream messageName="Club" isArray:="true"/>
-</source.mongo>
-```
-
-#### Source
-
-A source tag is something that will emit zero or more messages, followed by an indication that that that source is done (or an error)
-
-A source takes parameters, this example, a mongo source (source.mongo) takes resource (string), collection (string), operation (string) and query (string)
-
-#### Parameters
-
-You can specify parameters in four ways:
-
-(For this example, I'll omit the other parameters.)
-
-You can supply a string literal as a xml attribute
-
-```xml
-<reactive>
-	<source.mongo resource="mongoreplicate">
-	</source.mongo>
-</reactive>
-```
-
-You can supply a child tag called 'param', and add the string literal as xml content:
-
-```xml
-<reactive>
-	<source.mongo>
-		<param name="resource">mongoreplicate</param>
-	</source.mongo>
-</reactive>
-```
-
-You can supply an expression as an attribute, if you append ':' to the attribute name:
-(It gives a sort of Pascal like style to the language)
-
-```xml
-<reactive>
-	<source.mongo resource:="'mongoreplicate'">
-	</source.mongo>
-</reactive>
-```
-
-You can supply a child tag called 'param.eval' and add an expression as xml content
-
-```xml
-<reactive>
-	<source.mongo>
-		<param.eval name="resource">'mongoreplicate'</param>
-	</source.mongo>
-</reactive>
-```
-
-The resources are generally the same as the others in Navajo. So right now for SQL, MongoDB and Kafka you can use all the datasources you are used to using.
-
-The expression language is the same one as in Navajo and Tipi, you can use all the keywords and functions.
-
-If you are using string literals you'd generally use option 1 or 2 (I created it to not always need the single-quotes-within-double-quotes as we have in Tipi)
-
-For short params I'd say use an attribute, for long ones (or ones that contain quotes) use a child tag.
-
-#### Unnamed Parameters
-
-Sometimes we want add an arbitrary number of parameters with no particular name. For example, if we add query parameters to a database query:
-
-```xml
-<source.sql resource="sportlinkkernel">
-	<param name="query">select * from ORGANIZATION where ORGANIZATIONID=?</param>
-	<param.eval>[/Club/ClubIdentifier]</param.eval>
-	<stream messageName="Club" isArray.eval="false"/>
-</source.sql>
-```
-
-As expected, every '?' gets replaced with one of the parameters (use param for string literals, param.eval for expressions). The number of unnamed parameters should match up with the number of question marks, but this is not enforced at all by the language: The source component simply gets a list of parameters.
+[[Reactive-Examples]]
 
 #### Other type of sources
 
 At this time, the following sources exist:
 
-- sql: A query to a sql database
+- sql: A query to a sql database. Now we use rxjdbc, which is a reactive wrapper around the (blocking) JDBC 
 - mongo: A query to a mongo database
 - single: One or more empty messages
 - input: A stream of input. (Will be addressed later)
 - topicsubscriber: A subscription to a kafka topic
+- callSource: Call a regular navajo script, returns a eventstream
 
 I'd like to explain the single source, as we'll be using it often in examples. It takes an optional 'count' (by default 1) parameter that indicates how many items it will emit. It will emit empty messages. I'll get back to the 'single' source after I've introduced transformers.
 
@@ -371,6 +167,8 @@ With those we can reproduce any Navajo object. (Note that properties and selecti
 
 It is important to realize that ordering is crucial.
 
+If you're just using reactive scripts, you don't really need to think about this stream type, aside from the 'tml' transformer, pretty much all relevant sources and transformers only deal with messages. 
+
 #### Eventstream
 
 A stream of event streams. A bit meta, but if I call a service (reactive or not) I get back a stream of events. The 'msg.call.eventstream' transformer returns these, I'll get to that later.
@@ -383,16 +181,14 @@ A piece of binary data, without any wrapping or context, modeled by a byte array
 
 Let's get back to our example:
 
-```xml
-<reactive>
-	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
-		<param name="query">{}</param>
-		<stream messageName="Club" isArray:="true"/>
-	</source.mongo>
-</reactive>
+```
+mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
+	->deleteAll(name='Dispensation')
+	->tml(messageName='Club',isArray=true)
 ```
 
-The tag `<stream messageName="Club" isArray:="true"/>` is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
+The tag `tml(messageName='Club',isArray=true)` is a transformation. Transformations change the stream in some way. In this case, it transforms the message stream from mongodb (with the 'json style' messages), and transforms it into 'TML style' events.
+
 Transformers take parameters in exactly the same way as sources, so by using attributes (optionally ending with ':' if they need to be evaluated as an expression, or by param / param.eval sub tags)
 The 'stream' transformer only works on 'Msg' style streams, and will always return an event type stream. If the types mismatch, the stream will generate a compilation error before starting.
 
@@ -400,10 +196,9 @@ For the stream transformer you need to supply a name for the message and whether
 
 Let's do a few simple examples:
 
-```xml
-<source.single>
-	<stream messageName="Result" isArray:="false"/>
-</source.single>
+```
+single()
+	->tml(messageName='Result', isArray=false)
 ```
 
 This creates _one_ empty message, and returns it as a single message (not an array) named 'Result':
@@ -420,12 +215,10 @@ This creates _one_ empty message, and returns it as a single message (not an arr
 </tml>
 ```
 
-Let's make _two_ messages, and return an array:
-
-```xml
-<source.single count:="2">
-	<stream messageName="Result" isArray:="true"/>
-</source.single>
+Let's make _two_ (empty) messages, and return an array:
+```
+single(count=2)
+	->tml(messageName='Result', isArray=true)
 ```
 
 (If we stream two messages, but we transform it into a non-array message, it will only show the first)
@@ -434,11 +227,6 @@ Result:
 
 ```xml
 <tml>
-   <header>
-      <transaction rpc_name="reduce/single" rpc_usr=""/>
-      <callback/>
-      <client/>
-   </header>
    <message name="Result" type="array">
       <message name="Result" index="0" type="array_element">
       </message>
@@ -449,15 +237,11 @@ Result:
 ```
 
 Let's add something into the messages:
-
-```xml
-<source.single>
-	<set SomeString="Monkey" AnInteger:="1+1" AnUpperCaseString:="ToUpper('uppercase')"/>
-	<stream messageName="Result" isArray:="false"/>
-</source.single>
 ```
-
-The set mapper will change the empty message to contain a string ('Monkey' is a string literal so it is simple added as SomeString="Monkey". The other two properties are evaluated through the expression parser, as it is added as ':='.
+single()
+	->set(SomeString='Monkey', AnInteger=1+1 AnUpperCaseString=ToUpper('uppercase'))
+	->tml(messageName='Result', isArray=false)
+```
 
 The result is:
 
@@ -493,19 +277,15 @@ This basically downloads the entire club collection from the KNVB, and returns 1
 
 This is nice as a demo, but nobody wants a 120M XML file, lets add another transformer:
 
-```xml
-<reactive>
-	<source.mongo resource="mongoreplicate" collection="Club" operation="find">
-		<param name="query">{}</param>
-		<take count:="10"/>
-		<stream messageName="Club" isArray:="true"/>
-	</source.mongo>
-</reactive>
+```
+mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
+	->take(10)
+	->tml(messageName='Club',isArray=true)
 ```
 
 I've added the 'take' transformer. The take transformer will accept the supplied number of items, and then signal the source that it should stop emitting, so this transformer will emit the first 10 documents from this query.
 
-The 'count' parameter should be an integer, and you can configure transformers exactly the same way as sources. In this case though, you can't use a string literal as it is not a string, so you should use some kind of expression.
+The take transformer takes one unnamed parameter, an integer, and you can configure transformers exactly the same way as sources. 
 
 Again the name 'take' means that the take operator takes messages and emits messages.
 
@@ -523,30 +303,27 @@ As far as I know, we only use it in the tester, but it really does help to debug
 
 It looks something like this:
 
-```xml
-<reactive methods="club/ProcessQueryClub,club/ProcessQueryReactiveClub">
-	<source.single>
-		<set ClubIdentifier="BBFX31R"/>
-		<stream messageName="Club" isArray.eval="false"/>
-	</source.single>
-</reactive>
+```
+=>(methods='tutorial/searchorganization')
+single()
+	->set(Name='')
+	->tml(messageName='OrganizationSearch', isArray=false)
 ```
 
-The top level 'reactive' takes an methods attribute of comma separated methods. The scripts can be both reactive and navascript scripts.
+The header =>(...) allows you to provide some special headers to a script, and in this case we use the 'methods' attribute, that is a comma separated string.
 
 #### Mappers
 
 Let's introduce another class of operator: the mapper.
 
-```xml
-<source.mongo resource="mongoreplicate" collection="Club" operation="find">
-	<param name="query">{}</param>
-	<deleteAll name="Dispensation"/>
-	<msg.stream.event messageName="Club" isArray:="true"/>
-</source.mongo>
+```
+mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
+	->take(10)
+	->deleteAll(name='Dispensation')
+	->tml(messageName='Club',isArray=true)
 ```
 
-I've added the 'deleteAll' mapper. A mapper is like a transformer, but only affects one message at the time, and it will always take a message and supply a message.
+I've added the 'deleteAll' mapper. A mapper is like a transformer, but only affects one message at the time, and it will always take a message and returns a message.
 
 The 'deleteAll' mapper deletes a sub message from each message that passes through.
 
@@ -565,11 +342,9 @@ That said, in many situations you can use them interchangeably: In a source you 
 
 Another example, now a different data source, a SQL data source:
 
-```xml
-	<source.sql resource="default">
-		<param name="query">select * from ORGANIZATION</param>
-		<stream messageName="Organization" isArray:="true"/>
-	</source.sql>
+```
+sql(resource='sportlinkkernel',query='select * from organization where name like ?','Al%')
+	->tml(messageName='Organizations', isArray=true)
 ```
 
 It's pretty much the same. The query language is obviously different, and the collection and operation isn't needed, but for the rest it is completely compatible.
@@ -578,21 +353,16 @@ It's pretty much the same. The query language is obviously different, and the co
 
 Reactive scripts can also return binary data directly, without encoding it as base64 and wrapping it in XML. It does require the client to be cool with it though, and check the Content-Type of the response before trying to parse it as XML.
 
-```xml
-<reactive mime="text/csv;UTF-8">
-   <source.sql resource="sportlinkkernel">
-	<param name="query">select * from ORGANIZATION where ACTIVEENTITY=1 AND NAME like ?</param>
-	<param.eval>[Organization/Name]</param.eval>
-	<take count.eval="[/Organization/MaxCount]"/>
-	<csv columns="SHORTNAME,TYPEOFORGANIZATION,ORGANIZATIONID,NAME" labels="meh" delimiter=","/>
-   </source.sql>
-</reactive>
+```
+single(count=6)
+	->set(name='Joe'+[@index],BankAccount/balance=[@index])
+	->csv(delimiter=',',[name],ToString([BankAccount/balance]))
 ```
 
-It queries a mongo database in this case, and uses the 'csv' transformer.
+It creates a few messages and create some properties (Joe* + BankAccount/balance) and uses the 'csv' transformer.
 The CSV transformer has output type 'binary', and because it is the last transformer of the source, it means that the effective output type of the source is now binary, and it will simply stream that to the client.
 
-To add some metadata, you can add a mime type to the top level, so the client knows what's coming based on the response header.
+The csv transformer adds some metadata, it will 'tell' the script that the result will have a mime type of text/csv.
 
 #### Reducing
 

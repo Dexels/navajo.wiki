@@ -310,7 +310,7 @@ single(count=6)
 	->csv(delimiter=',',[name],ToString([BankAccount/balance]))
 ```
 
-We create a few messages, and then we pass it to the csv transformer. The csv transformer transforms a message stream, and takes a named string parameter 'delimiter', and a list of unnamed parameters that represents the columns to include into the csv. In this case, '[name]' and 'ToString([BankAccount/balance])'.
+We create a few messages, and then we pass it to the csv transformer. The csv transformer transforms a message stream, and takes a named string parameter 'delimiter', and a list of unnamed parameters that represents the columns to include into the csv. In this case, '[name]' and 'ToString([BankAccount/balance])'. We need the ToString because all columns need to be of string type.
 
 ### Reducing & State messages
 

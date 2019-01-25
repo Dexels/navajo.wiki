@@ -372,17 +372,23 @@ The simplest example of this would be to count the number of items from a row. T
 
 A simple example:
 
-```xml
-<source.single count:="10">
-	<reduce>
-		<save to="Count" value:="[@Count] + 1" />
-	</reduce>
-	<set Total:="[@Count]" />
-	<stream messageName="Result" isArray:="false"/>
-</source.single>
+```
+single(count=15,debug=true)
+	->reduce(saveall(sum=0),set(sum=[@sum]+1))
+	->tml(messageName='Bla', isArray=false)
 ```
 
-We start with creating 10 empty messages. We offer all those messages to the 'reduce' transformer. The reduce transformer will not emit anything until the input is completed.
+We start with creating 15 empty messages. We offer all those messages to the 'reduce' transformer. The reduce transformer will not emit anything until the input is completed.
+
+There are two functions in the reducer. The first, the 'seed', will be called once before starting. That will initialize the param message.
+
+The second function gets called with every message offered to the transformer, along with the param message, that the reduce can transform and return a new param message.
+
+Even though all messages here are immutable, this gives us a way to store state.
+When the input stream completes, the reducer will return the final version of the param message.
+
+So in this case, we create a summation of the message count. But we can do anything that has this model. Go through a list and find one with the highest value. Aggregate is some other way. All is possible as long as the final result is a single message.
+
 
 The mappers inside the reducer (in this case 'save') have access to another message, the 'accumulator'. I've mapped it to the 'param message' of Navajo. This accumulator message carries over between the messages, and you can write to them using the 'save' mapper. You can read from it using param expressions ('[@Count]').
 
@@ -390,13 +396,8 @@ Results in this TML:
 
 ```xml
 <tml>
-   <header>
-      <transaction rpc_name="reduce/testreduce" rpc_usr="ROOT"/>
-      <callback/>
-      <client/>
-   </header>
    <message name="Result">
-      <property name="Total" type="integer" value="10"/>
+      <property name="Total" type="integer" value="15"/>
    </message>
 </tml>
 ```

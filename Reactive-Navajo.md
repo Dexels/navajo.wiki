@@ -110,7 +110,7 @@ I made a pretty hands-on set of examples here:
 
 At this time, the following sources exist:
 
-- sql: A query to a sql database. Now we use rxjdbc, which is a reactive wrapper around the (blocking) JDBC 
+- sql: A query to a sql database. Now we use rxjdbc, which is a reactive wrapper around the (blocking) JDBC
 - mongo: A query to a mongo database
 - single: One or more empty messages
 - input: A stream of input. (Will be addressed later)
@@ -167,7 +167,7 @@ With those we can reproduce any Navajo object. (Note that properties and selecti
 
 It is important to realize that ordering is crucial.
 
-If you're just using reactive scripts, you don't really need to think about this stream type, aside from the 'tml' transformer, pretty much all relevant sources and transformers only deal with messages. 
+If you're just using reactive scripts, you don't really need to think about this stream type, aside from the 'tml' transformer, pretty much all relevant sources and transformers only deal with messages.
 
 #### Eventstream
 
@@ -216,6 +216,7 @@ This creates _one_ empty message, and returns it as a single message (not an arr
 ```
 
 Let's make _two_ (empty) messages, and return an array:
+
 ```
 single(count=2)
 	->tml(messageName='Result', isArray=true)
@@ -237,6 +238,7 @@ Result:
 ```
 
 Let's add something into the messages:
+
 ```
 single()
 	->set(SomeString='Monkey', AnInteger=1+1 AnUpperCaseString=ToUpper('uppercase'))
@@ -285,7 +287,7 @@ mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
 
 I've added the 'take' transformer. The take transformer will accept the supplied number of items, and then signal the source that it should stop emitting, so this transformer will emit the first 10 documents from this query.
 
-The take transformer takes one unnamed parameter, an integer, and you can configure transformers exactly the same way as sources. 
+The take transformer takes one unnamed parameter, an integer, and you can configure transformers exactly the same way as sources.
 
 Again the name 'take' means that the take operator takes messages and emits messages.
 
@@ -359,7 +361,7 @@ single(count=6)
 	->csv(delimiter=',',[name],ToString([BankAccount/balance]))
 ```
 
-It creates a few messages and create some properties (Joe* + BankAccount/balance) and uses the 'csv' transformer.
+It creates a few messages and create some properties (Joe\* + BankAccount/balance) and uses the 'csv' transformer.
 The CSV transformer has output type 'binary', and because it is the last transformer of the source, it means that the effective output type of the source is now binary, and it will simply stream that to the client.
 
 The csv transformer adds some metadata, it will 'tell' the script that the result will have a mime type of text/csv.
@@ -388,7 +390,6 @@ Even though all messages here are immutable, this gives us a way to store state.
 When the input stream completes, the reducer will return the final version of the param message.
 
 So in this case, we create a summation of the message count. But we can do anything that has this model. Go through a list and find one with the highest value. Aggregate is some other way. All is possible as long as the final result is a single message.
-
 
 The mappers inside the reducer (in this case 'save') have access to another message, the 'accumulator'. I've mapped it to the 'param message' of Navajo. This accumulator message carries over between the messages, and you can write to them using the 'save' mapper. You can read from it using param expressions ('[@Count]').
 
@@ -422,125 +423,16 @@ single()
 
 We create a single message, give it a property (somestring), and pass it into the join transformer.
 The first parameter of a join transformer is another pipeline:
+
 ```
 ->single()
 			->set(sub='subprop'),
 ```
+
 in this case a single message with a poperty called sub.
 This sub stream should only deliver one messages, so usually it should end with something like a 'reduce' or a 'first'.
 
 The subsequent parameters are functions on how to combine the two messages (There are two relevant messages in this situation: 1) the message thats passing through the transformer right now.
-
-```xml
-<reactive parallel="5">
-	<source.sql resource="sportlinkkernel">
-		<param name="query">select * from ORGANIZATION</param>
-		<take count:="50"/>
-		<mergeSingle>
-			<source.sql resource="sportlinkkernel">
-				<param name="query">select * from ORGANIZATIONATTRIBUTE WHERE ORGANIZATIONID = ?</param>
-				<param.eval>[organizationid]</param.eval>
-				<filter filter:="!IsNull([attribname])"/>
-				<reduce debug:="false">
-					<save to:="ToLower([attribname])" value:="[attribvalue]"/>
-				</reduce>
-			</source.sql>
-			<store name="Attributes" debug:="false"/>
-		</mergeSingle>
-		<stream messageName="Club" isArray:="true"/>
-	</source.sql>
-</reactive>
-```
-
-The outer source queries the ORGANIZATION table, and for each element, we do another query and merge those. (Note that in the wild you'd just do one single query and join the tables, but for now pretend these are different data sources or a non-SQL database)
-
-Note the 'reduce' transformer. The reduce transformer takes a stream of messages, and when the source has terminated it emits a single message. In most of the reactive streams model, there is not really a notion of mutable state. We have all kind of operators, something goes in, something goes out, but nothing really mutates.
-
-But if you think about it, that is something we want now: We want to take the stream of ORGANIZATIONATTRIBUTE records, and condense it into one single message. So as the records stream in, we need to remember the ones that came before.
-
-Before I'll get into this one, I want do do a slightly simpler example.
-
-```xml
-<source.mongo  resource="mongoreplicate" collection="Club" operation="find" query="{}">
-	<reduce>
-		<save to="Count" value:="[@Count] + [InsertCount]"/>
-	</reduce>
-	<set Total:="[@Count]"/>
-	<stream messageName="Counted" isArray:="false"/>
-</source.mongo>
-```
-
-### Concatenating sources
-
-We can use more than one source on the top level script, these sources will be concatenated:
-
-```xml
-<reactive parallel="2">
-	<source.mongo resource="mongoreplicate" collection="Club" operation="find" query="{}">
-		<take count:="5"/>
-		<stream messageName="Club" isArray:="true"/>
-	</source.mongo>
-	<source.mongo resource="mongoreplicate" collection="Person" operation="find" query="{}">
-		<take count:="5"/>
-		<stream messageName="Person" isArray:="true"/>
-	</source.mongo>
-</reactive>
-```
-
-No surprises there, but we can add a 'parallel' attribute to the top-level tag. This indicates how many of the sources can run at the same time (the default is 1). So in this case, it will start both queries at the same time. The first one will start streaming to the client, the second one can't move its data to the client yet (as we do guarantee the order of the sources) so it will backpressure (=pausing a stream because the subscriber downstream can not accept message yet) after a few messages. When the first source is done, the second will stream to the client. In this case, the parallel execution will only get you about 10% better performance.
-
-We could allow fancier setups: We could allow the 'prefetch' of every source to be configurable (basically reduce latency at the cost of some memory), or even a setup for when we don't need to guarantee the order at all. In that case, both sources can stream and mix the messages. In this case that would make no sense, as we would end up with an array of clubs and persons mixed randomly, but I have no doubt there are useful scenarios for this, and then the speed increase of parallel execution might be much greater.
-
-### Transformers 2
-
-We have talked about transformers, how they can change the contents of a flow (like the stream transformer, that takes a stream of messages, and returns a stream of 'xml-style' events), or transformers that modify the stream itself, like 'take count=10', that will allow a maximum of 10 items to pass though, and cancels the stream.
-
-But transformers can do much more. The input stream and the output stream don't need to be related at all, and they can connect to anything. For this I'd like to introduce the mongo insert transformer.
-
-```xml
-<source.single>
-	<set animal="monkey"/>
-	<mongoinsert collection="inserttest" resource="mongoreplicate"/>
-	<stream messageName="Inserts" isArray.eval="true"/>
-</source.single>
-```
-
-We create a single message, with a single property animal=monkey.
-The mongoinsert transformer will then insert that message into the collection.
-
-When complete, it will return a stream of messages with a property 'Inserted'=n, where n is the number of inserted items.
-
-In itself, this is a pretty elegant way of inserting data into mongo db, but it gets more interesting when we also use a mongo source:
-
-```xml
-<source.mongo  resource="mongoreplicate" collection="Club" operation="find" query="{}">
-	<filter filter:="[communityofbusiness] == 'Amsterdam'"/>
-
-	<mongoinsert collection="inserttest" resource="mongoreplicate" buffer:="100"/>
-	<reduce>
-		<save to="Count" value:="[@Count] + [InsertCount]"/>
-	</reduce>
-	<set Total:="[@Count]"/>
-	<stream messageName="Inserted" isArray:="false"/>
-</source.mongo>
-```
-
-The response looks like this:
-
-```xml
-<tml>
-   <header>
-      <transaction rpc_name="mongo/InsertDocument" rpc_usr=""/>
-      <callback/>
-      <client/>
-   </header>
-   <message name="Inserts" type="array">
-      <message name="Inserts" index="0" type="array_element">
-         <property name="InsertCount" type="integer" value="1"/>
-      </message>
-   </message>
-</tml>
-```
 
 What do we do here?
 
@@ -604,10 +496,9 @@ We might be able to loosen these up a bit (for example, messages emitted _before
 
 The presence of an input source means that the stream goes into input-streaming mode, and all transformers will be applied to the stream of input messages.
 
-TODO: Better examples
-
 ## Parallel processing
 
+DEPRECATED!
 When we want to do computationally intensive operations we might want to spread it out over all our available cores.
 
 Let's take a simple example:

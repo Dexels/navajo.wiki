@@ -8,7 +8,7 @@ Entity Services are developed just like normal services, i.e. they can also be w
 The difference is:
 
 1. Entity services contain exactly 1 message with optional sub(array)messages. The message defines the entity.
-2. Entity services define operations on the defined entity. Operations are derived from the REST model: GET, PUT, POST, DELETE and HEAD for querying, inserting, updating, deleting and describing an entity.
+2. Entity services define operations on the defined entity. Operations are derived from the REST model: GET, POST, PUT, DELETE and HEAD for querying, inserting, updating, deleting and describing an entity, respectively.
 3. Entity services are parsed when Navajo is started and when an entity service is changed. An entity definition model is constructed in memory.
 
 The message and properties that defines the entity supports have a number of different attributes compared to normal messages and properties. The name of the message defines the name of the Entity.

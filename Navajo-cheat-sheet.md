@@ -126,7 +126,7 @@ The out-doc looping mechanism only works on array-messages! To test this you can
 
 
 <map.joinmessage>
-<joinmessage.join message1="'/[MessageNameToLoop]'" ignoreSource="[true/false]" type="'[inner/outer]'" surpressProperties="'PropertyName1;PropertyName2'" orderby="'PropertyName, PropertyName1'"/>
+<joinmessage.join message1="'/[MessageNameToLoop]'" ignoreSource="[true/false]" type="'[inner/outer]'" suppressProperties="'PropertyName1;PropertyName2'" orderby="'PropertyName, PropertyName1'"/>
     <message name="MatchPersons">
         <map ref="resultMessage">
 	    <!— Here you can loop over the message -->

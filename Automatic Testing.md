@@ -158,3 +158,17 @@ The asserts we do here:
 - Every actor has a 'LastName' field which is a capitalized string that also can contain dashes and further capitals.
 
 It still would be nice to see how much boilerplate we can remove (in this case, in the 8 lines of the test there are only 2 interesting ones), but this might start to be useful.
+
+For now I have put these tests in a separate repository:
+
+https://github.com/Dexels/navajo-example-test/tree/master/src/test/java/navajo
+
+You can run the tests (assuming your navajo demo app is running locally) using maven:
+
+```
+mvn test
+```
+
+We're also running these tests in CircleCI:
+
+https://circleci.com/gh/Dexels/navajo.example

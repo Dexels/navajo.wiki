@@ -1,0 +1,211 @@
+# Navajo Parts
+
+## Adapters
+
+## Functions
+
+## Globals
+Globals can be defined in the application.properties files. There can be multiple files (for different tenants) and the global names can be prefixed by a deployment name. (More on that in the multi tenancy / multi deployment section)
+
+
+## Multi Tenancy
+The purpose of multi tenancy is to run navajo services within a single server for different 'customers', but with largely the same code base.
+
+There are several reasons why this is desirable;
+
+- Infrastructure costs. If you have many low-traffic customers, running a single instance for every customer is expensive in terms of hosting and of cognitive operational overhead. If we want resilience, so we run two or more instances, this problem is even worse.
+- It is desirable to run exactly the same code and update all instances identically, so the complexity of running many similar but not identical code bases can easily get out of hand.
+- There might be small exceptions where different tenants have different code in their scripts. Using multi-tenancy we can just define those scripts to be 'tenant specific'. In that case, a specific tenant can get a different version of a script, and the other tenants get the regular version.
+
+Multi tenancy affects four aspects of a Navajo service:
+
+### Global variables
+We can define global variables (immutable global string typed variables) inside the application.properties file in the settings/ folder.
+
+In this file we can define values available to all tenants, like this:
+
+```
+GlobalValue=MyValue
+```
+
+In a script we can address this value like this:
+
+```xml
+<param name="SomeProperty">
+    <expression value="[/__globals__/GlobalValue]"/>
+</param>
+```
+
+If we want to have a global variable that is different from tenant to tenant, we can put it into a file called application.properties its tenant specific folder:
+settings/[tenant]/config
+
+If a global is defined both globally and inside a tenant, the tenant will take precedence for that tenant.
+
+When you see a slash ('/') inside a property key in a application.properties file, it is a deployment specific global. We will discuss that in the deployment section.
+
+### External resources
+External resources are remote services like databases, email services, blob stores etcetera. We define those inside the resources.xml file.
+Either use the global one (inside the config/ folder) or a tenant specific folder: settings/[tenant]/config
+
+Typically different tenants have different data sets, so they point to different database instances (or schema's)
+
+### Scripts
+In general, scripts are tenant independant, and all tenants run the same code (even though globals might be different and obviously the contents of databases might be different).
+In certain cases it might be desirable to have exceptions to this. For example, all tenants want to handle a script a certain way, only one tenant wants to do something different.
+In that case, we can create a new script with the suffix '_[Tenant]' and then only for that tenant that script will be used.
+So for example if we have a script 'SendMailConfirmation.xml' we can create a script 'SendMailConfirmation_Tenant1.xml'
+All tenants will use the former service, except Tenant1, which will use the latter.
+
+### Workflows
+Workflows reside in the 'workflows' folder inside navajo. There is one 'commons' map, these workflows apply to all tenants, and every tenant can have its own folder (with the same name as the tenant), which will only apply to that tenant
+
+## Multi Deployments
+A similar (but pretty much orthogonal) notion to tenants are deployments. A navajo instance runs as exactly one deployment.
+Deployments exist to be able to run the *exact* same code in different phases of development.
+
+For example, we have a test instance and a production instance. Obviously we'd like to use different databases for those to cases. But once we are done testing and we want to put this version in production, we'd like to just do that, and not need to edit all the database addresses, which will conflict every time and can be error prone and dangerous.
+
+Also if we are sending email from our application we //probably// don't want to send actual emails to people from our testing system. We probably want to use a 'fake' email endpoint (like mailtrap.io) to test our email functionality. Once again, this is not something we want to be 'editing' every time we want to move code to production.
+
+Multi deployments do not affect code (so scripts and workflows), only resources and globals.
+
+For resources, we use the deployment tag:
+[Resource in example](https://github.com/Dexels/navajo.example/blob/master/navajo/config/resources.xml "link to example resources")
+Any resources that are not in the current deployment will be completely ignored.
+
+For globals, we can optionally encode the deployment into the property key.
+So for example, in an application.properties file:
+
+Global that affects every deployment:
+```
+SomeGlobal=MyValue
+```
+
+Globals that depend on the deployment:
+```
+test/DatabaseUser=my_test_database_username
+production/DatabaseUser=my_production_database_username
+```
+
+In a script we can address this value like this:
+
+```xml
+<param name="DatabaseUser">
+    <expression value="[/__globals__/DatabaseUser]"/>
+</param>
+```
+If the deployment is production, it will resolve to 'my_production_database_username', if the deployment is test, it will resolve to 'my_test_database_username'
+
+
+## Resources
+The Navajo resource resolution will parse the global resources.xml file and any tenant specific resources.xml files. Then it will generate OSGi configuration objects.
+
+Let's take a look at an example in the navajo.example repository:
+
+```xml
+<message name="dvdrental">
+    <property name="type" value="postgresql"/>
+    <property name="url" value="jdbc:postgresql://postgres:5432/dvdrental"/>
+    <property name="port" value="5432"/>
+    <property name="username" value="postgres"/>
+    <property name="password" value="mysecretpassword"/>
+    <property name="min_connections" type="integer" value="1"/>
+    <property name="max_connections" type="integer" value="100"/>
+</message>
+```
+
+The only 'special' field here is 'type'. The rest can be any property of any type (at least from the perspective of the resource manager).
+
+This will create an OSGi configuration object (text taken from the OSGi webconsole) with factory PID: 'navajo.resource.[type]', so in this case 'navajo.resource.postgresql', and it simply puts all the properties inside the configuration object.
+
+So if we look in the configuration manager:
+
+```
+PID = navajo.resource.postgresql.5b41e217-891c-4af5-acb9-d948b0854a26
+  Factory PID = navajo.resource.postgresql
+  BundleLocation = Unbound
+  deployment = develop
+  max_connections = 100
+  min_connections = 1
+  name = dvdrental
+  navajo.uniqueid = jdbc:postgresql://postgres:5432/dvdrental|postgres
+  password = mysecretpassword
+  port = 5432
+  service.factoryPid = navajo.resource.postgresql
+  service.pid = navajo.resource.postgresql.5b41e217-891c-4af5-acb9-d948b0854a26
+  url = jdbc:postgresql://postgres:5432/dvdrental
+  user = postgres
+```
+So apart from some OSGi appended extra attributes, it is an exact mirror of the xml snippet.
+So the OSGi runtime will see if there is a component with the name of 'navajo.resource.postgresql' (the Factory PID) instantiate one for every one of these configuration objects, and inject the configuration data to this instance.
+
+And you can make any configuration option you want. If there is no component accepting this configuration object, there won't be an error, there is simply no component that responds to it.
+
+This is a pretty fundamental part of OSGi components. All the services you can see in the webconsole are java objects that have been registered with some metadata and a type.
+
+A Navajo function? 
+Look under 'services' in the OSGi console:
+
+```
+[com.dexels.navajo.expression.api.FunctionDefinition]
+        description IsArrayMessage( Message )
+        functionName IsArrayMessage
+        input string
+        output	boolean
+        service.bundleid 59
+        service.scope singleton
+        type function
+```
+It is an object, implementing the com.dexels.navajo.expression.api.FunctionDefinition interface, registered with with functionName IsArrayMessage and type function (I think the rest is optional)
+If you want to supply a custom function, that is what you need to do.
+
+Adapters are similar. Resources too. Also more 'internal' parts. The shared store (where workflows can store their persistent state) is a service like anything else:
+
+```
+[com.dexels.navajo.sharedstore.SharedStoreInterface]
+    component.id 105
+    component.name navajo.sharedstore.mongo
+    MongoClient.target (name=sharedstore)
+    persisted true
+    service.bundleid 68
+    Service PID navajo.sharedstore.mongo
+    service.scope bundle
+    Using Bundles com.dexels.navajo.enterprise (57)
+```
+Pretty much the same story. You want to store it in another way (this one uses mongodb)? Disable this service and supply another.
+
+## Authentication
+At this point we don't really have a standard solution for authentication, most of our clients seem to request very specific solutions.
+What we do support right now is:
+
+- No authentication (any username and password will work)
+- Very simple file-based username password
+  
+
+## OAuth 2
+TODO
+
+## Entities
+The entities endpoints are intended to provide an easier endpoint to create API's on top of navajo services, using the REST model.
+If we want to integrate our service with external parties, REST is often easier to explain than using plain Navajo scripts.
+
+The endpoint has auto generated documentation, and a JavaScript based testing client:
+
+[http://localhost:8181/entityDocumentation/movie](http://localhost:8181/entityDocumentation/movie)
+
+There is a bit more in-depth explanation of entities [here](https://github.com/Dexels/navajo/wiki/Navajo-entities-or-REST-comes-to-Navajo)
+
+
+## Hazelcast / clustering
+
+[Local Hazelcast metadata](http://localhost:8181/cluster)
+
+## DB Replication / Database triggers
+
+## Monitoring (MongoDB Required)
+
+## PubSub (Kafka) adapters + triggers
+
+## MongoDB
+
+## Status Servlets

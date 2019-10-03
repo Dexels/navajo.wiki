@@ -1,20 +1,25 @@
-Main product site:
+# Navajo
 
-[http://navajo.nl/](http://navajo.nl/)
+Build status:
+[![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)](https://circleci.com/gh/Dexels/navajo)
 
-**NEW:**
+## Overview
+
+[[NavajoOverview]]
+
+## New
 
 [[Reactive Examples]]
 
 [[Reactive Navajo]]
 
-Navajo for users:
+## Navajo for users:
 
 [[Downloading or building]]
 
 [[Retrieving binaries using Maven]]
 
-Navajo for developers:
+## Navajo for developers:
 
 [[Developing Navajo: Setting up]]
 
@@ -28,7 +33,7 @@ Navajo for developers:
 
 [[Navajo cheat sheet]]
 
-Tipi for users:
+## Tipi for users:
 
 [[Developing and running a Tipi Vaadin application]]
 

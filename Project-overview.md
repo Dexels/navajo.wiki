@@ -1,4 +1,4 @@
-# Overview of Navajo Open Source:
+# Overview of Navajo Open Source folders:
 
 ### setup 
 Build artifacts, not actual code.

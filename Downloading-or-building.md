@@ -1,11 +1,3 @@
-### Navajo 3.0
- - Latest [Navajo Enterprise Non-OSGi Edition (3.0.0)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war/3.0.0/com.dexels.navajo.enterprise.war-3.0.0.war )
- - Latest [Navajo OpenSource Non-OSGi Edition (3.0.0)](https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.server.deploy/3.0.0/com.dexels.navajo.server.deploy-3.0.0.war)
-
-### Navajo (sportlink edition) (= no slf4j)
- - Latest [Navajo Enterprise Non-OSGi Sportlink Edition (3.0.0)] (https://repo.dexels.com/nexus/service/local/repositories/navajo/content/com/dexels/navajo/com.dexels.navajo.enterprise.war.sportlink/3.0.0/com.dexels.navajo.enterprise.war.sportlink-3.0.0.war )
-
-**Important: Libraries written for Navajo 2.x are not compatible with 3.x, primarily because of package changes. Check the changed packages [here](https://github.com/Dexels/navajo/wiki/Package-changes-in-Navajo-3)**
 
 ## Maintenance
 - 23/03/2015 2.11.41

@@ -1,1 +1,1 @@
-![build status](https://source.dexels.com/jenkins/job/Build_GitHub/badge/icon)
+[![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)](https://circleci.com/gh/Dexels/navajo)

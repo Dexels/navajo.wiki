@@ -10,7 +10,7 @@ As any open source project, we welcome community input. Here's how.
 
 I recommend using a fresh eclipse edition.
 
-You can try a new Eclipse 4.2 distribution (as of June '12), as far as I know, it works fine.
+You can try a new Eclipse distribution, as far as I know, it works fine, use the J2EE package, as we will be needing the PDE extensions for developing OSGi
 
 Unpack and start eclipse, use a new workspace (sharing workspaces between possibly different versions of Eclipse isn't a good idea).
 
@@ -19,11 +19,9 @@ Go to Help -> Marketplace
 
 We'll need the following plugins:
 
- - Git (if needed, some Eclipse distributions come with it preinstalled)
- - Github Mylyn connector
  - Install m2e (Maven integration for Eclipse)
  - Restart.
- - Install the m2e-tycho configurator from the m2e catalog which helps map the maven-bundle-plugin lifecycle to the Eclipse build cycle: Preferences->Maven->Discovery->Open Catalog ... and search for tycho
+ - Optional: Install the m2e-tycho configurator from the m2e catalog which helps map the maven-bundle-plugin lifecycle to the Eclipse build cycle: Preferences->Maven->Discovery->Open Catalog ... and search for tycho. This will prevent some editor errors from the m2e plugin, alternatively you can just ignore those errors
 
 ## Setting up the Workspace
 
@@ -57,16 +55,3 @@ Eclipse will import all projects and start to build, but it will fail as the tar
 
 After quite a download and a full rebuild, all errors should be gone.
 
-## Setting up the Mylyn Issue Manager
-
- - Window -> Show View -> Other -> Mylyn -> Task Repositories
-
-In the Task repositories view:
-
- - Tasks -> Add Task Repository -> GitHub Issues
- - Add url: http://github.com/Dexels/Navajo
- - Add your GitHub username / password
- - Test Connection, should be ok -> Finish
- - Say test to 'add query'. Add a name, perhaps a filter.
-
-Now if you look in your 'Task List' (I think it's visible by default, otherwise Window -> Show View -> Task List), you'll see your query with any matching issues.

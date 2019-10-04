@@ -5,10 +5,11 @@
 ## Functions
 
 ## Globals
+
 Globals can be defined in the application.properties files. There can be multiple files (for different tenants) and the global names can be prefixed by a deployment name. (More on that in the multi tenancy / multi deployment section)
 
-
 ## Multi Tenancy
+
 The purpose of multi tenancy is to run navajo services within a single server for different 'customers', but with largely the same code base.
 
 There are several reasons why this is desirable;
@@ -19,12 +20,13 @@ There are several reasons why this is desirable;
 
 Multi tenancy affects four aspects of a Navajo service:
 
-### Global variables
+### Multi Tenant variables
+
 We can define global variables (immutable global string typed variables) inside the application.properties file in the settings/ folder.
 
 In this file we can define values available to all tenants, like this:
 
-```
+``` ini
 GlobalValue=MyValue
 ```
 
@@ -43,23 +45,29 @@ If a global is defined both globally and inside a tenant, the tenant will take p
 
 When you see a slash ('/') inside a property key in a application.properties file, it is a deployment specific global. We will discuss that in the deployment section.
 
-### External resources
+### Multi Tenant Resources
+
 External resources are remote services like databases, email services, blob stores etcetera. We define those inside the resources.xml file.
 Either use the global one (inside the config/ folder) or a tenant specific folder: settings/[tenant]/config
 
 Typically different tenants have different data sets, so they point to different database instances (or schema's)
 
-### Scripts
+### Multi Tenant Scripts
+
 In general, scripts are tenant independant, and all tenants run the same code (even though globals might be different and obviously the contents of databases might be different).
 In certain cases it might be desirable to have exceptions to this. For example, all tenants want to handle a script a certain way, only one tenant wants to do something different.
 In that case, we can create a new script with the suffix '_[Tenant]' and then only for that tenant that script will be used.
 So for example if we have a script 'SendMailConfirmation.xml' we can create a script 'SendMailConfirmation_Tenant1.xml'
 All tenants will use the former service, except Tenant1, which will use the latter.
 
-### Workflows
+### Multi Tenant Workflows
+
 Workflows reside in the 'workflows' folder inside navajo. There is one 'commons' map, these workflows apply to all tenants, and every tenant can have its own folder (with the same name as the tenant), which will only apply to that tenant
 
+TODO Persistent and non-persistent workflows -> Persistent workflows require persistent shared store
+
 ## Multi Deployments
+
 A similar (but pretty much orthogonal) notion to tenants are deployments. A navajo instance runs as exactly one deployment.
 Deployments exist to be able to run the *exact* same code in different phases of development.
 
@@ -77,12 +85,14 @@ For globals, we can optionally encode the deployment into the property key.
 So for example, in an application.properties file:
 
 Global that affects every deployment:
-```
+
+``` ini
 SomeGlobal=MyValue
 ```
 
 Globals that depend on the deployment:
-```
+
+``` ini
 test/DatabaseUser=my_test_database_username
 production/DatabaseUser=my_production_database_username
 ```
@@ -94,10 +104,11 @@ In a script we can address this value like this:
     <expression value="[/__globals__/DatabaseUser]"/>
 </param>
 ```
+
 If the deployment is production, it will resolve to 'my_production_database_username', if the deployment is test, it will resolve to 'my_test_database_username'
 
+## Multi Deployment Resources
 
-## Resources
 The Navajo resource resolution will parse the global resources.xml file and any tenant specific resources.xml files. Then it will generate OSGi configuration objects.
 
 Let's take a look at an example in the navajo.example repository:
@@ -120,7 +131,7 @@ This will create an OSGi configuration object (text taken from the OSGi webconso
 
 So if we look in the configuration manager:
 
-```
+``` ini
 PID = navajo.resource.postgresql.5b41e217-891c-4af5-acb9-d948b0854a26
   Factory PID = navajo.resource.postgresql
   BundleLocation = Unbound
@@ -136,6 +147,7 @@ PID = navajo.resource.postgresql.5b41e217-891c-4af5-acb9-d948b0854a26
   url = jdbc:postgresql://postgres:5432/dvdrental
   user = postgres
 ```
+
 So apart from some OSGi appended extra attributes, it is an exact mirror of the xml snippet.
 So the OSGi runtime will see if there is a component with the name of 'navajo.resource.postgresql' (the Factory PID) instantiate one for every one of these configuration objects, and inject the configuration data to this instance.
 
@@ -143,7 +155,7 @@ And you can make any configuration option you want. If there is no component acc
 
 This is a pretty fundamental part of OSGi components. All the services you can see in the webconsole are java objects that have been registered with some metadata and a type.
 
-A Navajo function? 
+A Navajo function?
 Look under 'services' in the OSGi console:
 
 ```
@@ -156,6 +168,7 @@ Look under 'services' in the OSGi console:
         service.scope singleton
         type function
 ```
+
 It is an object, implementing the com.dexels.navajo.expression.api.FunctionDefinition interface, registered with with functionName IsArrayMessage and type function (I think the rest is optional)
 If you want to supply a custom function, that is what you need to do.
 
@@ -172,20 +185,23 @@ Adapters are similar. Resources too. Also more 'internal' parts. The shared stor
     service.scope bundle
     Using Bundles com.dexels.navajo.enterprise (57)
 ```
+
 Pretty much the same story. You want to store it in another way (this one uses mongodb)? Disable this service and supply another.
 
 ## Authentication
+
 At this point we don't really have a standard solution for authentication, most of our clients seem to request very specific solutions.
 What we do support right now is:
 
 - No authentication (any username and password will work)
-- Very simple file-based username password
+- Very simple file-based username password TODO expand
   
+## OAuth 2 Server
 
-## OAuth 2
 TODO
 
 ## Entities
+
 The entities endpoints are intended to provide an easier endpoint to create API's on top of navajo services, using the REST model.
 If we want to integrate our service with external parties, REST is often easier to explain than using plain Navajo scripts.
 
@@ -198,7 +214,27 @@ There is a bit more in-depth explanation of entities [here](https://github.com/D
 
 ## Hazelcast / clustering
 
+In order to be able to server large amounts of traffic, as well as do 'rolling restarts' to restart without downtime, Navajo servers can run as a cluster.
+
+For most of the functionality Navajo servers do not need to be aware of other cluster members.
+
+```dot
+digraph G {
+    A -> B
+    B -> C
+    B -> D
+}
+```
+
 [Local Hazelcast metadata](http://localhost:8181/cluster)
+
+## MongoDB
+
+MongoDB is a powerful document database. In a nutshell, MongoDB stores JSON-style documents, and every document can have any 'shape'. MongoDB is especially suited to large amounts of traffic as it can easily scale out to multiple 
+
+This means in the Navajo context that we can easily store TML documents (which are functionally isomorphic to JSON) directly into a mongodb collection, without needing to specify how to exactly insert it. Inversely, any query result from MongoDB can be directly transformed into TML.
+
+
 
 ## DB Replication / Database triggers
 
@@ -206,6 +242,35 @@ There is a bit more in-depth explanation of entities [here](https://github.com/D
 
 ## PubSub (Kafka) adapters + triggers
 
-## MongoDB
+
 
 ## Status Servlets
+
+For operational purposes, it is important to have some insight into the current state of the system.
+The current way to do that is the so called status servlet:
+
+[http://localhost:8181/status](http://localhost:8181/status)
+
+It can be useful for an operator to quickly see of a navajo instance is operational.
+
+We could call it using curl in a terminal:
+
+``` bash
+curl http://localhost:8181/status
+OK
+```
+
+Either the servlet returns HTTP code 200 and the text 'OK' or it will return an error code (I think 500) and a short explanation of what's wrong.
+
+There are quite a few tests that it does. To name a few:
+
+- No unresolved OSGi bundles
+- No OSGi components with failed activation
+- A successfully constructed Navajo Config
+- A successfully constructed Dispatcher
+- Thread pools are not full
+- ... and some more
+
+Useful as at is for operators, it is even more useful for automation. This allows container runtimes to see if this navajo instance is healthy (and if not it might take some action like restarting the container)
+
+We also use it for load balancers a load balancer (like NGINX) can check multiple backends and spread the traffic between the healthy nodes. If a node gets overloaded, the thread pools will fill up, the status servlet will flip to be unhealthy, the load balancer will notice that and will route the traffic to the other nodes. Perhaps the node recovers after a while, the threads calm down again, the servlet flips to ok again and it will get traffic once more.

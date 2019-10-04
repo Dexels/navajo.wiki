@@ -1,4 +1,4 @@
-# Navajo Parts
+# Navajo Overview
 
 ## Adapters
 
@@ -44,6 +44,20 @@ settings/[tenant]/config
 If a global is defined both globally and inside a tenant, the tenant will take precedence for that tenant.
 
 When you see a slash ('/') inside a property key in a application.properties file, it is a deployment specific global. We will discuss that in the deployment section.
+
+### Multi Tenant: Tenant Masters
+Sometimes we want to run multiple clusters for the same tenant. For example, one 'private' cluster that processes mission critical requests, and another 'public' one, that serves internet traffic. If for whatever reason the public cluster has stability issues (ddos, or simply too much traffic), we'd like our mission critical private cluster to keep running.
+
+For certain triggers we want to make sure that they only fire once. For example, if I have a workflow with a time-trigger, which fires every hour, I would only want *one* cluster to perform that, and in this case I'd suggest the private cluster.
+
+Or, another scenario, we have multiple tenants, but we do want to run them on their own infrastructure. So we could have an application with two tenants, say Tenant1 and Tenant2, in a single code base.
+
+To run them, we want to run two clusters: Tenant1Cluster and Tenant2Cluster. 
+They run the exact same code, but we'd like the Tenant1Cluster to perform the workflows for Tenant1 and the the Tenant2Cluster to perform the workflows for Tenant2.
+
+We configure that with the TENANT_MASTER environment variable. As a value you can supply a comma separated list of tenant names.
+Every tenant should have *one* cluster that has it as tenant master.
+
 
 ### Multi Tenant Resources
 
@@ -216,16 +230,33 @@ There is a bit more in-depth explanation of entities [here](https://github.com/D
 
 In order to be able to server large amounts of traffic, as well as do 'rolling restarts' to restart without downtime, Navajo servers can run as a cluster.
 
-For most of the functionality Navajo servers do not need to be aware of other cluster members.
+Let's consider the the following scenario:
+We have a loadbalancer (like NGINX or HAProxy), which distributes all requests to a set of (let's say 3) navajo servers:
 
 ```dot
-digraph G {
-    A -> B
-    B -> C
-    B -> D
-}
+               -> Navajo
+Loadbalancer   -> Navajo
+               -> Navajo
 ```
 
+For most of the functionality Navajo servers do not need to be aware of other cluster members. Every request is self contained.
+
+But there are situations where it is necessary for cluster members to coordinate.
+
+First of all, some actions only should be done by *one* instance. For example, timetriggers (an action that gets fired every certain time period) should only be fired by one instance, regardless of how many cluster members exist.
+
+Secondly, workflows can respond to certain Navajo service calls (so called navajotriggers). As traffic comes in through a loadbalancer, requests end up on random nodes, we need to detect calls on other instances as well.
+
+For these situation we use hazelcast, a high level in-memory data grid. All cluster members join that grid, and are aware of each other, and use that grid to send events for every navajo call to all other members, so workflows residing on another instance can respond.
+
+In order for this to work, the instances need to be able to communicate. The simplest way to do this is using multicast. In that case, all hazelcast instances will just 'shout' over the network broadcasting their ip number and port, and the receiving nodes will connect to that port.
+
+For simple networks that works reasonably well. To enable it, set the HAZELCAST_SIMPLE=true environment variable.
+
+Alternatively we have a Kubernetes powered discovery mechanism (that will activate automatically when running inside a Kubernetes cluster). That will query the Kubernetes API to locate other pods in the same deployment, and obtain their ip number. Then it can connect as normal.
+
+To troubleshoot hazelcast, there is a 'cluster' endpoint, that will list all cluster members, and who is the 'chief' (= the oldest member that will perform all the centralized services). You can use this overview to see if all the member were able to join the same cluster.
+ 
 [Local Hazelcast metadata](http://localhost:8181/cluster)
 
 ## MongoDB

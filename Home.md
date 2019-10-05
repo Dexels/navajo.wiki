@@ -27,6 +27,12 @@ Build status:
 
 [[Navajo entities or REST comes to Navajo]]
 
+[[Junit for Navajo]]
+
+[[CircleCI]]
+
+[[Navajo Example Test]]
+
 [[Navajo Work Flows]]
 
 [[Roadmap]]

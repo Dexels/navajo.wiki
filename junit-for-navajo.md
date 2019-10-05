@@ -1,0 +1,2 @@
+## JUnit Tests
+I'm not a religious evangelist for unit tests, but especially in low level library code they can be very useful to prevent fixed bugs from re-appearing years later. In this case I guess there was no unit tests for this, as nothing failed. So before fixing it, I suggest making a unit test that exposes this bug, verify that indeed this test fails, then to fix the bug, and see that the unit test succeeds now.

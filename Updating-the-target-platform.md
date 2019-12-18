@@ -9,6 +9,8 @@ https://CircleCI.com/gh/Dexels/dexels-base/tree/master
 To see if building the target platform works out.
 If you insist, you should be able to run the ant / maven build locally for testing purposes, but I really recommend using CircleCI.
 
+Do check circleci, at the time of writing if there is something wrong, CircleCI won't fail clearly, but have a look at the output, it will show exceptions.
+
 If the builds work, go back to the Navajo repository, and navigate to setup/com.dexels.target folder.
 
 Then run the updateversion.sh
@@ -27,8 +29,9 @@ But to use this target platform in Eclipse, you need to activate it first (I hav
 - Select the p2 repository built by CircleCI (Again, the build number should match)
 - Click 'Edit' again
 - The window will show Categories and Features. Check the box at Maven osgi-bundles category, to select everything in that category.
+- Check if the number of bundles seems ok (it is 194 now). If the original target platform build failed it will be much less.
 - Ok all dialogs.
 
-Eclipse should rebuild now.
+Eclipse should rebuild now and be generally happy.
 If all works out, commit the target file and share it with the team.
 

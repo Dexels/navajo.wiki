@@ -4,7 +4,7 @@ The structure of a reactive scripts is basically one or more 'pipelines'.
 A pipe line is a 'source' element (something that creates messages)
 
 ```
-single()
+|>single()
 	->tml(messageName='SingleMessage', isArray=false)
 ```
 
@@ -30,7 +30,7 @@ Let's add something to that message. For that we can use the 'set' transformer. 
 Something like this:
 
 ```
-single()
+|>single()
 	->set(name='Jane')
 	->tml(messageName='Person', isArray=false)
 ```
@@ -48,7 +48,7 @@ The single() will create one empty message, the set transformer will add a 'name
 Note that this whole pipeline _is_ a tml expression, and we an use any construct or function we like.
 
 ```
-single()
+|>single()
 	->set(name=ToUpper('Jane'), BankAccount/balance=ToMoney(10))
 	->tml(messageName='Person', isArray=false)
 ```
@@ -72,7 +72,7 @@ So using the combination of single and set we can create pretty much all 'static
 Let's get to some dynamic content, for example query a database:
 
 ```
-sql(resource='sportlinkkernel',query='select * from organization where name like ?','Al%')
+|>sql(resource='sportlinkkernel',query='select * from organization where name like ?','Al%')
 	->take(2)
 	->tml(messageName='Organizations', isArray=true)
 ```
@@ -109,7 +109,7 @@ Secondly, we use the 'take' transformer, with a single unnamed variable. Take wi
 If we query mongodb, it works exactly the same.
 
 ```
-mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
+|>mongo(resource='mongoreplicate',collection='Club',operation='find',query='{}')
 	->take(10)
 	->deleteAll(name='Dispensation')
 	->tml(messageName='Club',isArray=true)
@@ -123,7 +123,7 @@ We need to be able to integrate with existing scripts.
 An example:
 
 ```
-single()
+|>single()
 	->set(SearchName='',
 		CityName='amsterdam',
 		ShortName='',
@@ -156,7 +156,7 @@ First, in order to use it from the Tester.js interface we need to be able to use
 
 ```
 =>(methods='tutorial/searchorganization')
-single()
+|>single()
 	->set(Name='')
 	->tml(messageName='OrganizationSearch', isArray=false)
 ```
@@ -179,7 +179,7 @@ So when we run this, we get our static piece of tml, along with the method defin
 Now we can edit the search term in the tester, and invoke the searchorganization script:
 
 ```
-sql(resource='sportlinkkernel'
+|>sql(resource='sportlinkkernel'
 	,debug=true
 	,query='select * from organization where name like ?'
 	,[/OrganizationSearch/Name])
@@ -192,7 +192,7 @@ I use the unnamed variable [/OrganizationSearch/Name] to refer to the input docu
 Let's make it a bit more concrete:
 
 ```
-single()
+|>single()
 	->set(name='Jane')
 	->set(uppername=ToUpper([name]))
 	->tml(messageName='Person', isArray=false)
@@ -218,7 +218,7 @@ But perhaps the input stream is huge. For example, if the input is a huge stream
 We've got a dedicated source for that, called 'input'. It can be used for single messages as well as array streams, but the obvious use case is for the latter, as only there we get any memory footprint advantage.
 
 ```
-input()
+|>input()
 	->set(multipliedbytwo=[number]*2)
 ```
 
@@ -234,7 +234,7 @@ Fortunately for reactive scripts it is a little easier than regular scripts, as 
 Take a look at this 'pipe' operator:
 
 ```
-single(count=5,debug=true)
+|>single(count=5,debug=true)
 	->set(number=[@index])
 	->pipe(service='input')
 	->tml(messageName='Result',isArray=true)
@@ -246,7 +246,7 @@ Finally, we convert it into tml.
 If we use a very simple implementation of the 'input' service (the same as we used before in the previous section):
 
 ```
-input()
+|>input()
 	->set(multipliedbytwo=[number]*2)
 ```
 
@@ -279,7 +279,7 @@ Transformers can do more ambitious things. The message stream going into a trans
 For example, we can use a transformer to insert messages into a database.
 
 ```
-single(count=6)
+|>single(count=6)
 	->set(name='Joe'+[@index],BankAccount/balance=ToDouble([@index]))
 	->sqlinsert(resource='sportlinkkernel'
 		,query='INSERT INTO TESTEXAMPLE VALUES (?,?)'
@@ -305,7 +305,7 @@ We can use binary transformers to convert message streams while still streaming:
 Take a look at this example:
 
 ```
-single(count=6)
+|>single(count=6)
 	->set(name='Joe'+[@index],BankAccount/balance=[@index])
 	->csv(delimiter=',',[name],ToString([BankAccount/balance]))
 ```

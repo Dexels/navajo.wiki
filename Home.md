@@ -14,6 +14,8 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 
 [[Reactive Navajo]]
 
+[[Navajo cheat sheet]]
+
 ## For developers
 
 [[Developing Navajo: Setting up]]
@@ -31,8 +33,6 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 [[Navajo Work Flows]]
 
 [[Roadmap]]
-
-[[Navajo cheat sheet]]
 
 ## Tipi for users:
 

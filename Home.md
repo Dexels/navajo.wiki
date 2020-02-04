@@ -4,8 +4,6 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 
 ## For users
 
-[[Downloading or building]]
-
 [[Retrieving binaries using Maven]]
 
 [[Multi Tenancy]]
@@ -45,3 +43,7 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 [[Applying css]]
 
 [[Tipi table and property descriptions]]
+
+## Historic
+
+[[Releases|Releases (historic)]]

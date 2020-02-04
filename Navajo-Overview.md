@@ -6,18 +6,6 @@ TODO list adapters
 
 TODO list functions
 
-## Entities
-
-The entities endpoints are intended to provide an easier endpoint to create API's on top of navajo services, using the REST model.
-If we want to integrate our service with external parties, REST is often easier to explain than using plain Navajo scripts.
-
-The endpoint has auto generated documentation, and a JavaScript based testing client:
-
-[http://localhost:8181/entityDocumentation/movie](http://localhost:8181/entityDocumentation/movie)
-
-There is a bit more in-depth explanation of entities [here](https://github.com/Dexels/navajo/wiki/Navajo-entities-or-REST-comes-to-Navajo)
-
-
 ## Hazelcast / clustering
 
 In order to be able to server large amounts of traffic, as well as do 'rolling restarts' to restart without downtime, Navajo servers can run as a cluster.

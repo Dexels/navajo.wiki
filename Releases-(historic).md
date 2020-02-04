@@ -206,30 +206,5 @@
  - 2.9.34 Fix in implentation of Round function
 
 ### Tipi 
+
  - Latest [Tipi Vaadin war file (1.0.5)](https://source.dexels.com/nexus/content/repositories/navajo/com/dexels/navajo/com.dexels.navajo.tipi.vaadin.war.deploy/1.0.5/com.dexels.navajo.tipi.vaadin.war.deploy-1.0.5.war)
-
-## Repositories
-
- - Nexus (up, nearly ready for primetime)
- - OBR (OSGi bundle repository) also hosted by Nexus, nearly ready for primetime. OBR is used mostly by Apache Felix based OSGi runtimes. For a good example, check [Apache Karaf](http://karaf.apache.org/).
- - P2 (Eclipse update site) Nexus still lacks support, but I expect that soon. I do have 'manual' p2 builds, but they are intense to maintain, so unless there is an lot of demand for that, I'll wait for the Feature support of Nexus.
-
-## Continuous integration
-
- - There is a Jenkins CI server running at [censored until I figure out the permissions settings] ![build status](https://source.dexels.com/jenkins/job/Build_GitHub/badge/icon)
-
-## Cloning source code
-Should be as easy as:
-
-git clone git://github.com/Dexels/navajo
-
-(Please check the github help in case of trouble, it's way better than I could ever write it.)
-
-## Participating
-1. You can fork your own clone of the navajo repository, of which you'll have total control. If you want us to include your updates in the main navajo repository, send us a pull request and we'll have a look.
-2. You can request to be added to the Dexels team, in that case you can participate directly.
-
-## Building
-1. Go to the source dir.
-2. type 'mvn install'
-3. There is no step 3. 

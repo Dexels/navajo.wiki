@@ -17,6 +17,8 @@ Build status:
 
 [[Retrieving binaries using Maven]]
 
+[[Configuration]]
+
 ## Navajo for developers:
 
 [[Developing Navajo: Setting up]]

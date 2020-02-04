@@ -4,17 +4,19 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 
 ## For users
 
-[[Retrieving binaries using Maven]]
+[[Configuration]]
 
 [[Multi Tenancy]]
 
-[[Configuration]]
+[[Navajo cheat sheet]]
+
+[[Navajo entities or REST comes to Navajo]]
 
 [[Reactive Examples]]
 
 [[Reactive Navajo]]
 
-[[Navajo cheat sheet]]
+[[Navajo Work Flows]]
 
 ## For developers
 
@@ -22,15 +24,13 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 
 [[Developing Navajo: Developing your own extensions]]
 
-[[Navajo entities or REST comes to Navajo]]
+[[Retrieving binaries using Maven]]
 
 [[Junit for Navajo]]
 
 [[CircleCI]]
 
 [[Navajo Example Test]]
-
-[[Navajo Work Flows]]
 
 [[Roadmap]]
 

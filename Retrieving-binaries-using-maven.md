@@ -2,7 +2,7 @@ You can use the Dexels Nexus server to retrieve binaries. All releases and recen
 
 Web interface:
 
-https://repo.dexels.com/nexus/index.html
+https://repo.dexels.com/
 
 Release repository URL:
 

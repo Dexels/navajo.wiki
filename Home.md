@@ -1,18 +1,8 @@
-## Build status
-
-[![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)](https://circleci.com/gh/Dexels/navajo)
-
-## Overview
+Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)](https://circleci.com/gh/Dexels/navajo)
 
 [[Navajo Overview]]
 
-## New
-
-[[Reactive Examples]]
-
-[[Reactive Navajo]]
-
-## Navajo for users:
+## For users
 
 [[Downloading or building]]
 
@@ -22,7 +12,11 @@
 
 [[Configuration]]
 
-## Navajo for developers:
+[[Reactive Examples]]
+
+[[Reactive Navajo]]
+
+## For developers
 
 [[Developing Navajo: Setting up]]
 

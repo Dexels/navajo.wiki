@@ -5,7 +5,7 @@ Build status:
 
 ## Overview
 
-[[NavajoOverview]]
+[[Navajo Overview]]
 
 ## New
 

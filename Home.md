@@ -18,6 +18,8 @@
 
 [[Retrieving binaries using Maven]]
 
+[[Multi Tenancy]]
+
 [[Configuration]]
 
 ## Navajo for developers:

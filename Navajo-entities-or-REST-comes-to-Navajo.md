@@ -1,3 +1,9 @@
+The entities endpoints are intended to provide an easier endpoint to create API's on top of navajo services, using the REST model. If we want to integrate our service with external parties, REST is often easier to explain than using plain Navajo scripts.
+
+The endpoint has auto generated documentation, and a JavaScript based testing client:
+
+[http://localhost:8181/entityDocumentation/movie](http://localhost:8181/entityDocumentation/movie)
+
 ## Introduction
 
 Navajo Entity Services are a special kind of Navajo Services with a different lifecycle and purpose. Navajo Entity Services or short Entities can be use to model your domain. An entity model in Navajo is similar to a domain model in OO or a entity-relation model in relational databases. Entities support inheritance on the message and property level, (multiple and composite) keys and property references to other entities.

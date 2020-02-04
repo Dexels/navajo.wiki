@@ -1,5 +1,3 @@
-# Navajo
-
 Build status:
 [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)](https://circleci.com/gh/Dexels/navajo)
 

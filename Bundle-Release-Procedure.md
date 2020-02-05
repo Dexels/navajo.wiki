@@ -13,6 +13,6 @@ _Note: this page is WiP._
   * release the bundle from that branch (_i.e._, merge and checkout).
 * Check the correctness of the shell's `PATH` variable:
   * Check that shell scripts `release.sh` and `releasefull.sh` can be found by the shell.
-  * Note: these scripts do _not_ do _error checking_.
+  * Note: these scripts do _minimal error checking_.
 * Change the current working directory of the shell to the root directory of the bundle project.
 * Call `releasefull.sh` and follow the prompts of the script.

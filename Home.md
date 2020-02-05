@@ -34,7 +34,9 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 
 [[Roadmap]]
 
-## Tipi for users:
+[[Bundle Release Procedure]]
+
+## Tipi for users
 
 [[Developing and running a Tipi Vaadin application]]
 

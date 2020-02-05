@@ -2,9 +2,8 @@ _Note: this page is WiP._
 
 ## Steps
 
-* Release bundle release steps
-* Determine bundle to release.
-* Determine the version used in production.
+* Determine the name and location of the bundle to release.
+* Determine the version currently used in production.
 * Determine the highest version in the max repo.
 * Determine the version in the bundle info and maven pom.
 * Check the consistency of the version numbers.

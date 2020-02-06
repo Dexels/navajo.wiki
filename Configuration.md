@@ -34,19 +34,19 @@ This is meant for development work, as it is not particularly secure (we have a 
 
 **WiP**
 
-* `CLUSTER`: e.g., demo.
-* `DEBUG_SCRIPTS`: e.g., true.
-* `DEVELOP_MODE`: e.g., false.
-* `FILE_REPOSITORY_DEPLOYMENT`: e.g., develop.
-* `FILE_REPOSITORY_FILEINSTALL`: e.g., config.
-* `FILE_REPOSITORY_MONITORED`: e.g., config,resources,scripts.
-* `FILE_REPOSITORY_PATH`: e.g., ./navajo.
-* `FILE_REPOSITORY_TYPE`: e.g., multitenant.
-* `HAZELCAST_SIMPLE`: e.g., true.
-* `INSTANCENAME`: e.g., instance-1.
-* `LOG_ALL_KAFKA`: e.g., true.
-* `NAVAJO_REQUEST_TIMEOUT`: e.g., 7000.
-* `NO_DBREPLICATION`: e.g., true.
-* `NO_DBTRIGGER`: e.g., true.
-* `REPLICATION_MESSAGE_FORMAT`: e.g., PROTOBUF.
-* `TENANT_MASTER`: e.g., wildcard or Tenant1.
+* `CLUSTER`: _e.g._, demo.
+* `DEBUG_SCRIPTS`: _e.g._, true.
+* `DEVELOP_MODE`: _e.g._, false.
+* `FILE_REPOSITORY_DEPLOYMENT`: _e.g._, develop.
+* `FILE_REPOSITORY_FILEINSTALL`: _e.g._, config.
+* `FILE_REPOSITORY_MONITORED`: _e.g._, config,reactive,resources,scripts.
+* `FILE_REPOSITORY_PATH`: _e.g._, ./navajo.
+* `FILE_REPOSITORY_TYPE`: _e.g._, multitenant.
+* `HAZELCAST_SIMPLE`: _e.g._, true.
+* `INSTANCENAME`: _e.g._, instance-1.
+* `LOG_ALL_KAFKA`: _e.g._, true.
+* `NAVAJO_REQUEST_TIMEOUT`: _e.g._, 7000.
+* `NO_DBREPLICATION`: _e.g._, true.
+* `NO_DBTRIGGER`: _e.g._, true.
+* `REPLICATION_MESSAGE_FORMAT`: _e.g._, PROTOBUF.
+* `TENANT_MASTER`: _e.g._, wildcard or Tenant1.

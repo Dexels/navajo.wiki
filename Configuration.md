@@ -32,4 +32,21 @@ This is meant for development work, as it is not particularly secure (we have a 
 
 ## Environment variables
 
-**TODO**
+**WiP**
+
+* `CLUSTER`: e.g., demo.
+* `DEBUG_SCRIPTS`: e.g., true.
+* `DEVELOP_MODE`: e.g., false.
+* `FILE_REPOSITORY_DEPLOYMENT`: e.g., develop.
+* `FILE_REPOSITORY_FILEINSTALL`: e.g., config.
+* `FILE_REPOSITORY_MONITORED`: e.g., config,resources,scripts.
+* `FILE_REPOSITORY_PATH`: e.g., ./navajo.
+* `FILE_REPOSITORY_TYPE`: e.g., multitenant.
+* `HAZELCAST_SIMPLE`: e.g., true.
+* `INSTANCENAME`: e.g., instance-1.
+* `LOG_ALL_KAFKA`: e.g., true.
+* `NAVAJO_REQUEST_TIMEOUT`: e.g., 7000.
+* `NO_DBREPLICATION`: e.g., true.
+* `NO_DBTRIGGER`: e.g., true.
+* `REPLICATION_MESSAGE_FORMAT`: e.g., PROTOBUF.
+* `TENANT_MASTER`: e.g., wildcard or Tenant1.

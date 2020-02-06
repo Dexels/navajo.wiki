@@ -43,13 +43,20 @@ This is meant for development work, as it is not particularly secure (we have a 
 * `FILE_REPOSITORY_FILEINSTALL`: _e.g._, "config".
 * `FILE_REPOSITORY_MONITORED`: _e.g._, "config,reactive,resources,scripts".
 * `FILE_REPOSITORY_PATH`: _e.g._, "./navajo".
+* `FILE_REPOSITORY_STORAGE`: _e.g._, "./tmp". 
 * `FILE_REPOSITORY_TYPE`: _e.g._, "multitenant".
+* `GIT_REPOSITORY_TEMP`: _e.g._, "/temp".
+* `GIT_REPOSITORY_OUTPUT`: _e.g._, "/output".
+* `GIT_REPOSITORY_STORAGE`: _e.g._, "/storage".
 * `HAZELCAST_SIMPLE`: _e.g._, "true".
 * `INSTANCENAME`: _e.g._, "instance-1".
+* `INTERACTIVE`: _e.g._, "true".
 * `LOG_ALL_KAFKA`: _e.g._, "true".
 * `LOGAPPENDERS`: _e.g._, "out,stdout".
 * `NAVAJO_REQUEST_TIMEOUT`: _e.g._, "7000".
+* `NO_BUNDLESYNC`: _e.g._, "true".
 * `NO_DBREPLICATION`: _e.g._, "true".
 * `NO_DBTRIGGER`: _e.g._, "true".
+* `NONINTERACTIVE`: _e.g._, "" or "-Dgosh.args=--nointeractive".
 * `REPLICATION_MESSAGE_FORMAT`: _e.g._, "PROTOBUF".
 * `TENANT_MASTER`: _e.g._, "wildcard" or "Tenant1".

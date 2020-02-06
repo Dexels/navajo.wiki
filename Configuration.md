@@ -35,6 +35,8 @@ This is meant for development work, as it is not particularly secure (we have a 
 **WiP**
 
 * `CLUSTER`: _e.g._, demo.
+* `CONSOLE_PASS`: _e.g._, {sha-256}jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=
+* `CONSOLE_USER`: _e.g._, admin.
 * `DEBUG_SCRIPTS`: _e.g._, true.
 * `DEVELOP_MODE`: _e.g._, false.
 * `FILE_REPOSITORY_DEPLOYMENT`: _e.g._, develop.

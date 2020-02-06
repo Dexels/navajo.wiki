@@ -34,21 +34,22 @@ This is meant for development work, as it is not particularly secure (we have a 
 
 **WiP**
 
-* `CLUSTER`: _e.g._, demo.
-* `CONSOLE_PASS`: _e.g._, {sha-256}jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=
-* `CONSOLE_USER`: _e.g._, admin.
-* `DEBUG_SCRIPTS`: _e.g._, true.
-* `DEVELOP_MODE`: _e.g._, false.
-* `FILE_REPOSITORY_DEPLOYMENT`: _e.g._, develop.
-* `FILE_REPOSITORY_FILEINSTALL`: _e.g._, config.
-* `FILE_REPOSITORY_MONITORED`: _e.g._, config,reactive,resources,scripts.
-* `FILE_REPOSITORY_PATH`: _e.g._, ./navajo.
-* `FILE_REPOSITORY_TYPE`: _e.g._, multitenant.
-* `HAZELCAST_SIMPLE`: _e.g._, true.
-* `INSTANCENAME`: _e.g._, instance-1.
-* `LOG_ALL_KAFKA`: _e.g._, true.
-* `NAVAJO_REQUEST_TIMEOUT`: _e.g._, 7000.
-* `NO_DBREPLICATION`: _e.g._, true.
-* `NO_DBTRIGGER`: _e.g._, true.
-* `REPLICATION_MESSAGE_FORMAT`: _e.g._, PROTOBUF.
-* `TENANT_MASTER`: _e.g._, wildcard or Tenant1.
+* `CLUSTER`: _e.g._, "demo".
+* `CONSOLE_PASS`: _e.g._, "{sha-256}jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=".
+* `CONSOLE_USER`: _e.g._, "admin".
+* `DEBUG_SCRIPTS`: _e.g._, "true".
+* `DEVELOP_MODE`: _e.g._, "false".
+* `FILE_REPOSITORY_DEPLOYMENT`: _e.g._, "acceptance", "develop", "production", "test", or "training".
+* `FILE_REPOSITORY_FILEINSTALL`: _e.g._, "config".
+* `FILE_REPOSITORY_MONITORED`: _e.g._, "config,reactive,resources,scripts".
+* `FILE_REPOSITORY_PATH`: _e.g._, "./navajo".
+* `FILE_REPOSITORY_TYPE`: _e.g._, "multitenant".
+* `HAZELCAST_SIMPLE`: _e.g._, "true".
+* `INSTANCENAME`: _e.g._, "instance-1".
+* `LOG_ALL_KAFKA`: _e.g._, "true".
+* `LOGAPPENDERS`: _e.g._, "out,stdout".
+* `NAVAJO_REQUEST_TIMEOUT`: _e.g._, "7000".
+* `NO_DBREPLICATION`: _e.g._, "true".
+* `NO_DBTRIGGER`: _e.g._, "true".
+* `REPLICATION_MESSAGE_FORMAT`: _e.g._, "PROTOBUF".
+* `TENANT_MASTER`: _e.g._, "wildcard" or "Tenant1".

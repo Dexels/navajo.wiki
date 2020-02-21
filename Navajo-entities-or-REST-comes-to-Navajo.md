@@ -82,7 +82,29 @@ It is also possible to define required properties. Required properties are check
    <property name="LastName" type="string" key="false,required"/>
 </message>
 ```
-In this example the property LastName is a required property. If it does not exist when creating a new Person entity an exception is thrown.
+In this example the property LastName is a required property. If it does not exist when creating a new Person entity an exception is thrown. (This is soon going to be deprecated, indicating that a property is required can be done with the subtype attribute, see subtype section below)
+
+## Subtype
+Additional features of a property/message can be described in the subtype attribute. Currently there are two subtype keys supported, see the example below:
+```
+<message name="Person" extends="navajo://Mammal">
+   <property name="PersonId" type="string" key="true,auto" subtype="nullable=false"/>
+   <property name="Mother" type="string" reference="navajo://Person/PersonId"/>
+   <property name="Father" type="string" reference="navajo://Person/PersonId"/>
+   <property name="LastName" type="string" subtype="nullable=false"/>
+   <property name="Gender" type="string" subtype="nullable=false,enum=Male;Female;Unknown"/>
+   <message name="Photo" subtype="nullable=true">
+      <property name="Hash" type="string" subtype="nullable=false"/>
+   </message>
+</message>
+```
+The subtype key nullable works for both properties and messages. The default value for a property is true (the value might be null), the default value for a message is false (by default the message is to be expected).
+
+The subtype key enum works only for properties and defines the set of allowed values for the property. This key works in combination with the nullable key.
+
+Adding these to the automatic entity documentation is left as exercise for the reader.
+
+More subtype keys may be added in the future.
 
 ## Operations
 

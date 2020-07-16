@@ -3,6 +3,44 @@
 This document will outline some of the issues and enhancements we are working on, plan to work on, or just thinking about. 
 Some are very specific, some are vague.
 
+Prioritized todo's:
+
+## Move Club Instances to Postgres
+We want to integrally replicate all club instance data to MongoDB, so we can cheaply merge this
+data with the rest of the data.
+
+## Cache GitHub locally
+Every time we start a Navajo server we clone the entire sportlink repository from GitHub. Git has a
+pretty efficient transport protocol, but it still takes up to 20-30 seconds to clone, so a rolling update
+of a 10 member cluster will spend serveral minutes waiting on cloning git repositories.
+Because a clone contains the entire history of a repository, the repository only gets bigger
+We can host a local instance of the Git repository, that should reduce the cloning
+
+## Manage webhooks locally
+Every navajo instance registers a webhook to GitHub, so it will receive all future changes.
+However, there is a limit to how many webhooks github accepts (30, I think). We should register
+the web hook a central place, and then broadcast the changes to all instances, so this is no longer
+an issue.
+
+## Observability: Monitoring and Alerting
+Making sure that we can observe all important aspects of a system. This is an ongoing operation,
+as most other changes to the infrastructure also impact observability in some way.
+
+## Implement Advanced Rate limiting
+We have more and more external interfaces to 3rd parties, and we need to make sure they do not
+misbehave. As it is now, we simply assume they won’t do more than a sensible amount of calls,
+and we contact them when we detect that they are not. This approach has two drawbacks:
+• The third party might do some tests, conclude that apparently they can call as much as they
+want, and architect their system accordingly (for example omitting caching of data). If they would
+notice limits straight away, it might save everyone time and effort.
+• There might be a lot of ‘abuse’ hidden in the system. We only detect excessive abuse.
+• It is politically hard to actually ban a certain client, this makes discussing potential abuse cases
+time consuming and hard to enforce.
+This rate limit should be very flexible in it’s configuration (limit per user, per interface, per tenant)
+on different time scales (per day, hour, minute)
+Obviously, the performance needs to be very good, as it will impact all requests, and it needs to be
+robust as problems in this component can have wide impact.
+
 In no particular order: 
 
 ## Unify the Navajo and Tipi deployment model

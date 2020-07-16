@@ -30,12 +30,12 @@ as most other changes to the infrastructure also impact observability in some wa
 We have more and more external interfaces to 3rd parties, and we need to make sure they do not
 misbehave. As it is now, we simply assume they won’t do more than a sensible amount of calls,
 and we contact them when we detect that they are not. This approach has two drawbacks:
-• The third party might do some tests, conclude that apparently they can call as much as they
-want, and architect their system accordingly (for example omitting caching of data). If they would
-notice limits straight away, it might save everyone time and effort.
-• There might be a lot of ‘abuse’ hidden in the system. We only detect excessive abuse.
-• It is politically hard to actually ban a certain client, this makes discussing potential abuse cases
-time consuming and hard to enforce.
+* • The third party might do some tests, conclude that apparently they can call as much as they
+* want, and architect their system accordingly (for example omitting caching of data). If they would
+* notice limits straight away, it might save everyone time and effort.
+* • There might be a lot of ‘abuse’ hidden in the system. We only detect excessive abuse.
+* • It is politically hard to actually ban a certain client, this makes discussing potential abuse cases
+* time consuming and hard to enforce.
 This rate limit should be very flexible in it’s configuration (limit per user, per interface, per tenant)
 on different time scales (per day, hour, minute)
 Obviously, the performance needs to be very good, as it will impact all requests, and it needs to be

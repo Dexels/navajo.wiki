@@ -41,6 +41,30 @@ on different time scales (per day, hour, minute)
 Obviously, the performance needs to be very good, as it will impact all requests, and it needs to be
 robust as problems in this component can have wide impact.
 
+## Replace Crystal Reports
+Crystal reports is a very old and unsupported product. Getting it to run on the Rackspace
+environments was challenging, and at some point in time it will be impossible to still run it on
+modern hardware and OSes.
+
+## Use a modern analytics database
+The ‘classic’ reporting options are basically database queries + PDF rendering, and frankly these
+are barely interesting given the huge amount of data we have now.
+There have been external projects (‘Full Orbit @ KNVB’) to supply more modern analytics, but they
+are no longer in service.
+We should have a wider discussion on what kind of analytics our clients really need, and research
+what kind of infrastructure this will need. Given that we now have ‘pluggable’ replication system,
+our options of database are much wider.
+
+`Crystal reports is een te rigide en complexe methode om te voldoen aan de rapportagebehoefte`
+`van de sportbonden. Om aan een flexibelere rapportage-behoefte te voldoen is`
+`het verder doorvoeren van gedenormaliseerde databases rondom de kern Oracle database`
+`noodzakelijk. Deze gedenormaliseerde databases kunnen zodanig worden opgezet dat ze`
+`veel eenvoudiger door functioneel beheerders kunnen worden gebruikt om o.a. eigen`
+`rapportage op te zetten. Voordat we dat kunnen doen, moeten we evalueren welke`
+`rapportages nog nodig zijn, we vermoeden dat er een groot aantal eigenlijk niet/nauwelijks`
+`gebruikt wordt.`
+
+
 In no particular order: 
 
 ## Unify the Navajo and Tipi deployment model

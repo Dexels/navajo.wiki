@@ -41,13 +41,15 @@ Conditions can contain:
 * functions: IsEmpty, Size
  Examples:
  ``` xml
+    <!-- the condition is the value of this boolean parameter -->
     <param name="Param1">
-        <expression value="$columnValue('columnName') == 1"/>
+        <expression value="Size([/@SomeArray]) != 0"/>
     </param>
   ```
   ``` xml
     <param name="Param2">
         <expression condition="![/@IsTrue]" value="[/@Param1]"/>
+        <expression value="null"/>
     </param>
   ```
   ``` xml

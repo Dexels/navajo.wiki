@@ -54,15 +54,9 @@ Conditions can contain:
   ```
   ``` xml
     <param name="Param3">
-        <!-- if param exists already use it's current value, otherwise take value from query -->
-        <expression condition="?[/@Param3]" value="[/@Param3]"/>
-        <expression value="$columnValue('param3')"/>
-    </param>
-  ```
-  ``` xml
-    <param name="Param4">
-        <expression condition="?[/Input/Param4] AND !IsEmpty( [/Input/Param4] )" value="[/Input/Param4]"/>
-        <expression value="null"/>
+        <!-- if exists and not empty use the input param, otherwise use value out query -->
+        <expression condition="?[/Input/AnInputParam] AND !IsEmpty( [/Input/AnInputParam] )" value="[/Input/AnInputParam]"/>
+        <expression value="$columnValue('QueryColumName')"/>
     </param>
 ```
 

@@ -214,7 +214,7 @@ If you want for example a function to calculate how many ? in a row you need bec
 </sqlquery.query>
 <-- replace multiple parameters -->
 <field name="multipleParameters">
- <expression value="FormatStringList( [/@ActivityIds], ';' )"/>
+    <expression value="FormatStringList( [/@ActivityIds], ';' )"/>
 </field>
 ```
 

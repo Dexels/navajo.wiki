@@ -2,6 +2,7 @@
 * [Declarations](#declarations)
 * [Conditions](#conditions)
 * [Validations](#validations)
+* [Queries](#queries)
 
 # Declarations
 ### Param
@@ -144,6 +145,78 @@ Sometimes the codes already hint what is being checked
 ```
 
 [Go to Table of contents](#table-of-contents)
+
+# Queries
+For Queries on the database we use the tag <map.sqlquery>
+Different connections to databases can be chosen. To find the one you need its best to check the _resources.xml_ file.
+
+``` xml
+<map.sqlquery>
+  <!-- It is possible to reuse the TransactionContext if there is an existing one available -->
+  <sqlquery.datasource condition="!?[/TransactionContext/TransactionContext]" value="'sportlinkkernel'"/>
+  <sqlquery.transactionContext condition="?[/TransactionContext/TransactionContext]" value="[/TransactionContext/TransactionContext]"/>
+  <param name="TransactionContext">
+      <expression value="$transactionContext"/>
+  </param>
+
+  <!-- You can declare the Query in a param before -->
+  <sqlquery.query value="[/@Query]"/>
+
+  <!-- or you can write the sql query directly here -->
+  <sqlquery.query xml:space="preserve">
+    SELECT element
+    ,      element2 AS testing
+    FROM   table
+  </sqlquery.query>
+
+  <!-- create a message from the sql map -->
+  <message name="MessageName">
+    <!-- sqlquery.resultSet loops over the resultSet of the query -->
+    <sqlquery.resultSet>
+       <property name="PropertyName">
+          <expression value="$columnValue( 'element' )" />
+       </property>
+       <property name="PropertyName2">
+          <expression value="$columnValue( 'testing' )" />
+       </property>
+    </sqlquery.resultSet>
+  </message>
+</map.sqlquery>
+```
+
+Sometimes you need to have parameters value in the query. You write the sql query with a '?' in the place where it later will be replaced by a parameters.
+
+``` xml 
+<sqlquery.query>
+   SELECT CAST( amount AS NUMBER(20,2) ) AS amount  
+   FROM   fin_disciplineproduct
+   WHERE  dossierid = ?
+</sqlquery.query>
+<sqlquery.addParameter value="[/@DossierId]" />
+```
+If you want for example a function to calculate how many ? in a row you need because you parameter is an array of values, you can use the function _ParameterList_. This function will concat the amount of ? needed. Therefor you need to put the sql query in ' ' 
+
+``` xml 
+<sqlquery.query>
+   <value>
+      '
+      SELECT  vm.matchid
+      ,       vm.status
+      ,       vm.classname
+      ,       vm.hometeam                      AS hometeamid
+      ,       vm.awayteam                      AS awayteamid
+      ,       vm.hometeamname
+      ,       vm.awayteamname
+   FROM    vw_matches vm,
+   WHERE   vm.calendardate IS NOT NULL
+   AND     vm.matchid IN (' + ParameterList( Size( [/@ActivityIds] ) ) + ')'
+   </value>
+</sqlquery.query>
+<-- replace multiple parameters -->
+<field name="multipleParameters">
+ <expression value="FormatStringList( [/@ActivityIds], ';' )"/>
+</field>
+```
 
 [Go to Table of contents](#table-of-contents)
 

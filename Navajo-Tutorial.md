@@ -59,6 +59,8 @@ Properties are declared inside a message. To refer to a property of another mess
     </property>
 ```
 
+[Go to Table of contents](#table-of-contents)
+
 # Conditions
 
 Conditions can be used in all statements e.g. validations, parameters, properties, sqlMap and more.
@@ -88,6 +90,8 @@ Conditions can contain:
         <expression value="$columnValue('QueryColumName')"/>
     </param>
 ```
+
+[Go to Table of contents](#table-of-contents)
 
 # Validations
 It is possible to break the code on a condition.
@@ -139,3 +143,12 @@ Sometimes the codes already hint what is being checked
     </validations>
 ```
 
+[Go to Table of contents](#table-of-contents)
+
+[Go to Table of contents](#table-of-contents)
+
+[Go to Table of contents](#table-of-contents)
+
+[Go to Table of contents](#table-of-contents)
+
+[Go to Table of contents](#table-of-contents)

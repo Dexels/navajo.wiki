@@ -3,7 +3,7 @@
 * [Conditions](#conditions)
 * [Validations](#validations)
 
-## Declarations
+# Declarations
 ### Param
 
 Defining a parameter: 
@@ -89,7 +89,7 @@ Conditions can contain:
     </param>
 ```
 
-## Validations
+# Validations
 Validations are being processed before any other part of the navascript is (even **before the debug** statements). You can create a Validation check by writing:
 ``` xml
 <validations>

@@ -39,6 +39,7 @@ Conditions can contain:
 * AND, OR are used to add multiple conditions
 * SingleValueQuery: e.g. SingleValueQuery('_transactionContext_: _query_', _parameters_ ) == '1'
 * functions: IsEmpty, Size
+
  Examples:
  ``` xml
     <!-- the condition is the value of this boolean parameter -->

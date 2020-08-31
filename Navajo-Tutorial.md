@@ -28,4 +28,28 @@ A parameter can have more then one conditioned expression. If a condition is tru
     </param>
  ```
 
+## Conditions
+Conditions can be used in all statements e.g. validations, parameters, properties, sqlMap and more.
+
+Conditions can contain:
+* ==, != , >=, <= , ! , > , < : these can be used in almost all situations where a condition is being made. Exception is the Query where you should use the ascii signs e.g. \&gt; for >
+* AND, OR are used to add multiple conditions
+* SingleValueQuery: e.g. SingleValueQuery('_transactionContext_: _query_', _parameters_ ) == '1'
+* functions: IsEmpty, Size
+ Examples:
+ ``` xml
+    <param name="Param1">
+        <expression value="$columnValue('columnName') == 1"/>
+    </param>
+    <param name="Param2">
+        <expression condition="![/@IsTrue]" value="[/@Param1]"/>
+    </param>
+   <param name="Param3">
+        <!-- if param exists already use it's current value, otherwise take value from query -->
+        <expression condition="?[/@Param3]" value="[/@Param3]"/>
+        <expression value="$columnValue('param3')"/>
+    </param>
+
+
+ ```
 

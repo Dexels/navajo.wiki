@@ -90,7 +90,23 @@ Conditions can contain:
 ```
 
 # Validations
-Validations are being processed before any other part of the navascript is (even **before the debug** statements). You can create a Validation check by writing:
+It is possible to break the code on a condition.
+``` xml
+   <break condition="IsEmpty( $userId )" /> <!-- Break if no data is found -->
+```
+You can also show an error message:
+``` xml
+   <break condition="IsEmpty( [/@ClubId] )" error="'Missing ClubId'" />
+```
+
+``` xml
+   <break condition="IsEmpty( $propertyOrElse('/SearchCriteria/FromDate', null) )"
+               conditionId="'INVALID_MISSING_INPUT'"
+               conditionDescription="GetValidationDescription('INVALID_MISSING_INPUT')" />
+```
+Another way to validate is to use the `<validation>` tag
+Validations are being processed before any other part of the navascript. Before param declarations or includes that are above it and even **before the debug** statements. Therefor, it is recommended to put it first thing in the navascript. 
+
 ``` xml
 <validations>
     <!-- necessary : code -> code of the error message that should be triggered -->
@@ -104,5 +120,4 @@ Validations are being processed before any other part of the navascript is (even
     </check>
 </validations>
 ```
-
 

@@ -1,6 +1,7 @@
 # Table of contents:
 * [Declarations](#declarations)
 * [Conditions](#conditions)
+* [Validations](#validations)
 
 ## Declarations
 ### Param
@@ -45,7 +46,7 @@ You can remove a message so it won't be returned in the response:
     <antimessage name="MessageTmp"/>
 ```
 
-### Property:
+### Property
 Properties are declared inside a message. To refer to a property of another message use: $property('propertyname') or $../property('propertyname') depending where the property is nested.
 
 ``` xml
@@ -88,5 +89,6 @@ Conditions can contain:
     </param>
 ```
 
+## Validations
 
 

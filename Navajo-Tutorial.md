@@ -2,8 +2,8 @@
 * [Declarations](#declarations)
 * [Conditions](#conditions)
 
-# Declarations
-- __Parameters__:
+## Declarations
+### Param
 
 Defining a parameter: 
   ``` xml
@@ -32,7 +32,7 @@ A parameter can have more then one conditioned expression. If a condition is tru
     </param>
  ```
 
-- __Message__:
+### Message
 A message has a name, Possible other attributes: type, condition, filter, 
 You can define an empty message and use its reference in the _appendTo_ attribute of the tag _navajomap.callwebservice_ .
 
@@ -45,7 +45,7 @@ You can remove a message so it won't be returned in the response:
     <antimessage name="MessageTmp"/>
 ```
 
-- __Property__:
+### Property:
 Properties are declared inside a message. To refer to a property of another message use: $property('propertyname') or $../property('propertyname') depending where the property is nested.
 
 ``` xml

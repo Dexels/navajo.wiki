@@ -121,3 +121,21 @@ Validations are being processed before any other part of the navascript. Before 
 </validations>
 ```
 
+Sometimes the codes already hint what is being checked
+``` xml 
+<validations>
+        <check code="REQUIRED_OFFICIAL_PERSONID">
+            !IsEmpty( [/MatchOfficialAction/PublicPersonId] )
+        </check>
+        <check code="REQUIRED_OFFICIAL_POSITION" condition="!( [/MatchOfficialAction/OfficialType] == 'FIRSTOFFICIAL' OR [/MatchOfficialAction/OfficialType] == 'SECONDOFFICIAL' )">
+            !IsEmpty( [/MatchOfficialAction/OfficialPosition] )
+        </check>
+        <check code="REQUIRED_OFFICIAL_SUBTYPE" condition="!( [/MatchOfficialAction/OfficialType] == 'FIRSTOFFICIAL' OR [/MatchOfficialAction/OfficialType] == 'SECONDOFFICIAL' )">
+            !IsEmpty( [/MatchOfficialAction/OfficialSubtype] )
+        </check>
+        <check code="REQUIRED_OFFICIAL_TYPE">
+            !IsEmpty( [/MatchOfficialAction/OfficialType] )
+        </check>
+    </validations>
+```
+

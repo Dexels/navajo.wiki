@@ -1,8 +1,8 @@
-#Table of contents:
-*[Declarations](#declarations)
-*[Conditions](#conditions)
+# Table of contents:
+* [Declarations](#declarations)
+* [Conditions](#conditions)
 
-#Declarations
+# Declarations
 - __Parameters__:
 
 Defining a parameter: 
@@ -31,7 +31,7 @@ A parameter can have more then one conditioned expression. If a condition is tru
         <expression value="[/@RowId] + 1" />
     </param>
  ```
-#Conditions
+# Conditions
 
 Conditions can be used in all statements e.g. validations, parameters, properties, sqlMap and more.
 Conditions can contain:

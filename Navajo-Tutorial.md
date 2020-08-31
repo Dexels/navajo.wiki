@@ -1,6 +1,7 @@
 ## Declarations
 - __Parameters__:
-  Parameters can be referred to by writing *[/@ParamName]*. To change the value of the param you need to the same main construction of the param (You don't need to ). A param is not allowed to be null, when using that param in comparison with another another value through a function.
+
+Defining a parameter: 
   ``` xml
     <!-- Parameters can have an if-else construct like the one in the following example -->
     <param name="ParamName">
@@ -10,6 +11,7 @@
         <expression value="false"/>
     </param>
   ```
+Parameters can be referred to by writing *[/@ParamName]*. To change the value of the param you need to use the same main construction of defining the param. 
  Referencing:
  ``` xml
     [/@ParamName]

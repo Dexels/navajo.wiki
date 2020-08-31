@@ -57,6 +57,12 @@ Conditions can contain:
         <expression value="$columnValue('param3')"/>
     </param>
   ```
+  ``` xml
+    <param name="Param4">
+        <expression condition="?[/Input/Param4] AND !IsEmpty( [/Input/Param4] )" value="[/Input/Param4]"/>
+        <expression value="null"/>
+    </param>
+```
 
 
 

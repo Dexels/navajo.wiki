@@ -31,6 +31,33 @@ A parameter can have more then one conditioned expression. If a condition is tru
         <expression value="[/@RowId] + 1" />
     </param>
  ```
+
+- __Message__:
+A message has a name, Possible other attributes: type, condition, filter, 
+You can define an empty message and use its reference in the _appendTo_ attribute of the tag _navajomap.callwebservice_ .
+
+``` xml
+    <message name="MessageName" type="array" />
+```
+You can remove a message so it won't be returned in the response:
+``` xml    
+    <!-- Remove this message to make sure we have to create a new one -->
+    <antimessage name="MessageTmp"/>
+```
+
+- __Property__:
+Properties are declared inside a message. To refer to a property of another message use: $property('propertyname') or $../property('propertyname') depending where the property is nested.
+
+``` xml
+    <property name="date" direction="out">
+        <expression value="$property('Date')" />
+    </property>
+
+    <property name="time" type="datetime" condition="!IsEmpty( $property('DateTime') )>
+        <expression value="ParseDate( FormatDate( $property('DateTime'), 'yyyy/MM/dd HH:mm', 'nl' ), 'yyyy/MM/dd HH:mm' )" />
+    </property>
+```
+
 # Conditions
 
 Conditions can be used in all statements e.g. validations, parameters, properties, sqlMap and more.

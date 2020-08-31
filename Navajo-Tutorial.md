@@ -44,17 +44,19 @@ Conditions can contain:
     <param name="Param1">
         <expression value="$columnValue('columnName') == 1"/>
     </param>
-
+  ```
+  ``` xml
     <param name="Param2">
         <expression condition="![/@IsTrue]" value="[/@Param1]"/>
     </param>
-
+  ```
+  ``` xml
     <param name="Param3">
         <!-- if param exists already use it's current value, otherwise take value from query -->
         <expression condition="?[/@Param3]" value="[/@Param3]"/>
         <expression value="$columnValue('param3')"/>
     </param>
+  ```
 
 
- ```
 

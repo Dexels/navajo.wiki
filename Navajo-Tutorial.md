@@ -90,5 +90,19 @@ Conditions can contain:
 ```
 
 ## Validations
+Validations are being processed before any other part of the navascript is (even **before the debug** statements). You can create a Validation check by writing:
+``` xml
+<validations>
+    <!-- necessary : code -> code of the error message that should be triggered -->
+    <check code="23">
+        <!-- What should be checked for? If true check is being triggered -->
+	SingleValueQuery('_transactionContext_: _query_', _parameters_ ) == '1'
+    </check>
+    <!-- one validation contains multiple checks, and each check can contain a condition -->
+    <check condition="application != knvb" code="24">
+	SingleValueQuery('_transactionContext_: _query_', _parameters_ ) != '0'
+    </check>
+</validations>
+```
 
 

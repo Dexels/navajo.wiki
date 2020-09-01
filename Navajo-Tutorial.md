@@ -387,7 +387,7 @@ SingleValueQuery('sportlinkkernel: SELECT element FORM table WHERE param = ? ', 
 SingleValueQuery([/@TransactionContext], 'SELECT element FORM table WHERE param = ? ', [/@Parameter])
 
 <!-- It is also possible to make all the arguments into parameters -->
-SingleValueQuery([/@TransactionContext], [/@ParamQuery], [/@Parameter], [/@Parameter2], [/@Parameter3], [/@Parameter4])
+SingleValueQuery([/@TransactionContext], [/@ParamQuery], [/@Parameter], [/@Parameter2])
 ```
 
 ``` xml

@@ -126,9 +126,9 @@ Validations are being processed before any other part of the navascript. Before 
 </validations>
 ```
 
-Sometimes the codes already hint what is being checked
+A good practice is to let codes already hint what is being checked
 ``` xml 
-<validations>
+   <validations>
         <check code="REQUIRED_OFFICIAL_PERSONID">
             !IsEmpty( [/MatchOfficialAction/PublicPersonId] )
         </check>

@@ -5,6 +5,10 @@
 * [Queries](#queries)
 * [Calling a webservice](#calling-a-webservice)
 * [Looping](#looping)
+* [Join message](#join-message)
+* [Helpful functions](#helpful-functions)
+* [Debugging](#debugging)
+* [Helpful files](#helpful-files)
 
 # Declarations
 ### Param
@@ -253,7 +257,7 @@ A __messagePointer__ can be used to get the references to the message and its el
     <navajomap.createproperty name="'/SearchCriteria/OrganizationId'" value="[/@ClubId]"/>
     <navajomap.createproperty name="'/SearchCriteria/FromDate'" value="[/@DateFrom]"/>
     <navajomap.createproperty name="'/SearchCriteria/ToDate'" value="[/@DateTo]"/>  
-    <navajomap.callwebservice name="'vla/sportlinkkernel/discipline/ProcessQueryClubExclusions'"/>
+    <navajomap.callwebservice name="'discipline/ProcessQueryClubExclusions'"/>
     <navajomap.messagePointer value="'/ClubCases'" />
 
     <!-- do things with the messge -->
@@ -263,6 +267,38 @@ A __messagePointer__ can be used to get the references to the message and its el
 [Go to Table of contents](#table-of-contents)
 
 # Looping
+
+### Looping over a query result set
+
+```xml
+<sqlquery.resultSet>
+    <property name="IsMatchExists" type="boolean">
+        <expression value="true" />
+    </property>
+    <property name="MatchStatus">
+        <expression value="$columnValue('status')"/>
+    </property>        
+    <property name="MatchClassName" type="string">
+        <expression value="$columnValue('classname')"/>
+    </property>
+    <!-- you can create here messages  -->
+    <message name="Score">
+        <property name="HomeScore" type="integer">
+            <expression value="$columnValue('homescore')"/>
+        </property>
+        <property name="AwayScore" type="integer">
+            <expression value="$columnValue('awayscore')"/>
+        </property>
+    </message>
+    <!-- you can even call here another webservice -->
+    <message name="HomeTeam">
+        <map.navajomap>
+            <navajomap.createproperty name="'/Input/TeamId'" value="$../columnValue( 'hometeamid' )"/>
+            <navajomap.callwebservice name="'impl/ProcessConstructTeamMessage'" append="'/Team'" appendTo="'.'"/>
+        </map.navajomap>
+    </message>
+</sqlquery.resultSet>    
+```
 
 ### Looping over an incoming message (saved to the in-doc)
 ``` xml
@@ -294,7 +330,69 @@ A __messagePointer__ can be used to get the references to the message and its el
 </map.navajomap>    
 ```
 
+[Go to Table of contents](#table-of-contents)
+
+# Join message
+
+You can combine entries from two messages, based on a related property between them
+
+__joinCondition__ specifies how to join the messages. Could contain more then one condition divided by coma.
+
+__ignoreSource__ when true will not add Message1 and Message2 to the out-doc. 
+
+__suppressProperties__ specify a list of property names, divided by semicolon, to pull from the messages and ignore the rest.
+
+``` xml
+<map.joinmessage>
+    <joinmessage.join message1="'/Matches'" message2="'/Teams'" type="'outer'" ignoreSource="true" joinCondition="'MatchId=MatchId,TeamId=TeamId'" suppressProperties="'ChecksPassed;ErrorCodeList;ErrorDescriptionList'" ignoreSource="false"/>
+    <!-- looping on the combined result set -->
+    <message name="Matches">
+        <map ref="resultMessage"/>
+            <!-- here you can (conditionally) add, remove or changed properties -->
+    </message>
+</map.joinmessage>
+```
 
 [Go to Table of contents](#table-of-contents)
+# Helpful functions
+
+__SingleValueQuery__ can only return one value from the Query as the name suggests. Because of this it can be assigned as a value for an expression and in [validation](#validations) checks.
+
+``` xml
+SingleValueQuery('sportlinkkernel: SELECT element FORM table WHERE param = ? ', [/@Parameter])
+
+<!-- Other way to write the Query -->
+SingleValueQuery([/@TransactionContext], 'SELECT element FORM table WHERE param = ? ', [/@Parameter])
+
+<!-- It is also possible to make all the arguments into parameters -->
+SingleValueQuery([/@TransactionContext], [/@ParamQuery], [/@Parameter], [/@Parameter2], [/@Parameter3], [/@Parameter4])
+```
+
+``` xml
+<param name="FacilityId">
+    <expression value="SingleValueQuery( 'sportlinkkernel: SELECT facilityid FROM vw_matches WHERE matchid = ?', [/@InternalMatchId] )" />
+</param>
+```
+
+[Go to Table of contents](#table-of-contents)
+
+# Debugging 
+
+The tag `<navascript>` has an available attributes _debug_. You can give it the value true, It will console the request and the response. You can also specify that you only want the response with `debug="response"`. 
+
+The tag `<map.sqlquery>` can also take the attribute _debug_ 
+
+Also, you can write some debug statements to the console anywhere in your code
+
+``` xml
+<debug value="'This is the available test ' + [/@ParamName]" />
+```
+
+[Go to Table of contents](#table-of-contents)
+
+# Helpful files
+
+* navajo/functions/functions.xml - contains available functions
+* navajo/adapter/adapters.xml - contains which information can be used for which map
 
 [Go to Table of contents](#table-of-contents)

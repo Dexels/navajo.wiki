@@ -4,6 +4,7 @@
 * [Validations](#validations)
 * [Queries](#queries)
 * [Calling a webservice](#calling-a-webservice)
+* [Looping](#looping)
 
 # Declarations
 ### Param
@@ -49,7 +50,8 @@ You can remove a message so it won't be returned in the response:
 ```
 
 There are two types of messages: the ones that are incoming (saved to the in-doc) and the outgoing (saved to the out-doc) ones.
-Learn more about [Calling a webservice](#calling-a-web-service)
+
+Learn more about [Calling a webservice](#calling-a-webservice) and [Looping](#looping)
 
 ### Property
 Properties are declared inside a message. To refer to a property of another message use: $property('propertyname') or $../property('propertyname') depending where the property is nested.
@@ -63,6 +65,8 @@ Properties are declared inside a message. To refer to a property of another mess
     <expression value="ParseDate( FormatDate( $property('DateTime'), 'yyyy/MM/dd HH:mm', 'nl' ), 'yyyy/MM/dd HH:mm' )" />
 </property>
 ```
+
+You can get property type with `getPropertyType('PropertyName')`. This can be useful in a condition.
 
 [Go to Table of contents](#table-of-contents)
 
@@ -257,6 +261,39 @@ A __messagePointer__ can be used to get the references to the message and its el
 ```
 
 [Go to Table of contents](#table-of-contents)
+
+# Looping
+
+### Looping over an incoming message (saved to the in-doc)
+``` xml
+<map.arraymessage>
+  <field name="emptyMaps">
+    <!-- the reference contains the message name you want to loop over -->
+    <map ref="/MessageName">
+        <!-- Your work can be done here -->
+    </map>
+  </field>
+</map.arraymessage>
+```
+
+### Looping over an outgoing message (saved to the out-doc)
+``` xml
+<map.navajomap>
+    <navajomap.callwebservice name="'discipline/ProcessQueryClubAdministrativeFees'"/>
+    <navajomap.messagePointer value="'/ClubCases'" />
+
+    <message name="CasesTmp" type="array">
+        <navajomap.messages>
+            <!-- loop over the message, declare properties for example-->
+            <property name="Amount" type="money">
+                <expression condition="!IsEmpty( $property('Amount') )" value="ToMoney( $property('Amount') )" />
+                <expression value="null" />
+            </property>
+        </navajomap.messages>
+    </message>
+</map.navajomap>    
+```
+
 
 [Go to Table of contents](#table-of-contents)
 

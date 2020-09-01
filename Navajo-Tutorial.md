@@ -184,7 +184,7 @@ Different connections to databases can be chosen. To find the one you need its b
 </map.sqlquery>
 ```
 
-Sometimes you need to have parameters value in the query. You write the sql query with a '?' in the place where it later will be replaced by a parameters.
+Sometimes you need to have parameters value in the query. You write the sql query with a '?' as a placeholder.
 
 ``` xml 
 <sqlquery.query>
@@ -192,9 +192,10 @@ Sometimes you need to have parameters value in the query. You write the sql quer
    FROM   fin_disciplineproduct
    WHERE  dossierid = ?
 </sqlquery.query>
+<-- replacing placeholder with value -->
 <sqlquery.addParameter value="[/@DossierId]" />
 ```
-If you want for example a function to calculate how many ? in a row you need because you parameter is an array of values, you can use the function _ParameterList_. This function will concat the amount of ? needed. Therefor you need to put the sql query in ' ' 
+If your parameter is an array of values and it's length is dynamic, you can use the function _ParameterList_ to create the amount of placeholders needed. Therefor you need to put the sql query in quotes. 
 
 ``` xml 
 <sqlquery.query>

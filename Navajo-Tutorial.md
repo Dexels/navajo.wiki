@@ -281,7 +281,7 @@ A __messagePointer__ can be used to get the references to the message and its el
     <navajomap.callwebservice name="'discipline/ProcessQueryClubExclusions'"/>
     <navajomap.messagePointer value="'/ClubCases'" />
 
-    <!-- do things with the messge -->
+    <!-- do things with the message -->
 </map.navajomap>
 ```
 
@@ -299,9 +299,6 @@ A __messagePointer__ can be used to get the references to the message and its el
     <property name="MatchStatus">
         <expression value="$columnValue('status')"/>
     </property>        
-    <property name="MatchClassName" type="string">
-        <expression value="$columnValue('classname')"/>
-    </property>
     <!-- you can create here messages  -->
     <message name="Score">
         <property name="HomeScore" type="integer">

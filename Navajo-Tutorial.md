@@ -3,7 +3,7 @@
 * [Conditions](#conditions)
 * [Validations](#validations)
 * [Queries](#queries)
-* [Calling a webservice](#calling-a-web-service)
+* [Calling a webservice](#calling-a-webservice)
 
 # Declarations
 ### Param
@@ -194,7 +194,7 @@ Sometimes you need to have parameters value in the query. You write the sql quer
    FROM   fin_disciplineproduct
    WHERE  dossierid = ?
 </sqlquery.query>
-<-- replacing placeholder with value -->
+<!-- replacing placeholder with value -->
 <sqlquery.addParameter value="[/@DossierId]" />
 ```
 If your parameter is an array of values and it's length is dynamic, you can use the function _ParameterList_ to create the amount of placeholders needed. Therefor you need to put the sql query in quotes. 
@@ -215,7 +215,7 @@ If your parameter is an array of values and it's length is dynamic, you can use 
       AND     vm.matchid IN (' + ParameterList( Size( [/@ActivityIds] ) ) + ')'
    </value>
 </sqlquery.query>
-<-- replace multiple parameters -->
+<!-- replace multiple parameters -->
 <field name="multipleParameters">
     <expression value="FormatStringList( [/@ActivityIds], ';' )"/>
 </field>
@@ -233,10 +233,10 @@ __AppendTo__  contains the message name of the calling webservice outgoing messa
 ```xml
 <message name="DisciplineMatchesTmp" type="array" />
     <map.navajomap condition="Size( [/@ActivityIds] ) != 0">
-     <-- parameters the webservice expects -->
+    <!-- parameters the webservice expects -->
     <navajomap.createproperty name="'/Input/ClubId'" value="[/@ClubId]"/>
     <navajomap.createproperty name="'/Input/ActivityIds'" value="[/@ActivityIds]"/>
-    <-- calling the webservice, the name is the path -->
+    <!-- calling the webservice, the name is the path -->
     <navajomap.callwebservice name="'clubweb/competition/discipline/impl/ProcessGetDisciplineMatchImpl'" append="'/DisciplineMatches'" appendTo="'/DisciplineMatchesTmp'"/>
 </map.navajomap>
 ```
@@ -252,7 +252,7 @@ A __messagePointer__ can be used to get the references to the message and its el
     <navajomap.callwebservice name="'vla/sportlinkkernel/discipline/ProcessQueryClubExclusions'"/>
     <navajomap.messagePointer value="'/ClubCases'" />
 
-    <-- do things with the messge -->
+    <!-- do things with the messge -->
 </map.navajomap>
 ```
 

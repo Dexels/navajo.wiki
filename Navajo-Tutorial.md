@@ -208,9 +208,9 @@ If your parameter is an array of values and it's length is dynamic, you can use 
       ,       vm.awayteam                      AS awayteamid
       ,       vm.hometeamname
       ,       vm.awayteamname
-   FROM    vw_matches vm,
-   WHERE   vm.calendardate IS NOT NULL
-   AND     vm.matchid IN (' + ParameterList( Size( [/@ActivityIds] ) ) + ')'
+      FROM    vw_matches vm,
+      WHERE   vm.calendardate IS NOT NULL
+      AND     vm.matchid IN (' + ParameterList( Size( [/@ActivityIds] ) ) + ')'
    </value>
 </sqlquery.query>
 <-- replace multiple parameters -->

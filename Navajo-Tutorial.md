@@ -3,6 +3,7 @@
 * [Conditions](#conditions)
 * [Validations](#validations)
 * [Queries](#queries)
+* [Calling a webservice](#calling-a-web-service)
 
 # Declarations
 ### Param
@@ -35,7 +36,7 @@ Re-assigning value:
 ```
 
 ### Message
-A message has a name, Possible other attributes: type, condition, filter, 
+A message has a name, Possible other attributes: type, condition, filter.  
 You can define an empty message and use its reference in the _appendTo_ attribute of the tag _navajomap.callwebservice_ .
 
 ``` xml
@@ -46,6 +47,9 @@ You can remove a message so it won't be returned in the response:
 <!-- Remove this message to make sure we have to create a new one -->
 <antimessage name="MessageTmp"/>
 ```
+
+There are two types of messages: the ones that are incoming (saved to the in-doc) and the outgoing (saved to the out-doc) ones.
+Learn more about [Calling a webservice](#calling-a-web-service)
 
 ### Property
 Properties are declared inside a message. To refer to a property of another message use: $property('propertyname') or $../property('propertyname') depending where the property is nested.
@@ -105,9 +109,7 @@ You can also show an error message:
 ```
 
 ``` xml
-<break condition="IsEmpty( $propertyOrElse('/SearchCriteria/FromDate', null) )" 
-conditionId="'INVALID_MISSING_INPUT'" 
-conditionDescription="GetValidationDescription('INVALID_MISSING_INPUT')" />
+<break condition="IsEmpty( $propertyOrElse('/SearchCriteria/FromDate', null) )"  conditionId="'INVALID_MISSING_INPUT'" conditionDescription="GetValidationDescription('INVALID_MISSING_INPUT')" />
 ```
 Another way to validate is to use the `<validation>` tag
 Validations are being processed before any other part of the navascript. Before param declarations or includes that are above it and even **before the debug** statements. Therefor, it is recommended to put it first thing in the navascript. 
@@ -220,6 +222,39 @@ If your parameter is an array of values and it's length is dynamic, you can use 
 ```
 
 [Go to Table of contents](#table-of-contents)
+
+# Calling a webservice
+When calling another webservice it is possible to write the response message to the outdoc of the current webservice. This is done by using *append* with or without *appendTo*.
+
+__Append__ contains the message name of the called webservice outgoing message that should be appended to another message.
+
+__AppendTo__  contains the message name of the calling webservice outgoing message.
+
+```xml
+<message name="DisciplineMatchesTmp" type="array" />
+    <map.navajomap condition="Size( [/@ActivityIds] ) != 0">
+     <-- parameters the webservice expects -->
+    <navajomap.createproperty name="'/Input/ClubId'" value="[/@ClubId]"/>
+    <navajomap.createproperty name="'/Input/ActivityIds'" value="[/@ActivityIds]"/>
+    <-- calling the webservice, the name is the path -->
+    <navajomap.callwebservice name="'clubweb/competition/discipline/impl/ProcessGetDisciplineMatchImpl'" append="'/DisciplineMatches'" appendTo="'/DisciplineMatchesTmp'"/>
+</map.navajomap>
+```
+
+A __messagePointer__ can be used to get the references to the message and its elements. To retrieve the properties stored in the messagePointer *$property( 'PropertyName' )* is necessary.
+
+```xml
+<map.navajomap>
+    <navajomap.createproperty name="'/Club/ClubIdentifier'" value="[/@ClubId]"/>
+    <navajomap.createproperty name="'/SearchCriteria/OrganizationId'" value="[/@ClubId]"/>
+    <navajomap.createproperty name="'/SearchCriteria/FromDate'" value="[/@DateFrom]"/>
+    <navajomap.createproperty name="'/SearchCriteria/ToDate'" value="[/@DateTo]"/>  
+    <navajomap.callwebservice name="'vla/sportlinkkernel/discipline/ProcessQueryClubExclusions'"/>
+    <navajomap.messagePointer value="'/ClubCases'" />
+
+    <-- do things with the messge -->
+</map.navajomap>
+```
 
 [Go to Table of contents](#table-of-contents)
 

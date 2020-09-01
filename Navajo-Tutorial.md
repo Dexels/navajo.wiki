@@ -1,5 +1,6 @@
 # Table of contents:
 * [Declarations](#declarations)
+* [Includes](#includes)
 * [Conditions](#conditions)
 * [Validations](#validations)
 * [Queries](#queries)
@@ -65,12 +66,32 @@ Properties are declared inside a message. To refer to a property of another mess
     <expression value="$property('Date')" />
 </property>
 
+<!-- property will not be defined if the condtion is false -->
 <property name="time" type="datetime" condition="!IsEmpty( $property('DateTime') )">
     <expression value="ParseDate( FormatDate( $property('DateTime'), 'yyyy/MM/dd HH:mm', 'nl' ), 'yyyy/MM/dd HH:mm' )" />
 </property>
 ```
 
+Another way to have a default value if a property doesn't exist is with __propertyOrElse__
+
+``` xml
+<param name="IsSuccess">
+    <expression value="$propertyOrElse('/Result/UpdateCount', 0) != 0" />
+</param>
+```
+
 You can get property type with `getPropertyType('PropertyName')`. This can be useful in a condition.
+
+[Go to Table of contents](#table-of-contents)
+
+# Includes
+It is good practice to put a piece of script that is being repeated in another script and include it where you would repeat it. 
+
+When you include a script it is like it is being copied to the place you include it. In the included script you can access parameters from outside but make sure you don't assume they are declared.
+
+```xml 
+<include script="clubweb/include/ClubConnect" />
+```
 
 [Go to Table of contents](#table-of-contents)
 
@@ -356,7 +377,8 @@ __suppressProperties__ specify a list of property names, divided by semicolon, t
 [Go to Table of contents](#table-of-contents)
 # Helpful functions
 
-__SingleValueQuery__ can only return one value from the Query as the name suggests. Because of this it can be assigned as a value for an expression and in [validation](#validations) checks.
+### SingleValueQuery 
+can only return one value from the Query as the name suggests. Because of this it can be assigned as a value for an expression and in [validation](#validations) checks.
 
 ``` xml
 SingleValueQuery('sportlinkkernel: SELECT element FORM table WHERE param = ? ', [/@Parameter])
@@ -372,6 +394,19 @@ SingleValueQuery([/@TransactionContext], [/@ParamQuery], [/@Parameter], [/@Param
 <param name="FacilityId">
     <expression value="SingleValueQuery( 'sportlinkkernel: SELECT facilityid FROM vw_matches WHERE matchid = ?', [/@InternalMatchId] )" />
 </param>
+```
+
+### ParameterList 
+create a string with parameter placeholders '?'. expect to get a size. 
+
+```
+ParameterList( Size( [/@ActivityIds] )
+```
+
+### Lookup
+
+```
+Lookup('AlertPersonNotFound', [/@UserLanguage]) )
 ```
 
 [Go to Table of contents](#table-of-contents)

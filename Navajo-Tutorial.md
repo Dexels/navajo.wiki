@@ -1,5 +1,6 @@
 # Table of contents:
 * [Declarations](#declarations)
+* [Definitions](#definitions)
 * [Includes](#includes)
 * [Conditions](#conditions)
 * [Validations](#validations)
@@ -81,6 +82,39 @@ Another way to have a default value if a property doesn't exist is with __proper
 ```
 
 You can get property type with `getPropertyType('PropertyName')`. This can be useful in a condition.
+
+[Go to Table of contents](#table-of-contents)
+
+# Definitions
+
+A message can be of type **definition**. In a definition you don't give the properties a value. you only define what kind of value it will be.
+``` xml
+<message name="ClubMembership" type="definition">
+    <property name="ClubId" type="string" reference="navajo://definition/Club/ClubId"/>
+    <property name="RelationStart" type="date" description="Begindatum"/>
+    <property name="RelationEnd" type="date" description="Einddatum"/>
+</message>           
+```
+
+A definition can extands another definition and add more proprties.
+``` xml
+<message name="ClubPerson" extends="navajo://definition/Person">
+    <property name="UnionId" type="string" key="true,id=club1" description="Bond id"/>
+    <property name="ClubId" type="string" key="true,id=club1" description="Relatiecode vereniging"/>
+    <property name="RelationType" type="string" method="response" description="Lidsoortcode"/>
+</message>
+```        
+You can make a property NOT nullable:
+
+``` xml
+<property name="TeamCode" type="string" subtype="nullable=false"/>
+```
+
+You can define an ENUM:
+
+``` xml
+ <property name="TypeOfTeam" type="string" subtype="nullable=false,enum=UNION;CLUB" description="This contaions either UNION or CLUB" />    
+```
 
 [Go to Table of contents](#table-of-contents)
 

@@ -172,7 +172,9 @@ You can also show an error message:
 ```
 
 ``` xml
-<break condition="IsEmpty( $propertyOrElse('/SearchCriteria/FromDate', null) )"  conditionId="'INVALID_MISSING_INPUT'" conditionDescription="GetValidationDescription('INVALID_MISSING_INPUT')" />
+<break condition="IsEmpty( $propertyOrElse('/SearchCriteria/FromDate', null) )"  
+       conditionId="'INVALID_MISSING_INPUT'" 
+       conditionDescription="GetValidationDescription('INVALID_MISSING_INPUT')" />
 ```
 Another way to validate is to use the `<validation>` tag
 Validations are being processed before any other part of the navascript. Before param declarations or includes that are above it and even **before the debug** statements. Therefor, it is recommended to put it first thing in the navascript. 

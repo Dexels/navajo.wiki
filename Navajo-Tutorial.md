@@ -286,6 +286,8 @@ If your parameter is an array of values and it's length is dynamic, you can use 
 </field>
 ```
 
+__<sqlquery.query>__ is for SELECT queries used in GET webservices and __<sqlquery.update>__ is for INSERT, DELETE and UPDATE in POST, PUT en DELETE webservices.
+
 [Go to Table of contents](#table-of-contents)
 
 # Calling a webservice

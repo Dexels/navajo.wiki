@@ -298,8 +298,7 @@ __Append__ contains the message name of the called webservice outgoing message t
 __AppendTo__  contains the message name of the calling webservice outgoing message.
 
 ```xml
-<message name="DisciplineMatchesTmp" type="array" />
-    <map.navajomap condition="Size( [/@ActivityIds] ) != 0">
+<map.navajomap condition="Size( [/@ActivityIds] ) != 0">
     <!-- parameters the webservice expects -->
     <navajomap.createproperty name="'/Input/ClubId'" value="[/@ClubId]"/>
     <navajomap.createproperty name="'/Input/ActivityIds'" value="[/@ActivityIds]"/>

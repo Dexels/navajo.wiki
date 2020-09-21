@@ -329,8 +329,7 @@ Another options is to split the query:
 <!-- replace multiple parameters the same way as in the previous example-->
 ...
 ```
-
-And a third way is to use # as a placeholder and then replace it
+And a third way is to use one placeholder ( # ) and then replace it with the output of the function that generates multiple ? placeholders
 ```xml
 ```xml
 <param name="Query">
@@ -355,8 +354,6 @@ And a third way is to use # as a placeholder and then replace it
 <!-- replace multiple parameters the same way as in the previous example-->
 ...
 ```
-
-
 __<sqlquery.query>__ is for SELECT queries used in GET webservices and __<sqlquery.update>__ is for INSERT, DELETE and UPDATE in POST, PUT en DELETE webservices.
 
 It is possible and common used to split a query to params. That way you can construct a query with conditional parts.
@@ -391,6 +388,8 @@ __AppendTo__  contains the message name of the calling webservice outgoing messa
 
 A __messagePointer__ can be used to get the references to the message and its elements. To retrieve the properties stored in the messagePointer *$property( 'PropertyName' )* is necessary.
 
+If you don't use messagePointer it is still possible to access the propetries, you will have to always use the whole path to the property though *$property( '/Result/DossierId' )*.
+
 ```xml
 <map.navajomap>
     <navajomap.createproperty name="'/Club/ClubIdentifier'" value="[/@ClubId]"/>
@@ -411,30 +410,44 @@ A __messagePointer__ can be used to get the references to the message and its el
 ### Looping over a query result set
 
 ```xml
-<sqlquery.resultSet>
-    <property name="IsMatchExists" type="boolean">
-        <expression value="true" />
-    </property>
-    <property name="MatchStatus">
-        <expression value="$columnValue('status')"/>
-    </property>        
-    <!-- you can create here messages  -->
-    <message name="Score">
-        <property name="HomeScore" type="integer">
-            <expression value="$columnValue('homescore')"/>
+<message type="array" name="Matches">
+    <sqlquery.resultSet>
+        <property name="IsMatchExists" type="boolean">
+            <expression value="true" />
         </property>
-        <property name="AwayScore" type="integer">
-            <expression value="$columnValue('awayscore')"/>
-        </property>
-    </message>
-    <!-- you can even call here another webservice -->
-    <message name="HomeTeam">
-        <map.navajomap>
-            <navajomap.createproperty name="'/Input/TeamId'" value="$../columnValue( 'hometeamid' )"/>
-            <navajomap.callwebservice name="'impl/ProcessConstructTeamMessage'" append="'/Team'" appendTo="'.'"/>
-        </map.navajomap>
-    </message>
-</sqlquery.resultSet>    
+        <property name="MatchStatus">
+            <expression value="$columnValue('status')"/>
+        </property>        
+        <!-- you can create here messages  -->
+        <message name="Score">
+            <property name="HomeScore" type="integer">
+                <expression value="$columnValue('homescore')"/>
+            </property>
+            <property name="AwayScore" type="integer">
+                <expression value="$columnValue('awayscore')"/>
+            </property>
+        </message>
+        <!-- you can even call here another webservice -->
+        <message name="HomeTeam">
+            <map.navajomap>
+                <navajomap.createproperty name="'/Input/TeamId'" value="$../columnValue( 'hometeamid' )"/>
+                <navajomap.callwebservice name="'impl/ProcessConstructTeamMessage'" append="'/Team'" appendTo="'.'"/>
+            </map.navajomap>
+        </message>
+    </sqlquery.resultSet>  
+</message>      
+```
+
+### Looping over an array message in the result 
+start with the messagePointer and then navajomap.messages
+```xml
+<navajomap.messagePointer value="'/ClubCases'" />
+<message name="CasesTmp" type="array">
+    <navajomap.messages>
+        <!-- properties -->
+        ...
+    </navajomap.messages>    
+</message>  
 ```
 
 ### Looping over an incoming message (saved to the in-doc)
@@ -447,24 +460,6 @@ A __messagePointer__ can be used to get the references to the message and its el
     </map>
   </field>
 </map.arraymessage>
-```
-
-### Looping over an outgoing message (saved to the out-doc)
-``` xml
-<map.navajomap>
-    <navajomap.callwebservice name="'discipline/ProcessQueryClubAdministrativeFees'"/>
-    <navajomap.messagePointer value="'/ClubCases'" />
-
-    <message name="CasesTmp" type="array">
-        <navajomap.messages>
-            <!-- loop over the message, declare properties for example-->
-            <property name="Amount" type="money">
-                <expression condition="!IsEmpty( $property('Amount') )" value="ToMoney( $property('Amount') )" />
-                <expression value="null" />
-            </property>
-        </navajomap.messages>
-    </message>
-</map.navajomap>    
 ```
 
 [Go to Table of contents](#table-of-contents)

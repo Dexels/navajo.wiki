@@ -40,6 +40,11 @@ Re-assigning value:
 <param name="RowId">
     <expression value="[/@RowId] + 1" />
 </param>
+...
+<!-- Reset RowId when reaching 100, this can also be done with a condtion on the expression -->
+<param name="RowId" condition="[/@RowId] &gt;= 100">
+    <expression value="0" />
+</param>
 ```
 
 ### Message
@@ -60,7 +65,7 @@ There are two types of messages: the ones that are incoming (saved to the in-doc
 Learn more about [Calling a webservice](#calling-a-webservice) and [Looping](#looping)
 
 ### Property
-Properties are declared inside a message. To refer to a property of another message use: $property('propertyname') or $../property('propertyname') depending where the property is nested.
+Properties are declared inside a message. You can refer to a property with $property('PropertyName'). This property is declared in the same map. or $../property('PropertyName') If the property is in a parent map.
 
 ``` xml
 <property name="date" direction="out">
@@ -72,6 +77,9 @@ Properties are declared inside a message. To refer to a property of another mess
     <expression value="ParseDate( FormatDate( $property('DateTime'), 'yyyy/MM/dd HH:mm', 'nl' ), 'yyyy/MM/dd HH:mm' )" />
 </property>
 ```
+propertyOrElse is only available in maps that support it.
+
+Properties in het indoc verkrijg je via [/InDoc/PropertyName]
 
 Another way to have a default value if a property doesn't exist is with __propertyOrElse__
 
@@ -81,13 +89,13 @@ Another way to have a default value if a property doesn't exist is with __proper
 </param>
 ```
 
-You can get property type with `getPropertyType('PropertyName')`. This can be useful in a condition.
+You can get property type with `GetPropertyType('PropertyName')`. This can be useful in a condition.
 
 [Go to Table of contents](#table-of-contents)
 
 # Definitions
 
-A message can be of type **definition**. In a definition you don't give the properties a value. you only define what kind of value it will be.
+In an message array we can define a definiton to the array element message with **type="definition"**. In a definition you don't give the properties a value. you only define what kind of value it will be.
 ``` xml
 <message name="ClubMembership" type="definition">
     <property name="ClubId" type="string" reference="navajo://definition/Club/ClubId"/>
@@ -96,7 +104,7 @@ A message can be of type **definition**. In a definition you don't give the prop
 </message>           
 ```
 
-A definition can extands another definition and add more proprties.
+Entity can extands another entity and add more proprties.
 ``` xml
 <message name="ClubPerson" extends="navajo://definition/Person">
     <property name="UnionId" type="string" key="true,id=club1" description="Bond id"/>
@@ -119,6 +127,7 @@ You can define an ENUM:
 [Go to Table of contents](#table-of-contents)
 
 # Includes
+
 It is good practice to put a piece of script that is being repeated in another script and include it where you would repeat it. 
 
 When you include a script it is like it is being copied to the place you include it. In the included script you can access parameters from outside but make sure you don't assume they are declared.
@@ -140,10 +149,12 @@ Conditions can contain:
 
  Examples:
  ``` xml
-<!-- the condition is the value of this boolean parameter -->
+<!-- the condition is the value of this boolean parameter 
+It is better to use &gt; and &lt; instead of > and < to avoid parsing errors. It is after all an XML-->
 <param name="Param1">
-    <expression value="Size([/@SomeArray]) != 0"/>
+    <expression value="Size([/@SomeArray]) &gt; 0"/>
 </param>
+
 ```
  ``` xml
 <param name="Param2">
@@ -162,21 +173,7 @@ Conditions can contain:
 [Go to Table of contents](#table-of-contents)
 
 # Validations
-It is possible to break the code on a condition.
-``` xml
-<break condition="IsEmpty( $userId )" /> <!-- Break if no data is found -->
-```
-You can also show an error message:
-``` xml
-<break condition="IsEmpty( [/@ClubId] )" error="'Missing ClubId'" />
-```
 
-``` xml
-<break condition="IsEmpty( $propertyOrElse('/SearchCriteria/FromDate', null) )"  
-       conditionId="'INVALID_MISSING_INPUT'" 
-       conditionDescription="GetValidationDescription('INVALID_MISSING_INPUT')" />
-```
-Another way to validate is to use the `<validation>` tag
 Validations are being processed before any other part of the navascript. Before param declarations or includes that are above it and even **before the debug** statements. Therefor, it is recommended to put it first thing in the navascript. 
 
 ``` xml
@@ -210,6 +207,31 @@ A good practice is to let codes already hint what is being checked
     </check>
 </validations>
 ```
+
+As an alternative to validation - it is possible to break the code on a condition.
+There are 3 attributes and a break behaved differently depending on the attributes you give.
+
+A break without a conditionId or error tag is simply noted in the logs and don't get noticed higher in the tree of calling web services
+``` xml
+<break condition="IsEmpty( $userId )" /> 
+```
+
+A break with error is a real crash that will also appear in the logs as such and you will also notice in the tree of calling webservices. 
+``` xml
+<break condition="IsEmpty( [/@ClubId] )" error="'Missing ClubId'" />
+```
+
+The break with conditionId behaves the same as a failing validation and typically the front end will handle and show a neat error message on the user's screen.
+``` xml
+<break condition="IsEmpty( $propertyOrElse('/SearchCriteria/FromDate', null) )"  
+       conditionId="'INVALID_MISSING_INPUT'" 
+       conditionDescription="GetValidationDescription('INVALID_MISSING_INPUT')" />
+```
+You can ignore this at any time if you use breakOnConditionError = false when calling a web service. for example
+``` xml
+<navajomap.callwebservice name="'WebserviceName'" breakOnConditionError="true" />
+```
+But usually you want to break the code and avoid a scenario that shouldn't occur. __conditionId__ is then an "expected" error that you want to catch before it causes problems further down the line.
 
 [Go to Table of contents](#table-of-contents)
 
@@ -262,7 +284,8 @@ Sometimes you need to have parameters value in the query. You write the sql quer
 <!-- replacing placeholder with value -->
 <sqlquery.addParameter value="[/@DossierId]" />
 ```
-If your parameter is an array of values and it's length is dynamic, you can use the function _ParameterList_ to create the amount of placeholders needed. Therefor you need to put the sql query in quotes. 
+If your parameter is an array of values and it's length is dynamic, you can use the function _ParameterList_ to create the amount of placeholders needed. 
+One option is to to put the sql query in quotes. 
 
 ``` xml 
 <sqlquery.query>
@@ -286,7 +309,66 @@ If your parameter is an array of values and it's length is dynamic, you can use 
 </field>
 ```
 
+Another options is to split the query:
+```xml
+<param name="Query">
+    <expression xml:space="preserve">
+        SELECT  vm.matchid
+        ,       vm.status
+        ,       vm.classname
+        ,       vm.hometeam                      AS hometeamid
+        ,       vm.awayteam                      AS awayteamid
+        ,       vm.hometeamname
+        ,       vm.awayteamname
+        FROM    vw_matches vm,
+        WHERE   vm.calendardate IS NOT NULL
+        AND     vm.matchid IN (' + ParameterList( Size( [/@ActivityIds] ) ) + ')'
+   </expression>
+</param>
+<sqlquery.query value="[/@Query] + ParameterList( Size( [/@ActivityIds] ) ) + ')'"/>        
+<!-- replace multiple parameters the same way as in the previous example-->
+...
+```
+
+And a third way is to use # as a placeholder and then replace it
+```xml
+```xml
+<param name="Query">
+    <expression xml:space="preserve">
+        SELECT  vm.matchid
+        ,       vm.status
+        ,       vm.classname
+        ,       vm.hometeam                      AS hometeamid
+        ,       vm.awayteam                      AS awayteamid
+        ,       vm.hometeamname
+        ,       vm.awayteamname
+        FROM    vw_matches vm,
+        WHERE   vm.matchid IN ( # )
+        AND     vm.calendardate IS NOT NULL  
+   </expression>
+</param>
+<param name="Query">
+    <expression value="StringFunction('replaceAll', [/@Query], '#', ParameterList( Size( [/@ActivityIds] ) ) )"/>
+</param>
+
+<sqlquery.query value="[/@Query]">
+<!-- replace multiple parameters the same way as in the previous example-->
+...
+```
+
+
 __<sqlquery.query>__ is for SELECT queries used in GET webservices and __<sqlquery.update>__ is for INSERT, DELETE and UPDATE in POST, PUT en DELETE webservices.
+
+It is possible and common used to split a query to params. That way you can construct a query with conditional parts.
+```xml
+<map.sqlquery>
+    <param name="BaseSelectPart">
+        <expression xml:space="preserve">
+            SELECT  vm.matchid
+            ,       vm.status
+            ,       vm.classname
+      
+```
 
 [Go to Table of contents](#table-of-contents)
 

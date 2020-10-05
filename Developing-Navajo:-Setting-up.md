@@ -8,13 +8,13 @@ As any open source project, we welcome community input. Here's how.
 
 ## Get Eclipse
 
-I recommend using a fresh eclipse edition.
+I recommend using a fresh eclipse edition.  (for instance: [https://www.eclipse.org/downloads/packages/release/2020-09/r/eclipse-ide-enterprise-java-developers](https://www.eclipse.org/downloads/packages/release/2020-09/r/eclipse-ide-enterprise-java-developers)
 
 You can try a new Eclipse distribution, as far as I know, it works fine, use the J2EE package, as we will be needing the PDE extensions for developing OSGi
 
 Unpack and start eclipse, use a new workspace (sharing workspaces between possibly different versions of Eclipse isn't a good idea).
 
-##Add necessary plugins to Eclipse
+## Add necessary plugins to Eclipse
 Go to Help -> Marketplace
 
 We'll need the following plugins:

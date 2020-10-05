@@ -4,11 +4,15 @@ As any open source project, we welcome community input. Here's how.
 2. If you are a github user and you think you _might_ want to push back some changes or improvements, you can fork your own clone of the navajo repository, of which you'll have total control. If you want us to include your updates in the main navajo repository, send us a pull request and we'll have a look at your changes.
 3. If you are member of the Dexels team, you should be able to push changes directly. If that fails, it probably has to do with SSH keys. Check the GitHub help, it's good.
 
+# Java Environment
+
+Currently Navojo runs on JavaSE-11, other versions or editions may work, but are not tested. Get your SDK [here](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html).
+
 # Setting up Eclipse
 
 ## Get Eclipse
 
-I recommend using a fresh eclipse edition.  (for instance: [https://www.eclipse.org/downloads/packages/release/2020-09/r/eclipse-ide-enterprise-java-developers](https://www.eclipse.org/downloads/packages/release/2020-09/r/eclipse-ide-enterprise-java-developers)
+I recommend using a fresh eclipse edition.  (for instance: [https://www.eclipse.org/downloads/packages/release/2020-09/r/eclipse-ide-enterprise-java-developers](https://www.eclipse.org/downloads/packages/release/2020-09/r/eclipse-ide-enterprise-java-developers))
 
 You can try a new Eclipse distribution, as far as I know, it works fine, use the J2EE package, as we will be needing the PDE extensions for developing OSGi
 
@@ -54,4 +58,19 @@ Eclipse will import all projects and start to build, but it will fail as the tar
  - Ok
 
 After quite a download and a full rebuild, all errors should be gone.
+
+## Building from command line with Maven
+
+First make sure you have Maven installed
+If you run on a Mac, we reccommend using Homebrew:
+```bash
+# brew install maven
+```
+Otherwise follow instructions [here](https://maven.apache.org/install.html).
+
+Then run
+```bash
+mvn -B  install -DskipTests=true -Denvironment=release -e
+```
+which should run without errors. All build artifacts are stored inside the maven repo `~/.m2`.
 

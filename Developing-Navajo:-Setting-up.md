@@ -64,13 +64,18 @@ After quite a download and a full rebuild, all errors should be gone.
 First make sure you have Maven installed
 If you run on a Mac, we reccommend using Homebrew:
 ```bash
-# brew install maven
+brew install maven
 ```
 Otherwise follow instructions [here](https://maven.apache.org/install.html).
+
+Also make sure you use the correct JDK:
+```
+export JAVA_HOME=<JAVA HOME PATH>
+```
 
 Then run
 ```bash
 mvn -B  install -DskipTests=true -Denvironment=release -e
 ```
-which should run without errors. All build artifacts are stored inside the maven repo `~/.m2`.
+which should run without errors.
 

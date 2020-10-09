@@ -8,6 +8,7 @@
 * [Calling a webservice](#calling-a-webservice)
 * [Looping](#looping)
 * [Join message](#join-message)
+* [Arrays](#arrays)
 * [Helpful functions](#helpful-functions)
 * [Debugging](#debugging)
 * [Helpful files](#helpful-files)
@@ -164,11 +165,18 @@ It is better to use &gt; and &lt; instead of > and < to avoid parsing errors. It
 ```
 ``` xml
 <param name="Param3">
-    <!-- if exists and not empty use the input param, otherwise use value out query -->
+    <!-- if exists ,not null and not empty use the input param, otherwise use value out query -->
     <expression condition="?[/Input/AnInputParam] AND !IsEmpty( [/Input/AnInputParam] )" value="[/Input/AnInputParam]"/>
     <expression value="$columnValue('QueryColumName')"/>
 </param>
+
+<param name="Param4">
+    <expression condition="ExistProperty( [/Input/AnInputParam] )" value="[/Input/AnInputParam]"/>
+    <expression value="null"/>
+</param>
 ```
+
+The difference between ```?[/PropertyName]``` and ```ExistProperty( [/PropertyName] )``` is the first one checks if a proprty exists AND is not NULL and the second checks if a property exists, the property can have the value NULL.
 
 [Go to Table of contents](#table-of-contents)
 
@@ -403,6 +411,16 @@ If you don't use messagePointer it is still possible to access the propetries, y
 </map.navajomap>
 ```
 
+__useCurrentMessage__ pass a message or messages along with all their properties to the web service we're calling. we can add and __override__ properties with `navajomap.createproperty` 
+
+```xml
+<map.navajomap useCurrentMessages="'Club,Input'">
+    <navajomap.createproperty name="'/Input/PublicMatchId'" value="[/Match/PublicMatchId]" />
+    <navajomap.callwebservice name="'clubweb/competition/match/impl/ProcessGetMatchImpl'" />
+    <navajomap.messagePointer value="'/MatchData'" />  
+    <!-- do things with the message -->     
+</map.navajomap>
+
 [Go to Table of contents](#table-of-contents)
 
 # Looping
@@ -486,6 +504,24 @@ __suppressProperties__ specify a list of property names, divided by semicolon, t
 ```
 
 [Go to Table of contents](#table-of-contents)
+
+# Arrays
+
+```Size([/@SomeArray])``` get the length of an array
+
+```[SomeArray@0/PropertyOfElement]``` refering to a specific element in the array using its place in the array
+
+example:
+
+```xml
+<property name="DressingRoomHome">
+    <expression value="[DressingRooms@0/NormalizedName]" />
+</property>
+```
+
+
+[Go to Table of contents](#table-of-contents)
+
 # Helpful functions
 
 ### SingleValueQuery 

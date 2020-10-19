@@ -65,6 +65,10 @@ There are two types of messages: the ones that are incoming (saved to the in-doc
 
 Learn more about [Calling a webservice](#calling-a-webservice) and [Looping](#looping)
 
+#### __important to know__:  
+Two or more messages with the same name are merged together by Navajo.
+
+
 ### Property
 Properties are declared inside a message. You can refer to a property with $property('PropertyName'). This property is declared in the same map. or $../property('PropertyName') If the property is in a parent map.
 
@@ -420,6 +424,7 @@ __useCurrentMessage__ pass a message or messages along with all their properties
     <navajomap.messagePointer value="'/MatchData'" />  
     <!-- do things with the message -->     
 </map.navajomap>
+```
 
 [Go to Table of contents](#table-of-contents)
 
@@ -468,16 +473,16 @@ start with the messagePointer and then navajomap.messages
 </message>  
 ```
 
-### Looping over an incoming message (saved to the in-doc)
+### Looping over a property of type selection 
+In order to return an array instead of selection with options
+
 ``` xml
-<map.arraymessage>
-  <field name="emptyMaps">
-    <!-- the reference contains the message name you want to loop over -->
-    <map ref="/MessageName">
+<!-- PropertyName is a relative path, relative to the previous pointer -->
+<navajomap.selectionPointer="'PropertyName'">
+    <map ref="selections">
         <!-- Your work can be done here -->
     </map>
-  </field>
-</map.arraymessage>
+</navajomap.selectionPointer>
 ```
 
 [Go to Table of contents](#table-of-contents)

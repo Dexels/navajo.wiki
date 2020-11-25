@@ -10,6 +10,8 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 
 [[Navajo cheat sheet]]
 
+[[Navajo Tutorial]]
+
 [[Navajo entities or REST comes to Navajo]]
 
 [[Reactive Examples]]

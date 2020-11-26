@@ -24,14 +24,14 @@ The nonblockingnavajomap adapter can be used with a specific resource. The resou
 
 The resource defines which Navajo server to use to execute the _called webservice_ on. The resource must be defined in the resources.xml config file:
 
-`
-<message name="some_navajo_server">
+`<message name="some_navajo_server">
+
     <property name="type" value="navajo"/>
     <property name="server" value="https://some-navajo-server.dexels.com/Postman"/>
     <property name="username" value="demo"/>
     <property name="password" value="demo"/>
-</message>
-`
+
+</message>`
 
 In addition the attribute `server` can be used to directly define a server:
 

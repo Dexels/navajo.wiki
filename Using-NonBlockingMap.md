@@ -47,11 +47,6 @@ The navajo instance that needs to handle the called webservice requires the foll
             <nonblocking.callwebservice name="'test/Issue515/NonBlockingMapCallee'" />
         </map.nonblocking>
 
-        <property name="response" type="string" value="OK" direction="out" />
     </message>
-
-    <methods>
-        <method name="test/Issue515/InitNonBlockingMapCaller"/>
-    </methods>
 
 </navascript>`

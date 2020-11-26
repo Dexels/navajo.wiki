@@ -14,7 +14,9 @@ The config file `navajononblockingmapadapter.cfg` supports only a single optiona
 
 The config file `navajo.enterprise.nonblockingmap.runtime.cfg` supports only a two optional properties, `topic` and `group`.
 
-# Resources
+# Alternative Navajo servers
+
+It is possible to execute the called webservice on a specific server. In this case the called webservice call is still consumed by some kafka subscriber in the defined consumer group, but the actual webservice is then redirected to the defined server. Servers can be defined in two ways, either by specifying a resource or by explictly defining a server in the nonblockingnavajomap definition.
 
 The nonblockingnavajomap adapter can be used with a specific resource. The resource that is referred to using property `resource`:
 
@@ -22,12 +24,14 @@ The nonblockingnavajomap adapter can be used with a specific resource. The resou
 
 The resource defines which Navajo server to use to execute the _called webservice_ on. The resource must be defined in the resources.xml config file:
 
-`<message name="some_navajo_server">
+`
+<message name="some_navajo_server">
     <property name="type" value="navajo"/>
     <property name="server" value="https://some-navajo-server.dexels.com/Postman"/>
     <property name="username" value="demo"/>
     <property name="password" value="demo"/>
-</message>`
+</message>
+`
 
 In addition the attribute `server` can be used to directly define a server:
 

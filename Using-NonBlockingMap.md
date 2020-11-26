@@ -6,7 +6,14 @@ It is adviced to use nonblockingmap adapter for non-blocking calls to other webs
 
 # Configuration
 In order to use the nonblockingmap the following cfg files needs to be present in the config/ folder: `navajononblockingmapadapter.cfg`
-The navajo instance that needs to handle the called webservice requires the following cfg file to be present in the config/ folder: `navajo.enterprise.nonblockingmap.runtime.cfg`
+The navajo instance that needs to handle the called webservice requires the following cfg file to be present in the config/ folder: `navajo.enterprise.nonblockingmap.runtime.cfg`.
+
+Without any configuration settings the topic that is used in Kakfa will be a default topic name. In addition, the so called _consumer group_ will also be single default one. This means that multiple consumers/subscribers to the Kafka topic will not result in duplicate service calls. For typical use cases this will suffice. In case a specific topic name or consumer group name needs to be defined this can be done in the two config files. 
+
+The config file `navajononblockingmapadapter.cfg` supports only a single optional property, `topic`. 
+
+The config file `navajo.enterprise.nonblockingmap.runtime.cfg` supports only a two optional properties, `topic` and `group`.
+
 
 # Example use
 `<navascript>

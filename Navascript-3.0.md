@@ -98,6 +98,7 @@ The language has a few fixed keywords:
 ```
 var, map, message, property
 ```
+
 The language supports a dynamic library of so called adapters. An adapter is instantiated using the `map` keyword. An adapter has properties that can be set and read. Adapter properties are read by the `$` prefix: `$columnValue('somecolumn')`. 
 
 It has three types for assignment:
@@ -105,24 +106,26 @@ It has three types for assignment:
 1. Assignment of a var, a property or an adapter "property" using `:=`: the assignment is followed by a STRING CONSTANT
 1. Assignment of an adapter property to a message. The property MUST be a list or an array.
 
-
-
 Every statement in the new language can be prefix with a so called conditional expression which has the form:
 ```
-[CONDITIONAL EXPRESSION]":"[STATEMENT]
+[CONDITIONAL EXPRESSION]":"([STATEMENT";"|[CONTEXT])
 ```
 A CONDITIONAL EXPRESSION is a familiar NAVAJO EXPRESSION that evaluates to true or false.
 
 A STATEMENT can be one of the following:
 * Setting a variable (a `param` in Navascript XML): `var [NAME]=[CONDITIONAL EXPRESSION LIST];`
-* Creating a message context: `message [NAME]([ATTRIBUTES])`
 * Creating a property with a value (can ONLY happen within a message context): `property [NAME]([ATTRIBUTES])=[CONDITIONAL EXPRESSION LIST];`
-* Creating an instance of an adapter: `map [ADAPTER NAME]([ATTRIBUTES])`
 * Setting a property of an adapter: `$[ADAPTER PROPERTY]=[CONDITIONAL EXPRESSION LIST];`
-* Assigning a 'getter' that returns an array or a list to a message: 
+
+A CONTEXT can be one of the following:
+* Top level script context.
+* Creating a message: `message [NAME]([ATTRIBUTES])"{"[CONTEXT]"}" `
+* Creating an instance of an adapter: `map [ADAPTER NAME]([ATTRIBUTES])"{"[CONTEXT]"}"`
+* Assigning a 'getter' that returns an array or a list of adapters to a message. This creates a new adapter context. 
 ```
-message [NAME]([ATTRIBUTES)]
-   $[ADAPTER PROPERTY]
+message [NAME]([ATTRIBUTES)]"{"
+   $[ADAPTER PROPERTY]"{"[CONTEXT]"}"
+   "}"
 ```
 
 A CONDITIONAL EXPRESSION LIST has the following form:

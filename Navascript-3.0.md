@@ -28,20 +28,25 @@ map sqlquery {
    !?[/TransactionContext/TransactionContext]: $datasource='sportlinkernel';
 
    var DocumentIdCondition=
-      ?[/Binary/DocumentId] && !IsEmpty( [/Binary/DocumentId] ): 'AND documentid = ?',
+      ?[/Binary/DocumentId] && !IsEmpty( [/Binary/DocumentId] ): ' AND documentid = ?',
       '';
 
    var ObjectIdCondition=
-      ?[/Binary/ObjectId] && !IsEmpty( [/Binary/ObjectId] ): 'AND TO_CHAR( objectid ) = TO_CHAR( ? )',
+      ?[/Binary/ObjectId] && !IsEmpty( [/Binary/ObjectId] ): ' AND TO_CHAR( objectid ) = TO_CHAR( ? )',
       '';
 
    var ObjectTypeCondition=
-      ?[/Binary/ObjectType] AND !IsEmpty( [/Binary/ObjectType] ): 'AND TO_CHAR( objecttype ) = TO_CHAR( ? )',
+      ?[/Binary/ObjectType] AND !IsEmpty( [/Binary/ObjectType] ): ' AND TO_CHAR( objecttype ) = TO_CHAR( ? )',
       '';
 
    var HashCondition=
-       ?[/Binary/Hash] AND !IsEmpty( [/Binary/Hash] ): 'AND TO_CHAR( hash ) = TO_CHAR( ? )',
+       ?[/Binary/Hash] AND !IsEmpty( [/Binary/Hash] ): ' AND TO_CHAR( hash ) = TO_CHAR( ? )',
        '';
+
+   var Query:=
+       SELECT hash, documentid
+                FROM   document
+                WHERE  1 = 1;
 
    $query=
       [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
@@ -50,9 +55,6 @@ map sqlquery {
    !IsEmpty( [/@HashCondition] ): $addParameter=[/Binary/Hash];
    !IsEmpty( [/@ObjectIdCondition] ): $addParameter=[/Binary/ObjectId];
    !IsEmpty( [/@ObjectTypeCondition] ): $addParameter=[/Binary/ObjectType];
-
-   var SomeConstant:=   // := is used to assign a string constant.
-     This is by default a string constant;
 
    var Hash= $rowCount != 0: $columnValue('hash'), null;
 

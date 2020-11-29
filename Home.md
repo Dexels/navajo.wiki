@@ -49,6 +49,7 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 [[Tipi table and property descriptions]]
 
 ## Roadmap
+[[Navascript 3.0]]
 
 ## Historic
 

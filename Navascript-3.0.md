@@ -49,7 +49,8 @@ map sqlquery {
                 WHERE  1 = 1;
 
    $query=
-      [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
+      [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + 
+      [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
 
    !IsEmpty( [/@DocumentIdCondition] ): $addParameter=[/Binary/DocumentId];
    !IsEmpty( [/@HashCondition] ): $addParameter=[/Binary/Hash];
@@ -60,7 +61,8 @@ map sqlquery {
 
    var DocumentId= $rowCount != 0: $columnValue('documentid'), null;
 
-   var BinstoreURL=!IsEmpty( [/@Hash] ): GetBinaryFromStore( 'binstore', [/@Bucket], [/@Hash], [/@ExpireValue] ), null;
+   var BinstoreURL=!IsEmpty( [/@Hash] ): 
+        GetBinaryFromStore( 'binstore', [/@Bucket], [/@Hash], [/@ExpireValue] ), null;
 
    var Binary=!IsEmpty( [/@BinstoreURL] ): ToBinaryFromUrl( [/@BinstoreURL] ), null; 
 

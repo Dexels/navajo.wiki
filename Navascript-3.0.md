@@ -96,6 +96,14 @@ The language has a few fixed keywords:
 ```
 var, map, message, property
 ```
+The language supports a dynamic library of so called adapters. An adapter is instantiated using the `map` keyword. An adapter has properties that can be set and read. Adapter properties are read by the `$` prefix: `$columnValue('somecolumn')`. 
+
+It has three types for assignment:
+1. Assignment of a var, a property or an adapter "property" using `=`: the assignment is followed by a CONDITIONAL EXPRESSION LIST (see below)
+1. Assignment of a var, a property or an adapter "property" using `:=`: the assignment is followed by a STRING CONSTANT
+1. Assignment of an adapter property to a message. The property MUST be a list or an array.
+
+
 
 Every statement in the new language can be prefix with a so called conditional expression which has the form:
 ```

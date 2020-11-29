@@ -99,7 +99,7 @@ The language has a few fixed keywords:
 var, map, message, property
 ```
 
-The language supports a dynamic library of so called adapters. An adapter is instantiated using the `map` keyword. An adapter has properties that can be set and read. Adapter properties are read by the `$` prefix: `$columnValue('somecolumn')`. 
+The language supports a dynamic library of so called adapters. An adapter is instantiated using the `map` keyword. An adapter has properties that can be set and read. Adapter properties are read by the `$` prefix: `$columnValue('somecolumn')`. The `$` symbol allows access to the current adapter context (see below). It is also possible to access a "parent adapter" context by using `$../` to access one parent up or `$../..` to access the parent of the parent etc.
 
 It has three types for assignment:
 1. Assignment of a var, a property or an adapter "property" using `=`: the assignment is followed by a CONDITIONAL EXPRESSION LIST (see below)
@@ -113,9 +113,9 @@ Every statement in the new language can be prefix with a so called conditional e
 A CONDITIONAL EXPRESSION is a familiar NAVAJO EXPRESSION that evaluates to true or false.
 
 A STATEMENT can be one of the following:
-* Setting a variable (a `param` in Navascript XML): `var [NAME]=[CONDITIONAL EXPRESSION LIST];`
-* Creating a property with a value (can ONLY happen within a message context): `property [NAME]([ATTRIBUTES])=[CONDITIONAL EXPRESSION LIST];`
-* Setting a property of an adapter: `$[ADAPTER PROPERTY]=[CONDITIONAL EXPRESSION LIST];`
+* Setting a variable (a `param` in Navascript XML): `var [NAME]=[CONDITIONAL EXPRESSION LIST]`
+* Creating a property with a value (can ONLY happen within a message context): `property [NAME]([ATTRIBUTES])=[CONDITIONAL EXPRESSION LIST]`
+* Setting a property of an adapter: `$[ADAPTER PROPERTY]=[CONDITIONAL EXPRESSION LIST]`
 
 A CONTEXT can be one of the following:
 * Top level script context.

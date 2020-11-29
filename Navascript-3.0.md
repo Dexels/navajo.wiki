@@ -31,20 +31,44 @@ map sqlquery {
       ?[/Binary/DocumentId] && !IsEmpty( [/Binary/DocumentId] ): 'AND documentid = ?',
       '';
 
+   var ObjectIdCondition=
+      ?[/Binary/ObjectId] && !IsEmpty( [/Binary/ObjectId] ): 'AND TO_CHAR( objectid ) = TO_CHAR( ? )',
+      '';
+
+   var ObjectTypeCondition=
+      ?[/Binary/ObjectType] AND !IsEmpty( [/Binary/ObjectType] ): 'AND TO_CHAR( objecttype ) = TO_CHAR( ? )',
+      '';
+
+   var HashCondition=
+       ?[/Binary/Hash] AND !IsEmpty( [/Binary/Hash] ): 'AND TO_CHAR( hash ) = TO_CHAR( ? )',
+       '';
+
    sqlquery.query=
       [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
 
    !IsEmpty( [/@DocumentIdCondition] ): sqlquery.addParameter=[/Binary/DocumentId];
+   !IsEmpty( [/@HashCondition] ): sqlquery.addParameter=[/Binary/Hash];
+   !IsEmpty( [/@ObjectIdCondition] ): sqlquery.addParameter=[/Binary/ObjectId];
+   !IsEmpty( [/@ObjectTypeCondition] ): sqlquery.addParameter=[/Binary/ObjectType];
 
    var SomeConstant:=   // := is used to assign a string constant.
      This is by default a string constant;
 
-   message Results {
-      sqlquery.resultset {
+   var Hash= $rowCount != 0: $columnValue('hash'), null;
+
+   var DocumentId= $rowCount != 0: $columnValue('documentid'), null;
+
+   var BinstoreURL=!IsEmpty( [/@Hash] ): GetBinaryFromStore( 'binstore', [/@Bucket], [/@Hash], [/@ExpireValue] ), null;
+
+   var Binary=!IsEmpty( [/@BinstoreURL] ): ToBinaryFromUrl( [/@BinstoreURL] ), null; 
+
+   message Binary {
          property DocumentId(type=integer,direction=out)=[/@DocumentId];
          property Hash(type=string,direction=out)=[/@Hash];
-      }
+         property Data(type=binary)=[/@Binary];
+         property BinstoreURL(type=string)=[/@BinstoreURL];
    }
+
 }
 ```
 

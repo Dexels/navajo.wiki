@@ -1,15 +1,15 @@
 # Example Navascript 3.0 script
 
 ```
-<b>var.</b>ExpireValue=
+var.ExpireValue=
   ?[/Binary/ExpireValue]: [/Binary/ExpireValue],
   60;
 
-**var.**Bucket=
+var.Bucket=
   ?[/Binary/Bucket] AND !IsEmpty( [/Binary/Bucket] ): [/Binary/Bucket],
   'REPL';
 
-**map.**sqlquery {
+map.sqlquery {
    ?[/TransactionContext/TransactionContext]: sqlquery.transactionContext=[/TransactionContext/TransactionContext];
    !?[/TransactionContext/TransactionContext]: sqlquery.datasource='sportlinkernel';
 

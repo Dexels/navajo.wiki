@@ -131,3 +131,107 @@ A CONDITIONAL EXPRESSION LIST has the following form:
 A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with the exception of:
 * AND -> &&
 * OR -> ||
+
+# The Navascript XML version of the Example Script
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<navascript author="Arjen Schoneveld" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.navajo.nl/schemas/navascript.xsd">
+
+        <!-- INPUT -->
+        <!-- /Binary/DocumentId or /Binary/ObjectId /Binary/ObjectType or /Binary/Hash -->
+        <param name="ExpireValue">
+                <expression condition="?[/Binary/ExpireValue]" value="[/Binary/ExpireValue]" />
+                <expression value="60" />
+        </param>
+        <param name="Bucket">
+                <expression condition="?[/Binary/Bucket] AND !IsEmpty( [/Binary/Bucket] )" value="[/Binary/Bucket]" />
+                <expression value="'REPL'" />
+        </param>
+
+        <!-- Query the hash (again) by using possible extra parameters -->
+        <!-- Than query from the binarystore -->
+        <map.sqlquery>
+                <sqlquery.transactionContext condition="?[/TransactionContext/TransactionContext]" value="[/TransactionContext/TransactionContext]" />
+                <sqlquery.datasource condition="!?[/TransactionContext/TransactionContext]" value="'sportlinkkernel'" />
+
+                <param name="DocumentIdCondition">
+                        <expression condition="?[/Binary/DocumentId] AND !IsEmpty( [/Binary/DocumentId] )">
+                                AND documentid = ?
+                        </expression>
+                        <expression value="''" />
+                </param>
+                <param name="ObjectIdCondition">
+                        <expression condition="?[/Binary/ObjectId] AND !IsEmpty( [/Binary/ObjectId] )">
+                                AND TO_CHAR( objectid ) = TO_CHAR( ? )
+                        </expression>
+                        <expression value="''" />
+                </param>
+                <param name="ObjectTypeCondition">
+                        <expression condition="?[/Binary/ObjectType] AND !IsEmpty( [/Binary/ObjectType] )">
+                                AND TO_CHAR( objecttype ) = TO_CHAR( ? )
+                        </expression>
+                        <expression value="''" />
+                </param>
+                <param name="HashCondition">
+                        <expression condition="?[/Binary/Hash] AND !IsEmpty( [/Binary/Hash] )">
+                                AND TO_CHAR( hash ) = TO_CHAR( ? )
+                        </expression>
+                        <expression value="''" />
+                </param>
+
+                <param name="Query">
+                        <expression xml:space="preserve">
+                SELECT hash, documentid
+                FROM   document
+                WHERE  1 = 1
+            </expression>
+                </param>
+
+                <sqlquery.query value="[/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition]" />
+                <sqlquery.addParameter condition="!IsEmpty( [/@DocumentIdCondition] )" value="[/Binary/DocumentId]" />
+                <sqlquery.addParameter condition="!IsEmpty( [/@HashCondition] )" value="[/Binary/Hash]" />
+                <sqlquery.addParameter condition="!IsEmpty( [/@ObjectIdCondition] )" value="[/Binary/ObjectId]" />
+                <sqlquery.addParameter condition="!IsEmpty( [/@ObjectTypeCondition] )" value="[/Binary/ObjectType]" />
+
+                <param name="Hash">
+                        <expression condition="$rowCount != 0" value="$columnValue('hash')" />
+                        <expression value="null" />
+                </param>
+
+                <param name="DocumentId">
+                        <expression condition="$rowCount != 0" value="$columnValue('documentid')" />
+                        <expression value="null" />
+                </param>
+
+                <!-- Get the binary/url -->
+                <param name="BinstoreURL">
+                        <expression condition="!IsEmpty( [/@Hash] )" value="GetBinaryFromStore( 'binstore', [/@Bucket], [/@Hash], [/@ExpireValue] )" />
+                        <expression value="null" />
+                </param>
+
+                <param name="Binary">
+                        <expression condition="!IsEmpty( [/@BinstoreURL] )" value="ToBinaryFromUrl( [/@BinstoreURL] )" />
+                        <expression value="null" />
+                </param>
+
+                <message name="Binary">
+                        <property name="DocumentId" type="integer" direction="out">
+                                <expression value="[/@DocumentId]" />
+                        </property>
+                        <property name="Hash" type="string" direction="out">
+                                <expression condition="[/@Binary] != null" value="[/@Hash]" />
+                                <expression value="null"/>
+                        </property>
+                        <property name="Data" type="binary" direction="out">
+                                <expression value="[/@Binary]" />
+                        </property>
+                        <property name="BinstoreURL" type="string" direction="out" subtype="uri=true">
+                                <expression condition="[/@Binary] != null" value="[/@BinstoreURL]" />
+                                <expression value="null"/>
+                        </property>
+                </message>
+
+        </map.sqlquery>
+</navascript>
+```

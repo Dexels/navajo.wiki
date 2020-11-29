@@ -120,9 +120,9 @@ A STATEMENT can be one of the following:
 
 A CONTEXT can be one of the following:
 * Top level script context.
-* Creating a message: `message [NAME]([ATTRIBUTES])"{"[CONTEXT]"}" `
-* Creating an instance of an adapter: `map [ADAPTER NAME]([ATTRIBUTES])"{"[CONTEXT]"}"`
-* Assigning a 'getter' that returns an array or a list of adapters to a message. This creates a new adapter context. 
+* A message: `message [NAME]([ATTRIBUTES])"{"[CONTEXT]"}" `
+* An instance of an adapter: `map [ADAPTER NAME]([ATTRIBUTES])"{"[CONTEXT]"}"`
+* Result of a 'getter' that returns an array or a list of adapters to a message. This creates new adapter contexts. 
 ```
 message [NAME]([ATTRIBUTES)]"{"
    $[ADAPTER PROPERTY]"{"[CONTEXT]"}"

@@ -82,10 +82,22 @@ map sqlquery {
 }
 ```
 
-# Response
+## Response
 ```json
 {
 "Binary" :  { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232", "BinstoreURL" : "http://www.binstore/3432423" },
 "BinaryResults" : [ { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232", "BinstoreURL" : "http://www.binstore/3432423" } ] 
 }
 ```
+
+# Explaining the new language
+
+## Conditionals
+Every statement in the new language can be prefix with a so called conditional expression which has the form:
+```
+[CONDITIONAL EXPRESSION]":"[STATEMENT]
+```
+A conditional expression is a familiar Navajo Expression that evaluates to true or false.
+
+A statement can be one of the following:
+* Setting a variable (a `param` in Navascript XML): `var [NAME]=[CONDITIONAL EXPRESSION LIST];`

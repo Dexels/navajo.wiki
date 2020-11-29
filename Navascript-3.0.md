@@ -76,10 +76,9 @@ map sqlquery {
    // Use resultset from sqlquery to map to array message
    message BinaryResults {
       $resultSet {
-         property DocumentId(type=integer,direction=out)=[/@DocumentId];
-         property Hash(type=string,direction=out)=[/@Hash];
-         property Data(type=binary)=[/@Binary];
-         property BinstoreURL(type=string)=[/@BinstoreURL];
+         property DocumentId(type=integer,direction=out)=$columnValue('documentid');
+         property Hash(type=string,direction=out)=$columnValue('hash');
+         property Data(type=binary)=$columnValue('data');
      }
    }
 
@@ -90,7 +89,7 @@ map sqlquery {
 ```json
 {
 "Binary" :  { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232", "BinstoreURL" : "http://www.binstore/3432423" },
-"BinaryResults" : [ { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232", "BinstoreURL" : "http://www.binstore/3432423" } ] 
+"BinaryResults" : [ { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232" } ] 
 }
 ```
 

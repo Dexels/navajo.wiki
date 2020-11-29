@@ -47,3 +47,8 @@ map sqlquery {
    }
 }
 ```
+
+# Response
+```json
+{ "Results" : [ { "DocumentId" : 87832, "Hash" : "A67BF8C" } ] }
+```

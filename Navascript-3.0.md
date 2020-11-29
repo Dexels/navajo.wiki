@@ -4,14 +4,14 @@ It has and still works pretty well. However, besides the sometimes annoying XML 
 
 I would like to introduce a new version of the Navascript language that is more based on standard language constructs. The idea behind this language is that is fully forward-, and backwards- compatible with Navascript XML modulo the syntax (...).
 
-## Example Navascript 3.0 script
+# Example Navascript 3.0 script
 
-# Request
+## Request
 ```json
   {"Binary" : { "ExpireValue" : 56, "DocumentId" : 87832 } }
 ```
 
-# The script
+## The script
 
 ```javascript
 var ExpireValue=

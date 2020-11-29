@@ -71,7 +71,7 @@ map sqlquery {
    
    // Use resultset from sqlquery to map to array message
    message BinaryResults {
-     sqlquery.resultSet {
+      $resultSet {
          property DocumentId(type=integer,direction=out)=[/@DocumentId];
          property Hash(type=string,direction=out)=[/@Hash];
          property Data(type=binary)=[/@Binary];

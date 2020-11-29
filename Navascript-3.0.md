@@ -68,11 +68,24 @@ map sqlquery {
          property Data(type=binary)=[/@Binary];
          property BinstoreURL(type=string)=[/@BinstoreURL];
    }
+   
+   // Use resultset from sqlquery to map to array message
+   message BinaryResults {
+     sqlquery.resultSet {
+         property DocumentId(type=integer,direction=out)=[/@DocumentId];
+         property Hash(type=string,direction=out)=[/@Hash];
+         property Data(type=binary)=[/@Binary];
+         property BinstoreURL(type=string)=[/@BinstoreURL];
+     }
+   }
 
 }
 ```
 
 # Response
 ```json
-{ "Results" : [ { "DocumentId" : 87832, "Hash" : "A67BF8C" } ] }
+{
+"Binary" :  { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232", "BinstoreURL" : "http://www.binstore/3432423" },
+"BinaryResults" : [ { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232", "BinstoreURL" : "http://www.binstore/3432423" } ] 
+}
 ```

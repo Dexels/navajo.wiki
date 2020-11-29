@@ -102,10 +102,19 @@ A CONDITIONAL EXPRESSION is a familiar NAVAJO EXPRESSION that evaluates to true 
 A STATEMENT can be one of the following:
 * Setting a variable (a `param` in Navascript XML): `var [NAME]=[CONDITIONAL EXPRESSION LIST];`
 * Creating a message context: `message [NAME]([ATTRIBUTES])`
-* Creating a property (can ONLY happen within a message context): `property [NAME]([ATTRIBUTES])`
+* Creating a property (can ONLY happen within a message context): `property [NAME]([ATTRIBUTES])=[CONDITIONAL EXPRESSION LIST];`
 * Creating an instance of an adapter: `map [ADAPTER NAME]([ATTRIBUTES])`
 * Assigning a 'getter' that returns an array or a list to a message: 
 ```
 message [NAME]([ATTRIBUTES)]
    $[GETTER]
 ```
+
+A CONDITIONAL EXPRESSION LIST has the following form:
+```
+([CONDITIONAL EXPRESSION]":"[NAVAJO EXPRESSION]",")*[NAVAJO EXPRESSION]";"
+```
+
+A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with the exception of:
+* AND -> &&
+* OR -> ||

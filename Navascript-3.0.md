@@ -1,7 +1,7 @@
 # Example Navascript 3.0 script
 
 ```
-**var.**ExpireValue=
+<b>var.</b>ExpireValue=
   ?[/Binary/ExpireValue]: [/Binary/ExpireValue],
   60;
 

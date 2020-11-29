@@ -22,7 +22,7 @@ map sqlquery {
 
    !IsEmpty( [/@DocumentIdCondition] ): sqlquery.addParameter=[/Binary/DocumentId];
 
-   var.SomeConstant:=   // := is used to assign a string constant.
+   var SomeConstant:=   // := is used to assign a string constant.
      This is by default a string constant;
 
    message Results {

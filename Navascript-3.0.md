@@ -92,7 +92,11 @@ map sqlquery {
 
 # Explaining the new language
 
-## Conditionals
+The language has a few fixed keywords: 
+```
+var, map, message, property
+```
+
 Every statement in the new language can be prefix with a so called conditional expression which has the form:
 ```
 [CONDITIONAL EXPRESSION]":"[STATEMENT]

@@ -1,6 +1,6 @@
 # Example Navascript 3.0 script
 
-```
+```javascript
 var ExpireValue=
   ?[/Binary/ExpireValue]: [/Binary/ExpireValue],
   60;

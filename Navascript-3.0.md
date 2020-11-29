@@ -14,7 +14,7 @@ map sqlquery {
    ?[/TransactionContext/TransactionContext]: sqlquery.transactionContext=[/TransactionContext/TransactionContext];
    !?[/TransactionContext/TransactionContext]: sqlquery.datasource='sportlinkernel';
 
-   var:DocumentIdCondition=
+   var DocumentIdCondition=
       ?[/Binary/DocumentId] && !IsEmpty( [/Binary/DocumentId] ): 'AND documentid = ?',
       '';
 

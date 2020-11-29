@@ -1,5 +1,5 @@
 # Introduction
-After many many years of faithful use it is time to send the old Navascript XML scripts for retirement.
+After many many years of loyal service it is time to send the old Navascript XML scripts for retirement.
 It has and still works pretty well. However, besides the sometimes annoying XML syntax to write code, it is too easy to create typo's that can only be discovered at runtime. The reason why this has not been a major issue up till now is due to the fact that script development supports very fast and standalone dev/test cycles. Developing a script goes hand-in-hand with testing as opposed to test first.
 
 I would like to introduce a new version of the Navascript language that is more based on standard language constructs. The idea behind this language is that is fully forward-, and backwards- compatible with Navascript XML modulo the syntax (...).

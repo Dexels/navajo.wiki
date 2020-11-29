@@ -46,10 +46,10 @@ map sqlquery {
    $query=
       [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
 
-   !IsEmpty( [/@DocumentIdCondition] ): sqlquery.addParameter=[/Binary/DocumentId];
-   !IsEmpty( [/@HashCondition] ): sqlquery.addParameter=[/Binary/Hash];
-   !IsEmpty( [/@ObjectIdCondition] ): sqlquery.addParameter=[/Binary/ObjectId];
-   !IsEmpty( [/@ObjectTypeCondition] ): sqlquery.addParameter=[/Binary/ObjectType];
+   !IsEmpty( [/@DocumentIdCondition] ): $addParameter=[/Binary/DocumentId];
+   !IsEmpty( [/@HashCondition] ): $addParameter=[/Binary/Hash];
+   !IsEmpty( [/@ObjectIdCondition] ): $addParameter=[/Binary/ObjectId];
+   !IsEmpty( [/@ObjectTypeCondition] ): $addParameter=[/Binary/ObjectType];
 
    var SomeConstant:=   // := is used to assign a string constant.
      This is by default a string constant;

@@ -130,12 +130,12 @@ message [NAME]([ATTRIBUTES)]"{"
 
 A CONDITIONAL EXPRESSION LIST has the following form:
 ```
-([CONDITIONAL EXPRESSION]":"[NAVAJO EXPRESSION]",")*[NAVAJO EXPRESSION]";"
+([CONDITIONAL EXPRESSION]":"[NAVAJO EXPRESSION]",")*[NAVAJO EXPRESSION]
 ```
 
 A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with the exception of:
-* AND -> &&
-* OR -> ||
+* `AND` -> `&&`
+* `OR` -> `||`
 
 # The Navascript XML version of the Example Script
 

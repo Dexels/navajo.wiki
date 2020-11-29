@@ -97,7 +97,15 @@ Every statement in the new language can be prefix with a so called conditional e
 ```
 [CONDITIONAL EXPRESSION]":"[STATEMENT]
 ```
-A conditional expression is a familiar Navajo Expression that evaluates to true or false.
+A CONDITIONAL EXPRESSION is a familiar NAVAJO EXPRESSION that evaluates to true or false.
 
-A statement can be one of the following:
+A STATEMENT can be one of the following:
 * Setting a variable (a `param` in Navascript XML): `var [NAME]=[CONDITIONAL EXPRESSION LIST];`
+* Creating a message context: `message [NAME]([ATTRIBUTES])`
+* Creating a property (can ONLY happen within a message context): `property [NAME]([ATTRIBUTES])`
+* Creating an instance of an adapter: `map [ADAPTER NAME]([ATTRIBUTES])
+* Assigning a 'getter' that returns an array or a list to a message: 
+```
+message [NAME]([ATTRIBUTES)]
+   $[GETTER]
+```

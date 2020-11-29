@@ -1,15 +1,15 @@
 # Example Navascript 3.0 script
 
 ```
-var.ExpireValue=
+var ExpireValue=
   ?[/Binary/ExpireValue]: [/Binary/ExpireValue],
   60;
 
-var.Bucket=
+var Bucket=
   ?[/Binary/Bucket] AND !IsEmpty( [/Binary/Bucket] ): [/Binary/Bucket],
   'REPL';
 
-map.sqlquery {
+map sqlquery {
    ?[/TransactionContext/TransactionContext]: sqlquery.transactionContext=[/TransactionContext/TransactionContext];
    !?[/TransactionContext/TransactionContext]: sqlquery.datasource='sportlinkernel';
 
@@ -25,10 +25,10 @@ map.sqlquery {
    var.SomeConstant:=   // := is used to assign a string constant.
      This is by default a string constant;
 
-   message.Results {
+   message Results {
       sqlquery.resultset {
-         property.DocumentId(type=integer,direction=out)=[/@DocumentId];
-         property.Hash(type=string,direction=out)=[/@Hash];
+         property DocumentId(type=integer,direction=out)=[/@DocumentId];
+         property Hash(type=string,direction=out)=[/@Hash];
       }
    }
 }

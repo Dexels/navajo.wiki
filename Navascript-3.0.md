@@ -3,10 +3,11 @@
 ```javascript
 var ExpireValue=
   ?[/Binary/ExpireValue]: [/Binary/ExpireValue],
+  ?[/Binary/DefaultExpire] || ?[/Binary/SomeOtherValue] : [/Binary/DefaultExpire],
   60;
 
 var Bucket=
-  ?[/Binary/Bucket] AND !IsEmpty( [/Binary/Bucket] ): [/Binary/Bucket],
+  ?[/Binary/Bucket] && !IsEmpty( [/Binary/Bucket] ): [/Binary/Bucket],
   'REPL';
 
 map sqlquery {
@@ -14,7 +15,7 @@ map sqlquery {
    !?[/TransactionContext/TransactionContext]: sqlquery.datasource='sportlinkernel';
 
    var:DocumentIdCondition=
-      ?[/Binary/DocumentId] AND !IsEmpty( [/Binary/DocumentId] ): 'AND documentid = ?',
+      ?[/Binary/DocumentId] && !IsEmpty( [/Binary/DocumentId] ): 'AND documentid = ?',
       '';
 
    sqlquery.query=

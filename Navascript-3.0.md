@@ -24,8 +24,8 @@ var Bucket=
   'REPL';
 
 map sqlquery {
-   ?[/TransactionContext/TransactionContext]: sqlquery.transactionContext=[/TransactionContext/TransactionContext];
-   !?[/TransactionContext/TransactionContext]: sqlquery.datasource='sportlinkernel';
+   ?[/TransactionContext/TransactionContext]: $transactionContext=[/TransactionContext/TransactionContext];
+   !?[/TransactionContext/TransactionContext]: $datasource='sportlinkernel';
 
    var DocumentIdCondition=
       ?[/Binary/DocumentId] && !IsEmpty( [/Binary/DocumentId] ): 'AND documentid = ?',
@@ -43,7 +43,7 @@ map sqlquery {
        ?[/Binary/Hash] AND !IsEmpty( [/Binary/Hash] ): 'AND TO_CHAR( hash ) = TO_CHAR( ? )',
        '';
 
-   sqlquery.query=
+   $query=
       [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
 
    !IsEmpty( [/@DocumentIdCondition] ): sqlquery.addParameter=[/Binary/DocumentId];

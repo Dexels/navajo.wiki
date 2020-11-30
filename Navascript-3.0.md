@@ -412,3 +412,10 @@ map.sqlquery
 
 }
 ```
+
+Feedback Stefan
+Some has already been discussed and is in the example and not to repeat Roelof.
+
+* Might wanna make var's block scoped and not script scoped. This is to avoid accidently overrides. Maybe possible const keyword?
+* Extra type information so we have better autocompletion/highlighting. Example is type = Mongo/Sql.
+* For completion in the IDE might wanna look into LSP.

@@ -55,7 +55,7 @@ map sqlquery {
                 FROM   document
                 WHERE  1 = 1;
 
-   $query=
+   $query(type=sql)=
       [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + 
       [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
 

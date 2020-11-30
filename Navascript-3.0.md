@@ -244,3 +244,162 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
         </map.sqlquery>
 </navascript>
 ```
+
+# Feeback from Roelof
+
+```
+feedback Navajo 3.0
+
+- What about the IDE? It is maybe as important as the language:
+ - refactoring
+ - code hopping
+ - syntax highlighting
+ - folding/expanding
+ - auto code completion
+ - auto formatting (really nice!)
+ - linter
+ - compile-errors while you write
+- Conversion tool between old and new would really help!
+- Dynamic attributes of properties? (for example whether it is 'in' or 'out')
+- What about property with type="selection"?
+
+- replace (CONDITIONAL:NAVAJOEXPRESSION,)*NAVAJOEXPRESSION
+ - if (CONDITIONAL) {NAVAJOEXPRESSION} else  // *
+   {NAVAJOEXPRESSION}
+- replace '$' with 'this' or 'self'?
+
+
+// var ExpireValue=
+//   ?[/Binary/ExpireValue] -> [/Binary/ExpireValue],
+//   ?[/Binary/DefaultExpire] || ?[/Binary/SomeOtherValue] -> [/Binary/DefaultExpire],
+//   60;
+
+
+var ExpireValue = 
+ if ?[/Binary/ExpireValue] {
+   [/Binary/ExpireValue]
+ } else if ?[/Binary/DefaultExpire] || ?[/Binary/SomeOtherValue] {
+   [/Binary/DefaultExpire]
+ } else {
+   60
+ }
+
+// var Bucket=
+//   ?[/Binary/Bucket] && !IsEmpty( [/Binary/Bucket] ): [/Binary/Bucket],
+//   'REPL';
+var Bucket =
+ if ?[/Binary/Bucket] && !IsEmpty([/Binary/Bucket]) {
+   [/Binary/Bucket]
+ } else {
+   'REPL'
+ }
+
+// map sqlquery {
+//    ?[/TransactionContext/TransactionContext]: $transactionContext=[/TransactionContext/TransactionContext];
+//    !?[/TransactionContext/TransactionContext]: $datasource='sportlinkernel';
+
+// use dot for autocompletion?
+map.sqlquery 
+ if ?[/TransactionContext/TransactionContext] { 
+   $transactionContext = [/TransactionContext/TransactionContext]
+ },
+ if !?[/TransactionContext/TransactionContext] {
+   $datasource = 'sportlinkkernel'
+ }
+ {
+   // var DocumentIdCondition=
+   //    ?[/Binary/DocumentId] && !IsEmpty( [/Binary/DocumentId] ): ' AND documentid = ?',
+   //    '';
+   var DocumentIdCondition = 
+     if ?[/Binary/DocumentId] && !IsEmpty([/Binary/DocumentId]) {
+       ' AND documentid = ?'
+     } else {
+       ''
+     }
+
+     // var ObjectIdCondition=
+     //    ?[/Binary/ObjectId] && !IsEmpty( [/Binary/ObjectId] ): ' AND TO_CHAR( objectid ) = TO_CHAR( ? )',
+     //    '';
+     // 
+     // var ObjectTypeCondition=
+     //    ?[/Binary/ObjectType] AND !IsEmpty( [/Binary/ObjectType] ): ' AND TO_CHAR( objecttype ) = TO_CHAR( ? )',
+     //    '';
+     // 
+     // var HashCondition=
+     //     ?[/Binary/Hash] AND !IsEmpty( [/Binary/Hash] ): ' AND TO_CHAR( hash ) = TO_CHAR( ? )',
+     //     '';
+
+     // why the := notation?
+     var Query :=
+         SELECT hash, documentid
+                  FROM   document
+                  WHERE  1 = 1;
+
+
+     $query=
+        [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + 
+        [/@ObjectIdCondition] + '\n' + [/@ObjectTypeCondition];
+
+     if !IsEmpty([/@DocumentIdCondition]) {
+       $addParameter = [/Binary/DocumentId]
+     }
+     if !IsEmpty([/@HashCondition]) {
+       $addParameter = [/Binary/Hash]
+     }
+     // !IsEmpty( [/@DocumentIdCondition] ): $addParameter=[/Binary/DocumentId];
+     // !IsEmpty( [/@HashCondition] ): $addParameter=[/Binary/Hash];
+     // !IsEmpty( [/@ObjectIdCondition] ): $addParameter=[/Binary/ObjectId];
+     // !IsEmpty( [/@ObjectTypeCondition] ): $addParameter=[/Binary/ObjectType];
+
+     var Hash = if $rowCount != 0 {
+       $columnValue('hash')
+     } else {
+       null
+     }
+
+     // var DocumentId= $rowCount != 0: $columnValue('documentid'), null;
+     // 
+     // var BinstoreURL=!IsEmpty( [/@Hash] ): 
+     //      GetBinaryFromStore( 'binstore', [/@Bucket], [/@Hash], [/@ExpireValue] ), null;
+     // 
+     // var Binary=!IsEmpty( [/@BinstoreURL] ): ToBinaryFromUrl( [/@BinstoreURL] ), null; 
+
+     // message Binary {
+     //       property DocumentId(type=integer,direction=out)=[/@DocumentId];
+     //       property Hash(type=string,direction=out)=[/@Hash];
+     //       property Data(type=binary)=[/@Binary];
+     //       property BinstoreURL(type=string)=[/@BinstoreURL];
+     // }
+
+     // omit message and property keywords?
+     "Binary" {
+       integer out "DocumentId" = [/@DocumentId]
+       string out "Hash" = [/@Hash]
+       binary "Data" = [/@Binary]
+       string "BinstoreURL" = [/@BinstoreURL]
+     }
+
+     // Use resultset from sqlquery to map to array message
+     // message BinaryResults {
+     //    $resultSet {
+     //       property DocumentId(type=integer,direction=out)=$columnValue('documentid');
+     //       property Hash(type=string,direction=out)=$columnValue('hash');
+     //       property Data(type=binary)=$columnValue('data');
+     //   }
+     // }
+     message array "BinaryResults" {
+       $resultSet {
+         property integer out "DocumentId" = $columnValue('documentid')
+         property string out "Hash" = $columnValue('hash')
+         property binary "Data" = $columnValue('data')
+       }
+     }
+
+ }
+
+
+
+
+
+}
+```

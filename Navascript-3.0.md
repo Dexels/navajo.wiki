@@ -413,7 +413,8 @@ map.sqlquery
 }
 ```
 
-Feedback Stefan
+# Feedback Stefan
+
 Some has already been discussed and is in the example and not to repeat Roelof.
 
 * Might wanna make var's block scoped and not script scoped. This is to avoid accidently overrides. Maybe possible const keyword?

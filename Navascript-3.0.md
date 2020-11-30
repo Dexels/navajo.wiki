@@ -18,7 +18,7 @@ I would like to introduce a new version of the Navascript language that is more 
 
 ```javascript
 var ExpireValue=
-  ?[/Binary/ExpireValue]: [/Binary/ExpireValue],
+  ?[/Binary/ExpireValue] : [/Binary/ExpireValue],
   ?[/Binary/DefaultExpire] || ?[/Binary/SomeOtherValue] : [/Binary/DefaultExpire],
   60;
 

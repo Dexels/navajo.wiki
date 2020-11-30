@@ -26,7 +26,7 @@ var Bucket=
   ?[/Binary/Bucket] && !IsEmpty( [/Binary/Bucket] ): [/Binary/Bucket],
   'REPL';
 
-map sqlquery {
+map.sqlquery {
    ?[/TransactionContext/TransactionContext]: $transactionContext=[/TransactionContext/TransactionContext];
    !?[/TransactionContext/TransactionContext]: $datasource='sportlinkernel';
 

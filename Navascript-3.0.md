@@ -26,6 +26,10 @@ var Bucket=
   ?[/Binary/Bucket] && !IsEmpty( [/Binary/Bucket] ): [/Binary/Bucket],
   'REPL';
 
+[/Tenant/Name] == 'KNVB' : {
+   // example conditional block
+}
+
 map sqlquery {
    ?[/TransactionContext/TransactionContext]: $transactionContext=[/TransactionContext/TransactionContext];
    !?[/TransactionContext/TransactionContext]: $datasource='sportlinkernel';

@@ -27,7 +27,12 @@ var Bucket=
   'REPL';
 
 [/Tenant/Name] == 'KNVB' : {
-   // example conditional block
+   // example conditional block for KNVB
+},
+[/Tenant/Name] == 'KNKV' : {
+   // example conditional block for KNKV
+},{
+  // default block
 }
 
 map sqlquery {

@@ -19,6 +19,8 @@ A major advantage of moving forward to this new Navascript language is the "easi
 ## The script
 
 ```javascript
+include include/Globals
+
 var ExpireValue=
   ?[/Binary/ExpireValue] : [/Binary/ExpireValue],
   ?[/Binary/DefaultExpire] || ?[/Binary/SomeOtherValue] : [/Binary/DefaultExpire],
@@ -123,7 +125,7 @@ The only "problematic" loop is the outdoc. In general, there is currently not a 
 
 The language has a few fixed keywords: 
 ```
-var, map, message, property
+var, map, message, property, include
 ```
 
 The language supports a dynamic library of so called adapters. An adapter is instantiated using the `map` keyword. An adapter has properties that can be set and read. Adapter properties are read by the `$` prefix: `$columnValue('somecolumn')`. The `$` symbol allows access to the current adapter context (see below). It is also possible to access a "parent adapter" context by using `$../` to access one parent up or `$../..` to access the parent of the parent etc.

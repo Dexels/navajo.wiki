@@ -94,6 +94,16 @@ There are two types of messages the ones that are incoming (saved to the in-doc)
 
 ### In-doc Looping
 ``` xml
+    <message name="ProcessedArray">
+        <map ref="[/MessageName]">
+            <property name="ProcessedValue">
+                <expression value="[SomeValue] + ' has been processed'"/>
+            </property>
+        </map>
+    </message>
+```
+Or
+``` xml
 <map.arraymessage>
   <field name="emptyMaps">
     <!-- the reference contains the message name you want to loop over -->

@@ -420,3 +420,28 @@ Some has already been discussed and is in the example and not to repeat Roelof.
 * Might wanna make var's block scoped and not script scoped. This is to avoid accidently overrides. Maybe possible const keyword?
 * Extra type information so we have better autocompletion/highlighting. Example is type = Mongo/Sql.
 * For completion in the IDE might wanna look into LSP.
+
+# Feedback Marte
+
+I am going to not take into account other feedback given.
+
+### Is this the right time? 
+First a major point for me. You want to go to Navajo 3.0 while we still have 1.0 (tsl) instances, and not all constructions used in tsl are possible in navascript (2.0)? I think you are too fast and should ensure we are completely onto 2.0 before designing 3.0. Experience shows that there will not be a massive conversion project to rewrite which means you are asking people to support three different styles alongside each other. Two is possible, three is a no-go for me.
+
+### Request and response 
+You are going JSON style. I understand the thought but we have already noticed that there are limitations to this. For both I would meticulously check if you can communicate all current property types (and expect problems), and for the response you are never going to be able to output a selection property. Selection properties are a necessary evil that need to be supported, too many scripts depend on this!
+
+### If/then/else construction
+You have an if/then/else construction using : and ,. I didn't find this to be readable, even after understanding the construction. I'd suggest following Java with ? and : instead, or as suggested above the literal keywords if, then and else.
+
+### $ as access to the Adapter
+You are using $ for all access to the adapter, both getting a value ($transactionContext) as well as setting it (again $transactionContext). I really like how the current Navascript differentiates between setting and getting and would like that to be a lot clearer than you designed it right now. So you cannot accidentally mix up a setting with a getting. So another character for setting to an adapter?
+
+### The use of :=
+Initially I didn't get the difference between := and = when reading the example script. Then the explanation followed and I understood. But I dislike this choice a lot. The difference between an expression and a non-expression (which can be a number too, or a double, or a date, not just a string!) should be in the expression, not in the assignment operator. So just use quotes or something in that vein. As an added complication, using := for this means we will be using all three assignment/comparison operators :=, = and ==. There are languages using the first two (assignment :=, comparison =) and other languages using the latter two (assignment =, comparison ==) and if you use all three, people are guaranteed to make mistakes there.
+
+### Loop construction missing
+The current navascript has a big problem in my eyes where your loop construction depends on where your information is coming from. If you come from the indoc you are using map.arraymessage, if you come from a sql query it is sqlquery.resultSet, from a just executed script navajomap.messages, from an already existing message on the outdoc map.joinmessage. I understand why this is like this right now but would like to see a consolidation in techniques (just using the same name in the different maps would help a ton) and view this as a missed opportunity in a Navascript 3.0. 
+
+### Feedback of others
+I totally agree with Roelof that the IDE should be taken into account. In the end the current difficulties with developing navascript do not just stem from the language, but also from the xsd not being up to date (it is significantly old) and not being able to be updated easily with new adapter definitions. First priority should be to ensure code completion in one form or another is and will be supported with any change to the server you are running.

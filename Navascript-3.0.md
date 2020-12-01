@@ -7,7 +7,7 @@ It has and still works pretty well. However, besides the sometimes annoying XML 
 
 I would like to introduce a new version of the Navascript language that is more based on standard language constructs. The idea behind this language is that is fully forward-, and backwards- compatible with Navascript XML modulo the syntax (...).
 
-An major advantage of moving forward to this new Navascript language is the "easier" support for creating an IDE, using e.g. a language server in VSC, that support code highlighting and code completion. Code completion would use the loaded adapters and loaded functions. Hence, this means that it will no longer be needed to support a very cumbersome XSD. Support for Navajo Expression language will also be included that will result in syntax error highlighting as well. All these features will drastically minimise "develop time" errors.
+A major advantage of moving forward to this new Navascript language is the "easier" support for creating an IDE, using e.g. a language server in VSC, that support code highlighting and code completion. Code completion would use the loaded adapters and loaded functions. Hence, this means that it will no longer be needed to support a very cumbersome XSD. Support for Navajo Expression language will also be included that will result in syntax error highlighting as well. All these features will drastically minimise "develop time" errors.
 
 # Example Navascript 3.0 script
 

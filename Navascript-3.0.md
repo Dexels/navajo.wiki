@@ -106,6 +106,18 @@ map sqlquery {
 "BinaryResults" : [ { "DocumentId" : 87832, "Hash" : "A67BF8C", "Data" : "jkhw3nx123nxi232" } ] 
 }
 ```
+# Thoughts about if/else
+It has been suggested to use if/else keywords including {} to indicate the expression blocks. Personally I am not in favor of this because in normal programming languages if/else is used to conditionally program full program blocks. In the case of Navascript it is ONLY used to conditionally evaluate an expression (behind the ":" character). Hence, using full fledged "{}" blocks seems too verbose to me. But I realise that it is a matter of taste.
+
+# Thoughts about loops
+Loop should be implicit in the language like it currently is. There are four types of loops:
+
+* Looping over List type field from as a getter from an adapter. This construction is done by using a `<map ref="$field">` or `<map.field>`.
+* Looping over an array message from the indoc. This construction is done by using a `<map ref="[/Array]">` or `<map.arraymessage>`
+* Looping over an array message from an outdoc. This construction is supported by a `<map.joinmessage>`
+* Looping over the values of a selection property
+
+Some thought needs to be put whether we can 
 
 # Explaining the new language
 

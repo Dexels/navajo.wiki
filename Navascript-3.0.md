@@ -19,7 +19,7 @@ A major advantage of moving forward to this new Navascript language is the "easi
 ## The script
 
 ```javascript
-include include/Globals
+include constants/Globals
 
 var ExpireValue=
   ?[/Binary/ExpireValue] : [/Binary/ExpireValue],

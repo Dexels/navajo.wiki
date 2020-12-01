@@ -55,10 +55,10 @@ map sqlquery {
        ?[/Binary/Hash] AND !IsEmpty( [/Binary/Hash] ): ' AND TO_CHAR( hash ) = TO_CHAR( ? )',
        '';
 
-   var Query:=
-       SELECT hash, documentid
+   var Query=
+       'SELECT hash, documentid
                 FROM   document
-                WHERE  1 = 1;
+                WHERE  1 = 1';
 
    $query(type=sql)=
       [/@Query] + '\n' + [/@DocumentIdCondition] + '\n' + [/@HashCondition] + '\n' + 

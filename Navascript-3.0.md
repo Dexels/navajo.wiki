@@ -119,7 +119,7 @@ Loop should be implicit in the language like it currently is. There are 4 types 
 * Looping over the values of a selection property. This can be achieved by `<map ref="[/SomeMessage/SomeSelectionProperty]">`.
 * Looping over an array message from an outdoc. This construction is supported by a `<map.joinmessage>`.
 
-The only "problematic" loop is the outdoc. In general, there is currently not a language supported way to access outdoc data. This can only be achieved by resorting to functions or adapters. On the other hand, accessing outdoc properties can also be considered back practice, because it prevents a streaming definition of a script. 
+The only "problematic" loop is the outdoc. In general, there is currently not a language supported way to access outdoc data. This can only be achieved by resorting to functions or adapters. On the other hand, accessing outdoc properties can also be considered bad practice, because it prevents a streaming definition of a script. 
 
 # Explaining the new language
 

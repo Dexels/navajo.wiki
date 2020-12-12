@@ -461,3 +461,439 @@ The current navascript has a big problem in my eyes where your loop construction
 
 ### Feedback of others
 I totally agree with Roelof that the IDE should be taken into account. In the end the current difficulties with developing navascript do not just stem from the language, but also from the xsd not being up to date (it is significantly old) and not being able to be updated easily with new adapter definitions. First priority should be to ensure code completion in one form or another is and will be supported with any change to the server you are running.
+
+# A Try 
+
+```javascript
+include external/mongo/user/include/IncludeUserDataParams
+
+var PeriodId = 
+	if $exists('PeriodId') AND GetSelectedValue($propertyObject('PeriodId')) != '-1' then GetSelectedValue($propertyObject('PeriodId'))
+	if $exists('Period') then GetSelectedValue($propertyObject('Period'))
+	else  -1;
+
+
+map.navajomap(useCurrentOutDoc=true) {
+
+	$createproperty(name='/MatchEvents/MatchId',value=[/CountMatchEvents/MatchId]);
+	$performOrderBy = true;
+
+	$callwebservice(name='matchreport/entity/ProcessQueryMatchEvents',append='/');
+	$messagePointer(value='/MatchEvents/MatchEvent');
+
+	message "MatchEventCards" (orderby='OffsetTime' ) {
+
+
+		$messages(filter=$property('TypeOfEvent') == 4 OR $property('TypeOfEvent') == 5) {
+
+			property "PersonId"  = $property('PersonId');
+
+			property "Name"  = $property('Name');
+
+			property "TypeOfEventId"  = $property('TypeOfEvent');
+
+			property "TypeOfEvent"  = 
+				if [/__globals__/ApplicationInstance] == 'KNVB' AND $property('RoleId') != 'PLAYER_DEFAULT' then Lookup('SendOffTeamOfficial')
+				else  GetSelectedName($propertyObject('TypeOfEvent'));
+
+			property "ChargeCodeId"  = $property('ChargeCodeId');
+
+			property "ChargeCodeDescription" (length:6,type:string,direction:in) = 
+				if !IsEmpty($property('ChargeCodeId')) then SingleValueQuery('sportlinkkernel:SELECT code FROM disciplinechargecode WHERE chargecodeid = ?', $property('ChargeCodeId')) 
+				else  '';
+
+			property "Team"  = $property('TeamName');
+
+			var PeriodId = 
+				if $exists('PeriodId') AND GetSelectedValue($propertyObject('PeriodId')) != '-1' then GetSelectedValue($propertyObject('PeriodId'))
+				if $exists('Period') then GetSelectedValue($propertyObject('Period'))
+				else  -1;
+
+			var PeriodId = -1;
+
+			property "Period"  = MongoFetchCodeTable('mongoreplicate', 'MATCH_EVENT_PERIOD', '' + [/@PeriodId], [/@UserLanguage]);
+
+			property "PeriodId"  = [/@PeriodId];
+
+			property "MatchId" (length:8,description:Wedstrijdnummer,type:integer,direction:out) = [/CountMatchEvents/MatchId];
+
+			property "EventId" (length:8,description:Gebeurtenisnummer,type:integer,direction:out) = 1;
+
+			property "OffsetTime" (length:8,description:Offset tijd,type:string,direction:in) = $property('OffsetTime');
+
+			property "PersonName" (type:string,direction:out) = $property('Name');
+
+			property "FormattedName" (description:Naam geformatteerd,type:string,direction:out) = $property('Name');
+
+			property "TeamId" (type:string,direction:out) = $property('TeamId');
+
+		}
+
+	}
+
+
+	message "MatchEventReplacements" (orderby='OffsetTime' ) {
+
+
+		$messages(filter=$property('TypeOfEvent') == 9 OR $property('TypeOfEvent') == 10) {
+
+			property "PersonId"  = $property('PersonId');
+
+			property "FullName"  = 
+				if $property('TypeOfEvent') == '10' then 'uit: ' + IfElse($property('ShirtNumber') != null, $property('ShirtNumber') + ': ', '') + $property('Name') + ' in: ' + IfElse($property('OtherPersonShirtNumber') != null, $property('OtherPersonShirtNumber') + ': ', '') + $property('OtherPersonName')
+				else  $property('Name');
+
+			property "Team"  = $property('TeamName');
+
+			var PeriodId = 
+				if $exists('PeriodId') AND GetSelectedValue($propertyObject('PeriodId')) != '-1' then GetSelectedValue($propertyObject('PeriodId'))
+				if $exists('Period') then GetSelectedValue($propertyObject('Period'))
+				else  -1;
+
+			var PeriodId = -1;
+
+			property "Period"  = MongoFetchCodeTable('mongoreplicate', 'MATCH_EVENT_PERIOD', '' + [/@PeriodId], [/@UserLanguage]);
+
+			property "PeriodId"  = [/@PeriodId];
+
+			property "TypeOfEventId"  = $property('TypeOfEvent');
+
+			property "TypeOfEvent"  = $property('TypeOfEvent');
+
+			property "MatchId" (length:8,description:Wedstrijdnummer,type:integer,direction:out) = [/CountMatchEvents/MatchId];
+
+			property "EventId" (length:8,description:Gebeurtenisnummer,type:integer,direction:out) = 1;
+
+			property "OtherPersonId" (length:8,description:Wissel persoonscode,type:integer,direction:out) = $property('OtherPersonId');
+
+			property "OffsetTime" (length:8,description:Offset tijd,type:string,direction:in) = $property('OffsetTime');
+
+			property "PersonName" (type:string,direction:out) = $property('Name');
+
+			property "FormattedName" (description:Naam geformatteerd,type:string,direction:out) = $property('Name');
+
+			property "OtherPersonName" (type:string,direction:out) = $property('OtherPersonName');
+
+			property "FormattedOtherName" (description:Naam geformatteerd,type:string,direction:out) = $property('OtherPersonName');
+
+			property "TeamId" (type:string,direction:out) = $property('TeamId');
+
+		}
+
+	}
+
+
+	message "MatchEventGoals" (orderby='OffsetTime' ) {
+
+
+		$messages(filter=($property('PeriodId') != 17 AND $property('Period') != 17) AND ($property('TypeOfEvent') == 6 OR $property('TypeOfEvent') == 7 OR $property('TypeOfEvent') == 0 OR $property('TypeOfEvent') == 401 OR $property('TypeOfEvent') == 402 OR $property('TypeOfEvent') == 403)) {
+
+			property "MatchId" (length:8,description:Wedstrijdnummer,type:integer,direction:out) = [/CountMatchEvents/MatchId];
+
+			property "EventId" (length:8,description:Gebeurtenisnummer,type:integer,direction:out) = 1;
+
+			property "PersonId"  = $property('PersonId');
+
+			property "Name"  = $property('Name');
+
+			property "FormattedName" (description:Naam geformatteerd,type:string,direction:out) = $property('Name');
+
+			property "OffsetTime" (length:8,description:Offset tijd,type:string,direction:in) = $property('OffsetTime');
+
+			var PeriodId = 
+				if $exists('PeriodId') AND GetSelectedValue($propertyObject('PeriodId')) != '-1' then GetSelectedValue($propertyObject('PeriodId'))
+				if $exists('Period') then GetSelectedValue($propertyObject('Period'))
+				else  -1;
+
+			var PeriodId = -1;
+
+			property "PeriodId"  = [/@PeriodId];
+
+			property "Period"  = MongoFetchCodeTable('mongoreplicate', 'MATCH_EVENT_PERIOD', '' + [/@PeriodId], [/@UserLanguage]);
+
+			property "TypeOfEventId"  = $property('TypeOfEvent');
+
+			property "TypeOfEvent"  = GetSelectedName($propertyObject('TypeOfEvent'));
+
+			property "Team"  = $property('TeamName');
+
+			property "TeamId" (type:string,direction:out) = $property('TeamId');
+
+		}
+
+	}
+
+	var HomeScore = 0;
+
+	var AwayScore = 0;
+
+	var OrderBy = 
+		if [/__globals__/ApplicationInstance] == 'KNVB' then 'Period,PeriodId,OffsetTime,OffsetExtraTime'
+		else  'OffsetTime';
+
+
+	map.navajomap(useCurrentMessages='MatchEvents') {
+
+		$performOrderBy = true;
+
+		$createproperty(name='/Input/OrderBy',value=[/@OrderBy]);
+		$callwebservice(name='matchreport/ProcessSortMatchEventsForScores');
+		$messagePointer(value='/MatchEvents');
+
+		message "Scores"  {
+
+
+			$messages(filter=($property('PeriodId') != 17 AND $property('Period') != 17) AND ($property('TypeOfEvent') == 0 OR $property('TypeOfEvent') == 6 OR $property('TypeOfEvent') == 7 OR $property('TypeOfEvent') == 401 OR $property('TypeOfEvent') == 402 OR $property('TypeOfEvent') == 403)) {
+
+				property "PersonId" (type:string,direction:out) = $property('PersonId');
+
+				property "FullName" (type:string,direction:out) = $property('Name');
+
+				property "Team" (type:string,direction:out) = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] then 'HOMETEAM'
+					else  'AWAYTEAM';
+
+				var PeriodId = $property('PeriodId');
+
+				var PeriodName = MongoFetchCodeTable('mongoreplicate', 'MATCH_EVENT_PERIOD', '' + [/@PeriodId], [/@UserLanguage]);
+
+				property "When" (type:string,direction:out) = 
+					if $property('TypeOfEvent') == 7 then [/@PeriodName] + ' (' + $property('OffsetTime') + '\\\') [ED]'
+					if $property('TypeOfEvent') == 0 then [/@PeriodName] + ' (' + $property('OffsetTime') + '\\\') [PEN]'
+					else  [/@PeriodName] +  ' (' + $property('OffsetTime') + '\\\')';
+
+				var HomeScore = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 403 then [/@HomeScore] + 3
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 402 then [/@HomeScore] + 2
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') != 7 then [/@HomeScore] + 1
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 7 then [/@HomeScore] + 1
+					else  [/@HomeScore];
+
+				var AwayScore = 
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 403 then [/@AwayScore] + 3
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 402 then [/@AwayScore] + 2
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') != 7 then [/@AwayScore] + 1
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 7 then [/@AwayScore] + 1
+					else  [/@AwayScore];
+
+				property "Score" (type:string,direction:out) = [/@HomeScore] + ' - ' + [/@AwayScore];
+
+				property "OffsetTime" (length:8,description:Offset tijd,type:string,direction:in) = $property('OffsetTime');
+
+				property "PeriodId" (type:integer,direction:out) = [/@PeriodId];
+
+				property "Period" (type:string,direction:out) = [/@PeriodName];
+
+				property "TypeOfEvent" (type:integer,direction:out) = ToInteger( $property('TypeOfEvent') );
+
+			}
+
+		}
+
+		var HomeRedCardCount = 0;
+
+		var AwayRedCardCount = 0;
+
+		var HomeYellowCardCount = 0;
+
+		var AwayYellowCardCount = 0;
+
+		var HomeSubstitutionCount = 0;
+
+		var AwaySubstitutionCount = 0;
+
+		var HomeTimePenaltyCount = 0;
+
+		var AwayTimePenaltyCount = 0;
+
+		var HomeScore = 0;
+
+		var AwayScore = 0;
+
+		var HomeScoreHalfTime = 0;
+
+		var AwayScoreHalfTime = 0;
+
+		var HomeScoreSecondHalf = 0;
+
+		var AwayScoreSecondHalf = 0;
+
+		var HomeScoreFirstExt = 0;
+
+		var AwayScoreFirstExt = 0;
+
+		var HomeScoreSecondExt = 0;
+
+		var AwayScoreSecondExt = 0;
+
+		var HomeScorePenaltySeries = 0;
+
+		var AwayScorePenaltySeries = 0;
+
+		var HasPenaltySeries = false;
+
+		var HasSecondExtention = false;
+
+		var HasFirstExtention = false;
+
+		var ChargeCodeFormsRequired = false;
+
+
+		message "Count" (mode:ignore_) {
+
+
+			$messages(filter=null) {
+
+				var HomeRedCardCount = [/@HomeRedCardCount] + 1;
+
+				var AwayRedCardCount = [/@AwayRedCardCount] + 1;
+
+				var HomeYellowCardCount = [/@HomeYellowCardCount] + 1;
+
+				var AwayYellowCardCount = [/@AwayYellowCardCount] + 1;
+
+				var HomeSubstitutionCount = [/@HomeSubstitutionCount] + 1;
+
+				var AwaySubstitutionCount = [/@AwaySubstitutionCount] + 1;
+
+				var HomeTimePenaltyCount = [/@HomeTimePenaltyCount] + 1;
+
+				var AwayTimePenaltyCount = [/@AwayTimePenaltyCount] + 1;
+
+				var HomeScore = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 403 then [/@HomeScore] + 3
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 402 then [/@HomeScore] + 2
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') != 7 then [/@HomeScore] + 1
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 7 then [/@HomeScore] + 1
+					else  [/@HomeScore];
+
+				var AwayScore = 
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 403 then [/@AwayScore] + 3
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 402 then [/@AwayScore] + 2
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') != 7 then [/@AwayScore] + 1
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 7 then [/@AwayScore] + 1
+					else  [/@AwayScore];
+
+				var HomeScoreHalfTime = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') != 7 then [/@HomeScoreHalfTime] + 1
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 7 then [/@HomeScoreHalfTime] + 1
+					else  [/@HomeScoreHalfTime];
+
+				var AwayScoreHalfTime = 
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') != 7 then [/@AwayScoreHalfTime] + 1
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 7 then [/@AwayScoreHalfTime] + 1
+					else  [/@AwayScoreHalfTime];
+
+				var HomeScoreSecondHalf = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') != 7 then [/@HomeScoreSecondHalf] + 1
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 7 then [/@HomeScoreSecondHalf] + 1
+					else  [/@HomeScoreSecondHalf];
+
+				var AwayScoreSecondHalf = 
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') != 7 then [/@AwayScoreSecondHalf] + 1
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 7 then [/@AwayScoreSecondHalf] + 1
+					else  [/@AwayScoreSecondHalf];
+
+				var HomeScoreFirstExt = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') != 7 then [/@HomeScoreFirstExt] + 1
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 7 then [/@HomeScoreFirstExt] + 1
+					else  [/@HomeScoreFirstExt];
+
+				var AwayScoreFirstExt = 
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') != 7 then [/@AwayScoreFirstExt] + 1
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 7 then [/@AwayScoreFirstExt] + 1
+					else  [/@AwayScoreFirstExt];
+
+				var HomeScoreSecondExt = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') != 7 then [/@HomeScoreSecondExt] + 1
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') == 7 then [/@HomeScoreSecondExt] + 1
+					else  [/@HomeScoreSecondExt];
+
+				var AwayScoreSecondExt = 
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] AND $property('TypeOfEvent') != 7 then [/@AwayScoreSecondExt] + 1
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] AND $property('TypeOfEvent') == 7 then [/@AwayScoreSecondExt] + 1
+					else  [/@AwayScoreSecondExt];
+
+				var HomeScorePenaltySeries = 
+					if $property('TeamId') == [/CountMatchEvents/HomeTeamId] then [/@HomeScorePenaltySeries] + 1
+					else  [/@HomeScorePenaltySeries];
+
+				var AwayScorePenaltySeries = 
+					if $property('TeamId') == [/CountMatchEvents/AwayTeamId] then [/@AwayScorePenaltySeries] + 1
+					else  [/@AwayScorePenaltySeries];
+
+				var HasPenaltySeries = true;
+
+				var HasSecondExtention = true;
+
+				var HasFirstExtention = true;
+
+				var ChargeCodeId = $property('ChargeCodeId');
+
+				include include/chargecodeform/MapChargeCodeIdToFormId
+
+				var ChargeCodeFormsRequired = [/@ChargeCodeFormsRequired] OR [/@FormId] != null;
+
+			}
+
+		}
+
+
+		message "CountMatchEvents"  {
+
+			property "HomeRedCardCount"  = [/@HomeRedCardCount];
+
+			property "AwayRedCardCount"  = [/@AwayRedCardCount];
+
+			property "HomeYellowCardCount"  = [/@HomeYellowCardCount];
+
+			property "AwayYellowCardCount"  = [/@AwayYellowCardCount];
+
+			property "HomeSubstitutionCount"  = [/@HomeSubstitutionCount];
+
+			property "AwaySubstitutionCount"  = [/@AwaySubstitutionCount];
+
+			property "HomeTimePenaltyCount" (direction:out) = [/@HomeTimePenaltyCount];
+
+			property "AwayTimePenaltyCount" (direction:out) = [/@AwayTimePenaltyCount];
+
+			property "HomeScore" (description:Thuis,type:integer,direction:out) = [/@HomeScore];
+
+			property "AwayScore" (description:Uit,type:integer,direction:out) = [/@AwayScore];
+
+			property "HomeScoreHalfTime" (description:Thuis,type:integer,direction:out) = [/@HomeScoreHalfTime];
+
+			property "AwayScoreHalfTime" (description:Uit,type:integer,direction:out) = [/@AwayScoreHalfTime];
+
+			property "HomeScoreSecondHalf" (description:Thuis,type:integer,direction:out) = [/@HomeScoreSecondHalf];
+
+			property "AwayScoreSecondHalf" (description:Uit,type:integer,direction:out) = [/@AwayScoreSecondHalf];
+
+			property "HomeScoreFirstExt" (description:Thuis,type:integer,direction:out) = [/@HomeScoreFirstExt];
+
+			property "AwayScoreFirstExt" (description:Uit,type:integer,direction:out) = [/@AwayScoreFirstExt];
+
+			property "HomeScoreSecondExt" (description:Thuis,type:integer,direction:out) = [/@HomeScoreSecondExt];
+
+			property "AwayScoreSecondExt" (description:Uit,type:integer,direction:out) = [/@AwayScoreSecondExt];
+
+			property "HomeScorePenaltySeries" (description:Thuis,type:integer,direction:out) = [/@HomeScorePenaltySeries];
+
+			property "AwayScorePenaltySeries" (description:Uit,type:integer,direction:out) = [/@AwayScorePenaltySeries];
+
+			property "HasPenaltySeries"  = [/@HasPenaltySeries];
+
+			property "HasFirstExtention"  = [/@HasFirstExtention];
+
+			property "HasSecondExtention"  = [/@HasSecondExtention];
+
+			property "ChargeCodeFormsRequired"  = [/@ChargeCodeFormsRequired];
+
+		}
+
+
+		antimessage "'MatchEvents'" ;
+	}
+
+}
+```

@@ -110,6 +110,29 @@ map sqlquery {
 ```
 # Thoughts about if/else
 It has been suggested to use if/else keywords including {} to indicate the expression blocks. Personally I am not in favor of this because in normal programming languages if/else is used to conditionally program full program blocks. In the case of Navascript it is ONLY used to conditionally evaluate an expression (behind the ":" character). Hence, using full fledged "{}" blocks seems too verbose to me. But I realise that it is a matter of taste.
+**Update 13/12/2020**
+Having experimented a bit with generating NS3 from Navascript, I find myself changing my mind about this:
+```javascript
+property "FirstUse" (length:4,type:boolean,direction:out) = 
+				if StringFunction( 'matches', StringField($token, ':', 3), 'KNVB-DISTRICT-.*$') then $firstTimeUse
+				else  false;
+```
+
+# Assignments
+For assignments the most natural symbol to use is "=". Idea is to use this for assignments where the LHS is a (conditional) expression. Since we conveniently make use in Navascript of "string constants" instead of expression, I propose to use the symbol ":" for those assignments where the LHS is a string constant.
+
+# Parameters
+Maps/adapters can have parameters, fields as well. But also messages and properties. Propose to use a parentheses for parameters:
+```javascript
+property "DaysLeft" (length:12,type:integer,direction:out) = $daysBeforeExpiration;
+```
+or
+```javascript
+map.authenticate() {
+
+		$username(value=[/Authenticate/Username]);
+		$password(value=[/Authenticate/Password]);
+```
 
 # Thoughts about loops
 Loop should be implicit in the language like it currently is. There are 4 types of loops:

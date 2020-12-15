@@ -160,7 +160,7 @@ It has three types for assignment:
 
 Every statement in the new language can be prefix with a so called conditional expression which has the form:
 ```
-[CONDITIONAL EXPRESSION]":"([STATEMENT";"|[CONTEXT])
+"if"[CONDITIONAL EXPRESSION]"then"([STATEMENT";"|[CONTEXT])
 ```
 A CONDITIONAL EXPRESSION is a familiar NAVAJO EXPRESSION that evaluates to true or false.
 
@@ -188,6 +188,18 @@ A CONDITIONAL EXPRESSION LIST has the following form:
 A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with the exception of:
 * `AND` -> `&&`
 * `OR` -> `||`
+
+# BNF notation
+
+```bnf
+<navascript> ::= [<validations>]{[<include>][<message>][<var>][<break>][<map>]}
+
+<validations> ::= "validations "{" {<check>} "}"
+
+<check> ::= "check" "(" "condition" <literal_or_expression> "code" <literal_or_expression> "description" <literal_or_expression> ")"
+
+<literal_or_expression> ::= [":"<string literal>|"="<expression>]
+```
 
 # The Navascript XML version of the Example Script
 

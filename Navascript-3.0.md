@@ -220,7 +220,7 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
 
 <arguments> ::= <param_name> <literal_or_expression> {"," <param_name> <literal_or_expression> }
 
-<map> ::= [<conditional>] "map." <adapter_name> ["("<arguments>")"] {" <inner_body> "}"
+<map> ::= [<conditional>] ( "map." <adapter_name> ["("<arguments>")"] | "map" "(" "object:"<object_name> [","<arguments>] ")" ) {" <inner_body> "}"
 
 <field> ::= [<conditional>] (<field_operation>|<field_setter>) ";"
 

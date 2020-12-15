@@ -226,11 +226,11 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
 
 <field_setter> ::= [<conditional>] "$" <field_name> (":" <string_literal> | "=" <conditional_expressions> ) 
 
-<field_operation> ::= [<conditional>] "$" <field_name> "(" <arguments> ")"
+<field_operation> ::= [<conditional>] "$" <field_name> "(" <arguments> ")" [ "{" (<mapped_array_field>|<mapped_array_message>) "}" ]
 
 <mapped_array_field> ::= "$" <field_name> "(" <arguments> ["," "filter" "=" <boolean_expression> ]  ")" "{" <inner_body> "}"
 
-<mapped_array_message> ::= "map" "(" "ref" "=" "[" <message_name> "]" ["," "filter" "=" <boolean_expression> ] ")" "{" <inner_body> "}"
+<mapped_array_message> ::= "[" <message_name> "]"  [ "(" "filter" "=" <boolean_expression> ")" ] "{" <inner_body> "}"
 
 <expression> ::= <see navajo expression language>
 

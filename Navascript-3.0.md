@@ -192,13 +192,39 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
 # BNF notation
 
 ```bnf
-<navascript> ::= [<validations>]{[<include>][<message>][<var>][<break>][<map>]}
+<navascript> ::= [<validations>][<body>]
+
+<body> ::= {[<include>][<message>][<var>][<break>][<map>]}
+
+<inner_body> ::= {[<property>][<field>|[<body>]}
 
 <validations> ::= "validations "{" {<check>} "}"
 
 <check> ::= "check" "(" "condition" <literal_or_expression> "code" <literal_or_expression> "description" <literal_or_expression> ")"
 
 <literal_or_expression> ::= [":"<string literal>|"="<expression>]
+
+<include> ::= "include" <script_name> ";"
+
+<conditional> ::= "if" <boolean_expression> "then"
+
+<conditional_expressions> ::= ({<conditional> <expression>}* "else" <expression>|<expression>)
+
+<message> ::= [<conditional>] "message" "\"" <message_name> "\"" "{" (<inner_body>|<mapped_array_field>|<mapped_array_message>) "}"
+
+<property> ::= [<conditional>] "property" "\"" <property_name> ["("<arguments>")"] "\"" (":" <string_literal> | "=" <conditional_expressions> ) ";"
+
+<arguments> ::= <param_name> <literal_or_expression> {"," <param_name> <literal_or_expression> }
+
+<map> ::= [<conditional>] "map." <adapter_name> ["("<arguments>")"] {" <inner_body> "}"
+
+<field> ::= [<conditional>] (<field_operation>|<field_setter>) ";"
+
+<field_setter> ::= "$" <field_name> (":" <string_literal> | "=" <conditional_expressions> ) 
+
+<field_operation> ::= "$" <field_name> "(" <arguments> ")"
+
+<mapped_array_field> ::= "$" <field_name> "(" <arguments> ")" "{" <inner_body> "}"
 ```
 
 # The Navascript XML version of the Example Script

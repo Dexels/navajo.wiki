@@ -200,15 +200,19 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
 
 <validations> ::= "validations "{" {<check>} "}"
 
-<check> ::= "check" "(" "condition" <literal_or_expression> "code" <literal_or_expression> "description" <literal_or_expression> ")"
+<check> ::= "check" "(" "condition" <literal_or_expression> "," "code" <literal_or_expression> "," "description" <literal_or_expression> ")"
 
 <literal_or_expression> ::= [":"<string literal>|"="<expression>]
 
-<include> ::= "include" <script_name> ";"
+<include> ::= [<conditional>] "include" <script_name> ";"
+
+<break> ::= [<conditional>] "break" ["(" "conditionId" <literal_or_expression> "conditionDescription" <literal_or_expression> ")"]
 
 <conditional> ::= "if" <boolean_expression> "then"
 
-<conditional_expressions> ::= ({<conditional> <expression>}* "else" <expression>|<expression>)
+<var> ::= [<conditional>] "var" "\"" <var_name> (":" <string_literal> | "=" <conditional_expressions> ) ";"
+
+<conditional_expressions> ::= ({<conditional> <expression>}* "else" <expression> | <expression>)
 
 <message> ::= [<conditional>] "message" "\"" <message_name> "\"" "{" (<inner_body>|<mapped_array_field>|<mapped_array_message>) "}"
 
@@ -220,11 +224,17 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
 
 <field> ::= [<conditional>] (<field_operation>|<field_setter>) ";"
 
-<field_setter> ::= "$" <field_name> (":" <string_literal> | "=" <conditional_expressions> ) 
+<field_setter> ::= [<conditional>] "$" <field_name> (":" <string_literal> | "=" <conditional_expressions> ) 
 
-<field_operation> ::= "$" <field_name> "(" <arguments> ")"
+<field_operation> ::= [<conditional>] "$" <field_name> "(" <arguments> ")"
 
-<mapped_array_field> ::= "$" <field_name> "(" <arguments> ")" "{" <inner_body> "}"
+<mapped_array_field> ::= "$" <field_name> "(" <arguments> ["," "filter" "=" <boolean_expression> ]  ")" "{" <inner_body> "}"
+
+<mapped_array_message> ::= "map" "(" "ref" "=" "[" <message_name> "]" ["," "filter" "=" <boolean_expression> ] ")" "{" <inner_body> "}"
+
+<expression> ::= <see navajo expression language>
+
+<boolean_expression> ::= <see navajo expression language>
 ```
 
 # The Navascript XML version of the Example Script

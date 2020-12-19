@@ -155,7 +155,7 @@ The language supports a dynamic library of so called adapters. An adapter is ins
 
 It has three types for assignment:
 1. Assignment of a var, a property or an adapter "property" using `=`: the assignment is followed by a CONDITIONAL EXPRESSION LIST (see below)
-1. Assignment of a var, a property or an adapter "property" using `:=`: the assignment is followed by a STRING CONSTANT
+1. Assignment of a var, a property or an adapter "property" using `:`: the assignment is followed by a STRING CONSTANT
 1. Assignment of an adapter property to a message. The property MUST be a list or an array.
 
 Every statement in the new language can be prefix with a so called conditional expression which has the form:
@@ -196,7 +196,7 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
 
 <body> ::= {[<include>][<message>][<var>][<break>][<map>]}
 
-<inner_body> ::= {[<property>][<field>|[<body>]}
+<inner_body> ::= {[<property>][<operation_or_setter>|[<body>]}
 
 <validations> ::= "validations "{" {<check>} "}"
 
@@ -222,11 +222,11 @@ A NAVAJO EXPRESSION is identical to the current syntax of Navajo Expression with
 
 <map> ::= [<conditional>] ( "map." <adapter_name> ["("<arguments>")"] | "map" "(" "object:"<object_name> [","<arguments>] ")" ) {" <inner_body> "}"
 
-<field> ::= [<conditional>] (<field_operation>|<field_setter>) ";"
+<operation_or_setter> ::= [<conditional>] (<adapter_operation>|<field_setter>) ";"
 
 <field_setter> ::= [<conditional>] "$" <field_name> (":" <string_literal> | "=" <conditional_expressions> ) 
 
-<field_operation> ::= [<conditional>] "$" <field_name> "(" <arguments> ")" [ "{" (<mapped_array_field>|<mapped_array_message>) "}" ]
+<adapter_operation> ::= [<conditional>] "." <field_name> "(" <arguments> ")" [ "{" (<mapped_array_field>|<mapped_array_message>) "}" ]
 
 <mapped_array_field> ::= "$" <field_name> "(" <arguments> ["," "filter" "=" <boolean_expression> ]  ")" "{" <inner_body> "}"
 

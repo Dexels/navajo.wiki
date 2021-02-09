@@ -230,10 +230,10 @@ For each desired endpoint, create a directory in the scripts-entity directory. I
 Consider we have a Person entity. We define this entity at scripts/entity/definitions/Person.xml.
 We want to offer this Person entity in two different API's, at <server>/entity/service1/Person and <server>/entity/service2/Person.
 To to so, create two mapping files:
-* scripts/entity/service1/service1-entitymapping.xml
-* scripts/entity/service1/service2-entitymapping.xml
+* scripts/entity/service1/person-entitymapping.xml
+* scripts/entity/service2/person-entitymapping.xml
 
-The contents of this mapping will then be:
+The contents of these mapping files will then be:
 ```xml
 <tml>
   <message name="entities" type="array">

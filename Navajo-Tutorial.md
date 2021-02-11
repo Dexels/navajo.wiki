@@ -584,6 +584,13 @@ Also, you can write some debug statements to the console anywhere in your code
   * [function.pdf](/Dexels/navajo/blob/master/optional/com.dexels.navajo.function.pdf/src/com/dexels/navajo/pdf/functions/functions.xml)
   * [mongo](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.mongo/src/com/dexels/navajo/mongo/functions/functions.xml)
   * [resource.http](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/functions.xml)
-* navajo/adapter/adapters.xml - contains which information can be used for which map
+* Maps / adapters in the bundles ...
+  * [adapters](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters/src/com/dexels/navajo/adapter/adapters.xml) 
+  * [adapters.eventemitter](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters.eventemitter/src/com/dexels/navajo/adapter/eventemitter/adapters.xml) 
+  * [adapters.resource](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters.resource/src/com/dexels/navajo/adapter/resource/bundle/adapters.xml) 
+  * [core](/Dexels/navajo/blob/master/core/com.dexels.navajo.core/adapters.xml) 
+  * [elasticsearch](/Dexels/navajo/blob/master/optional/com.dexels.navajo.elasticsearch/src/com/dexels/navajo/elasticsearch/impl/adapters.xml) 
+  * [resource.http](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/adapters.xml) 
+  * [resource.sftp](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.sftp/src/com/dexels/navajo/resource/sftp/impl/adapters.xml) 
 
 [Go to Table of contents](#table-of-contents)

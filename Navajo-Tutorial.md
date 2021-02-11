@@ -579,7 +579,7 @@ Also, you can write some debug statements to the console anywhere in your code
 
 # Helpful files
 
-* navajo/functions/functions.xml - contains available functions
+* [navajo/functions/functions.xml](/Dexels/navajo/blob/master/core/com.dexels.navajo.function/src/com/dexels/navajo/functions/functions.xml) - contains the core functions (see also the functions in the [resource.http](https://github.com/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/functions.xml) and [function.pdf](https://github.com/Dexels/navajo/blob/master/optional/com.dexels.navajo.function.pdf/src/com/dexels/navajo/pdf/functions/functions.xml) bundles)
 * navajo/adapter/adapters.xml - contains which information can be used for which map
 
 [Go to Table of contents](#table-of-contents)

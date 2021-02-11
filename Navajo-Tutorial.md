@@ -579,32 +579,43 @@ Also, you can write some debug statements to the console anywhere in your code
 
 # Helpful files
 
-* Functions in the bundles ...
-  * [adapters](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters/src/com/dexels/navajo/adapter/functions/adapterfunctions.xml) 
-  * [enterprise.adapters](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.adapters/src/com/dexels/navajo/enterprise/functions/enterpriseadapterfunctions.xml) (in enterprise)
-  * [function](/Dexels/navajo/blob/master/core/com.dexels.navajo.function/src/com/dexels/navajo/functions/functions.xml) 
-  * [function.pdf](/Dexels/navajo/blob/master/optional/com.dexels.navajo.function.pdf/src/com/dexels/navajo/pdf/functions/functions.xml)
-  * [mongo](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.mongo/src/com/dexels/navajo/mongo/functions/functions.xml) (in enterprise)
-  * [resource.http](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/functions.xml)
-  * [sportlink.adapters](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.adapters/src/com/dexels/sportlink/functions/sportlinkfunctions.xml) (in sportlink.library)
-  * [sportlink.financial.functions](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.financial.functions/src/com/dexels/sportlink/financial/functions/sportlinkfunctions.xml) (in sportlink.library)
-  * [twitter](/Dexels/navajo/blob/master/optional/com.dexels.navajo.twitter/src/com/dexels/twitter/functions/twitterfunctions.xml)
-* Maps / adapters in the bundles ...
-  * [adapters](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters/src/com/dexels/navajo/adapter/adapters.xml) 
-  * [adapters.eventemitter](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters.eventemitter/src/com/dexels/navajo/adapter/eventemitter/adapters.xml) 
-  * [adapters.resource](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters.resource/src/com/dexels/navajo/adapter/resource/bundle/adapters.xml) 
-  * [birt.push](/Dexels/navajo/blob/master/dev/com.dexels.navajo.birt.push/src/com/dexels/navajo/birt/birtadapters.xml) 
-  * [core](/Dexels/navajo/blob/master/core/com.dexels.navajo.core/adapters.xml) 
-  * [elasticsearch](/Dexels/navajo/blob/master/optional/com.dexels.navajo.elasticsearch/src/com/dexels/navajo/elasticsearch/impl/adapters.xml) 
-  * [enterprise](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise/src/com/dexels/navajo/adapter/core/enterprisecoreadapters.xml) (in enterprise)
-  * [enterprise.adapters](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.adapters/src/com/dexels/navajo/enterprise/adapter/enterpriseadapters.xml) (in enterprise)
-  * [enterprise.entity](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.entity/src/com/dexels/navajo/enterprise/entity/adapters/adapters.xml) (in enterprise)
-  * [enterprise.firebase](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.firebase/src/com/dexels/navajo/enterprise/firebase/adapters/firebaseadapters.xml) (in enterprise)
-  * [enterprise.hazelcast](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.hazelcast/src/com/dexels/navajo/hazelcast/adapters/hazelcastadapters.xml) (in enterprise)
-  * [enterprise.pubsub](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.pubsub/src/com/dexels/navajo/enterprise/pubsub/adapter/pubsubadapters.xml) (in enterprise)
-  * [enterprise.soap](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.soap/src/com/dexels/navajo/enterprise/soap/soapadapters.xml) (in enterprise)
-  * [mongo](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.mongo/src/com/dexels/navajo/mongo/adapter/mongoadapters.xml) (in enterprise)
-  * [resource.http](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/adapters.xml) 
-  * [resource.sftp](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.sftp/src/com/dexels/navajo/resource/sftp/impl/adapters.xml) 
+* Functions in the bundles in ...
+  * the `navajo` repository ...
+    * [adapters](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters/src/com/dexels/navajo/adapter/functions/adapterfunctions.xml) 
+    * [function](/Dexels/navajo/blob/master/core/com.dexels.navajo.function/src/com/dexels/navajo/functions/functions.xml) 
+    * [function.pdf](/Dexels/navajo/blob/master/optional/com.dexels.navajo.function.pdf/src/com/dexels/navajo/pdf/functions/functions.xml)
+    * [resource.http](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/functions.xml)
+    * [twitter](/Dexels/navajo/blob/master/optional/com.dexels.navajo.twitter/src/com/dexels/twitter/functions/twitterfunctions.xml)
+  * the `enterprise` repository ...
+    * [enterprise.adapters](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.adapters/src/com/dexels/navajo/enterprise/functions/enterpriseadapterfunctions.xml)
+    * [mongo](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.mongo/src/com/dexels/navajo/mongo/functions/functions.xml)
+  * the `sportlink.library` repository ...
+    * [sportlink.adapters](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.adapters/src/com/dexels/sportlink/functions/sportlinkfunctions.xml)
+    * [sportlink.financial.functions](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.financial.functions/src/com/dexels/sportlink/financial/functions/sportlinkfunctions.xml)
+* Maps / adapters in the bundles in ...
+  * the `navajo` repository ...
+    * [adapters](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters/src/com/dexels/navajo/adapter/adapters.xml) 
+    * [adapters.eventemitter](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters.eventemitter/src/com/dexels/navajo/adapter/eventemitter/adapters.xml) 
+    * [adapters.resource](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters.resource/src/com/dexels/navajo/adapter/resource/bundle/adapters.xml) 
+    * [birt.push](/Dexels/navajo/blob/master/dev/com.dexels.navajo.birt.push/src/com/dexels/navajo/birt/birtadapters.xml) 
+    * [core](/Dexels/navajo/blob/master/core/com.dexels.navajo.core/adapters.xml) 
+    * [elasticsearch](/Dexels/navajo/blob/master/optional/com.dexels.navajo.elasticsearch/src/com/dexels/navajo/elasticsearch/impl/adapters.xml) 
+    * [resource.http](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/adapters.xml) 
+    * [resource.sftp](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.sftp/src/com/dexels/navajo/resource/sftp/impl/adapters.xml) 
+  * the `enterprise` repository ...
+    * [enterprise](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise/src/com/dexels/navajo/adapter/core/enterprisecoreadapters.xml)
+    * [enterprise.adapters](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.adapters/src/com/dexels/navajo/enterprise/adapter/enterpriseadapters.xml) (in enterprise)
+    * [enterprise.entity](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.entity/src/com/dexels/navajo/enterprise/entity/adapters/adapters.xml)
+    * [enterprise.firebase](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.firebase/src/com/dexels/navajo/enterprise/firebase/adapters/firebaseadapters.xml)
+    * [enterprise.hazelcast](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.hazelcast/src/com/dexels/navajo/hazelcast/adapters/hazelcastadapters.xml)
+    * [enterprise.pubsub](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.pubsub/src/com/dexels/navajo/enterprise/pubsub/adapter/pubsubadapters.xml)
+    * [enterprise.soap](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.soap/src/com/dexels/navajo/enterprise/soap/soapadapters.xml)
+    * [mongo](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.mongo/src/com/dexels/navajo/mongo/adapter/mongoadapters.xml)
+  * the `sportlink.library` repository ...
+    * [sportlink.adapters](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.adapters/src/com/dexels/sportlink/adapters/sportlinkadapters.xml)
+    * [sportlink.comp](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.comp/src/com/dexels/sportlink/comp/adapters/adapters.xml)
+    * [sportlink.fifa.connect](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.fifa.connect/src/com/dexels/sportlink/fifa/connect/adapters/fifaconnectadapters.xml)
+    * [sportlink.financial.adapters](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.financial.adapters/src/com/dexels/sportlink/financial/adapter/bundle/adapters.xml)
+    * [sportlink.optimizepool](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.optimizepool/src/com/dexels/optimization/adapter/adapters.xml)
 
 [Go to Table of contents](#table-of-contents)

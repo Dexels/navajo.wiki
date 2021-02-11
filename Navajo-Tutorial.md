@@ -580,10 +580,15 @@ Also, you can write some debug statements to the console anywhere in your code
 # Helpful files
 
 * Functions in the bundles ...
+  * [adapters](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters/src/com/dexels/navajo/adapter/functions/adapterfunctions.xml) 
+  * [enterprise.adapters](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.enterprise.adapters/src/com/dexels/navajo/enterprise/functions/enterpriseadapterfunctions.xml) (in enterprise)
   * [function](/Dexels/navajo/blob/master/core/com.dexels.navajo.function/src/com/dexels/navajo/functions/functions.xml) 
   * [function.pdf](/Dexels/navajo/blob/master/optional/com.dexels.navajo.function.pdf/src/com/dexels/navajo/pdf/functions/functions.xml)
-  * [mongo](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.mongo/src/com/dexels/navajo/mongo/functions/functions.xml)
+  * [mongo](/Dexels/enterprise/blob/master/enterprise/com.dexels.navajo.mongo/src/com/dexels/navajo/mongo/functions/functions.xml) (in enterprise)
   * [resource.http](/Dexels/navajo/blob/master/server/com.dexels.navajo.resource.http/src/com/dexels/navajo/resource/http/bundle/functions.xml)
+  * [sportlink.adapters](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.adapters/src/com/dexels/sportlink/functions/sportlinkfunctions.xml) (in sportlink.library)
+  * [sportlink.financial.functions](/Dexels/sportlink.library/blob/master/libraries/com.sportlink.financial.functions/src/com/dexels/sportlink/financial/functions/sportlinkfunctions.xml) (in sportlink.library)
+  * [twitter](/Dexels/navajo/blob/master/optional/com.dexels.navajo.twitter/src/com/dexels/twitter/functions/twitterfunctions.xml)
 * Maps / adapters in the bundles ...
   * [adapters](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters/src/com/dexels/navajo/adapter/adapters.xml) 
   * [adapters.eventemitter](/Dexels/navajo/blob/master/server/com.dexels.navajo.adapters.eventemitter/src/com/dexels/navajo/adapter/eventemitter/adapters.xml) 

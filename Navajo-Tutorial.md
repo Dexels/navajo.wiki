@@ -343,7 +343,6 @@ Another options is to split the query:
 ```
 And a third way is to use one placeholder ( # ) and then replace it with the output of the function that generates multiple ? placeholders
 ```xml
-```xml
 <param name="Query">
     <expression xml:space="preserve">
         SELECT  vm.matchid

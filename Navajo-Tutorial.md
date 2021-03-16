@@ -511,6 +511,30 @@ __suppressProperties__ specify a list of property names, divided by semicolon, t
 
 # Arrays
 
+Creat an ampty array:
+
+```xml
+<param name="Days">
+    <expression value="ToList()" />
+</param>
+```
+
+Adding 1 element to the existing array:
+
+```xml
+<param name="Days">
+    <expression value="ToList( [/@Days], 'MON' )" />
+</param> 
+```
+
+Creating a populated array with more than 2 elements at once:
+
+```xml
+<param name="Days">
+    <expression  value="ToListAll('MON','TUE','WED','THU','FRI','SAT','SUN')" />
+</param> 
+```
+
 ```Size([/@SomeArray])``` get the length of an array
 
 ```[SomeArray@0/PropertyOfElement]``` refering to a specific element in the array using its place in the array

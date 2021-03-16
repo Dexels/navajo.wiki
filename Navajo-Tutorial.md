@@ -8,6 +8,7 @@
 * [Calling a webservice](#calling-a-webservice)
 * [Looping](#looping)
 * [Join message](#join-message)
+* [Copy message](#copy-message)
 * [Arrays](#arrays)
 * [Helpful functions](#helpful-functions)
 * [Debugging](#debugging)
@@ -509,6 +510,22 @@ __suppressProperties__ specify a list of property names, divided by semicolon, t
 
 [Go to Table of contents](#table-of-contents)
 
+
+# Copy message
+
+To rename the message appended from the called WS because the entity expect a message with a different name use map.copymessage: 
+
+```xml
+<message name="MessageName" type="simple">
+    <map.navajomap>
+        <navajomap.callwebservice name="'ProcessSomething'" append="'/SomethingMessage/Document'"/>
+        <map.copymessage copyMessageFrom="'MessageName/Document'" copyMessageTo="'EmailDocument'" useOutputDoc="true"/>
+    </map.navajomap>
+</message>
+```
+
+[Go to Table of contents](#table-of-contents)
+
 # Arrays
 
 Creat an ampty array:
@@ -547,6 +564,27 @@ example:
 </property>
 ```
 
+### ParameterList 
+Create a string with parameter placeholders '?'. expect to get a size. 
+
+```
+ParameterList( Size( [/@Days] )
+```
+To use when constructing a query, for example:
+
+```xml
+<param name="QueryPart">
+    <expression value="'\n AND columnname  IN (' + ParameterList( Size( [/@Day] ) ) + ')'" />
+</param>
+```
+
+Replace the parameter placeholders with values out of an Array 
+
+```xml
+<field name="multipleParameters">
+    <expression value="FormatStringList( [/@Days], ';' )" />
+</field>
+```
 
 [Go to Table of contents](#table-of-contents)
 
@@ -569,13 +607,6 @@ SingleValueQuery([/@TransactionContext], [/@ParamQuery], [/@Parameter], [/@Param
 <param name="FacilityId">
     <expression value="SingleValueQuery( 'sportlinkkernel: SELECT facilityid FROM vw_matches WHERE matchid = ?', [/@InternalMatchId] )" />
 </param>
-```
-
-### ParameterList 
-create a string with parameter placeholders '?'. expect to get a size. 
-
-```
-ParameterList( Size( [/@ActivityIds] )
 ```
 
 ### Lookup

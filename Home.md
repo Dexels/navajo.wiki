@@ -1,5 +1,7 @@
 Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)](https://circleci.com/gh/Dexels/navajo)
 
+See also the [Enterprise wiki](https://github.com/Dexels/enterprise/wiki).
+
 [[Navajo Overview]]
 
 ## For users
@@ -11,8 +13,6 @@ Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)]
 [[Navajo cheat sheet]]
 
 [[Navajo Tutorial]]
-
-[[Navajo entities or REST comes to Navajo]]
 
 [[Reactive Examples]]
 

@@ -38,17 +38,8 @@ See also the [Enterprise wiki](https://github.com/Dexels/enterprise/wiki).
 
 [[Bundle Release Procedure]]
 
-## Tipi for users
-
-[[Developing and running a Tipi Vaadin application]]
-
-[[Global and local methods and variables]]
-
-[[Applying css]]
-
-[[Tipi table and property descriptions]]
-
 ## Roadmap
+
 [[Navascript 3.0]]
 
 ## Historic

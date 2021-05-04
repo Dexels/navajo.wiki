@@ -1,6 +1,6 @@
 Build status: [![CircleCI](https://circleci.com/gh/Dexels/navajo.svg?style=svg)](https://circleci.com/gh/Dexels/navajo)
 
-See also the [Tipi](https://github.com/Dexels/enterprise/wiki) and [Enterprise](https://github.com/Dexels/enterprise/wiki) wikis.
+See also the [Tipi](https://github.com/Dexels/tipi/wiki) and [Enterprise](https://github.com/Dexels/enterprise/wiki) wikis.
 
 [[Navajo Overview]]
 

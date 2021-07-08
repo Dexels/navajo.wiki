@@ -1,5 +1,5 @@
 ### Status 
-Proposal for change
+Available in branches: sendratosports and _fb_navajo_issue_537
 
 # Introduction
 After many many years of loyal service it is time to send the old Navascript XML scripts for retirement.

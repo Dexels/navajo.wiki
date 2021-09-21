@@ -10,6 +10,7 @@ public class ComplexField {
 public class SomeAdapter {
      public int simpleField;
      public ComplexField complexField;
+     public ComplexField [] complexArrayField;
 }
 ```
 
@@ -19,6 +20,14 @@ In addition we have the following TML document available as a request/input:
   <tml>
       <message name="ComplexMessage">
          <property name="SimpleProperty" value="42" type="integer"/>
+      </message>
+      <message name="ComplexArrayMessage">
+         <message name="ComplexArrayMessage">
+              <property name="SimpleProperty" value="42" type="integer"/>
+         </message>
+         <message name="ComplexArrayMessage">
+              <property name="SimpleProperty" value="43" type="integer"/>
+         </message>
       </message>
   </tml>
 ```
@@ -52,6 +61,32 @@ The following example show how we can assign the complexField field using a requ
 map.someadapter {
     $complexField {
         [/ComplexMessage] {
+            $simpleField = [SimpleProperty];
+        }
+    }  
+}
+```
+
+### Setting object array field using array message
+
+without filter:
+
+```
+map.someadapter {
+    $complexArrayField {
+        [/ComplexArrayMessage] {
+            $simpleField = [SimpleProperty];
+        }
+    }  
+}
+```
+
+with filter:
+
+```
+map.someadapter {
+    $complexArrayField {
+        [/ComplexArrayMessage] (filter=[SimpleProperty] >= 42)  {
             $simpleField = [SimpleProperty];
         }
     }  

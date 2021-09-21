@@ -15,6 +15,8 @@ public class SomeAdapter {
 }
 ```
 
+In the examples below we will learn how to use this Java class from a Navascript 3 script.
+
 ### Setting simple fields
 
 ```
@@ -23,6 +25,8 @@ map.someadapter {
 }
 ```
 ### Setting object field
+
+The following example show how we can directly assign the complexField field.
 
 ```
 map.someadapter {

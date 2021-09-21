@@ -1,5 +1,3 @@
-# Navascript 3
-
 ## Using adapters and fields
 
 Let's assume we have the following Java classes available:

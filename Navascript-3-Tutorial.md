@@ -135,16 +135,22 @@ map.someadapter {
 In this section we will show how (xml defined) methods can be used from a NS3 script.
 Let's create a new class Adder.
 
-```
+```java
 public class Adder {
      public int operandA;
      public int operandB;
      public int result;
+     public String operator = "+";
+     public boolean flag;
      public ComplexField complexField;
      public ComplexField [] complexArrayField;
 
      public void setCalculate(boolean b) {
-          result = operandA + operandB;
+          if ( "+".equals(operator) ( {
+             result = operandA + operandB;
+          } else if ("-".equals(operator) ) {
+             result = operandA - operandB;
+          }
      }
 
 }
@@ -164,4 +170,46 @@ and the following xml adapter definition:
 			</method>
                 </methods>
 </map>
+```
+
+### Calling an adapter method
+
+```
+map.adder {
+   .plus(left=4,right=2);
+   message "Result" {
+      property "Answer" = $result;
+   }
+}
+```
+
+## Calling an adapter with (required) values
+
+Let's add some (required) values to our adapter definition:
+
+```xml
+<map>
+		<tagname>adder</tagname>
+		<object>Adder</object>
+                <value name="operator" type="string" required="true" direction="in" />
+		<value name="flag" type="boolean" required="false" direction="in" />
+		<methods>
+			<method name="plus">
+				<param name="left" field="operandA" type="integer" required="true" />
+				<param name="right" field="operandB" type="integer" required="true" />
+				<param name="value" field="calculate" type="boolean" required="automatic" value="true" />
+			</method>
+                </methods>
+</map>
+```
+
+Now, 'operator' is a required field, so we should define it when constructing the adapter:
+
+```
+map.adder (operator='-') {
+   .plus(left=4,right=2);
+   message "Result" {
+      property "Answer" = $result;
+   }
+}
 ```

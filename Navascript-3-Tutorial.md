@@ -85,7 +85,7 @@ map.someadapter {
 And for getting the value of a field within a complex field:
 ```
 map.someadapter {
-    message "Result" {
+    message "ComplexMessage" {
         $complexField {
            property "SimpleProperty" = $fieldValue;
         }  
@@ -119,11 +119,11 @@ map.someadapter {
 }
 ```
 
-and for getting:
+and for getting (with filter):
 ```
 map.someadapter {
     message "ArrayMesage" {
-       $complexArrayField {
+       $complexArrayField (filter=$fieldValue >= 40) {
            property "SimpleProperty" = $fieldValue;
        }  
     }

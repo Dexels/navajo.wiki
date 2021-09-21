@@ -129,3 +129,39 @@ map.someadapter {
     }
 }
 ```
+
+## Using adapters and methods
+
+In this section we will show how (xml defined) methods can be used from a NS3 script.
+Let's create a new class Adder.
+
+```
+public class Adder {
+     public int operandA;
+     public int operandB;
+     public int result;
+     public ComplexField complexField;
+     public ComplexField [] complexArrayField;
+
+     public void setCalculate(boolean b) {
+          result = operandA + operandB;
+     }
+
+}
+```
+
+and the following xml adapter definition:
+
+```xml
+<map>
+		<tagname>adder</tagname>
+		<object>Adder</object>
+		<methods>
+			<method name="plus">
+				<param name="left" field="operandA" type="integer" required="true" />
+				<param name="right" field="operandB" type="integer" required="true" />
+				<param name="value" field="calculate" type="boolean" required="automatic" value="true" />
+			</method>
+                </methods>
+</map>
+```

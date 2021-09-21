@@ -8,7 +8,7 @@ Let's assume we have the following Java classes available:
 
 ```java
 public class ComplexField {
-     public int simpleField;
+     public int fieldValue;
 }
 
 public class SomeAdapter {
@@ -38,22 +38,44 @@ In addition we have the following TML document available as a request/input:
 
 In the examples below we will learn how to use these Java classes and TML request in a Navascript 3 script.
 
-### Setting simple fields
+### Setting/getting simple fields
 
 ```
 map.someadapter {
     $simpleField = 34;
 }
 ```
-### Setting object field
+
+Also for getting the value of a simple field:
+
+```
+map.someadapter {
+    message "Result" {
+        property "ASimpleProperty" = $simpleField;
+    }
+}
+```
+
+### Setting/getting object field
 
 The following example show how we can directly assign the complexField field.
 
 ```
 map.someadapter {
     $complexField {
-        $simpleField = 34;
+        $fieldValue = 34;
     }  
+}
+```
+
+And for getting the value of a 
+```
+map.someadapter {
+    message "Result" {
+        $complexField {
+           property "ASimpleProperty" = $fieldValue;
+        }  
+    }
 }
 ```
 
@@ -65,13 +87,12 @@ The following example show how we can assign the complexField field using a requ
 map.someadapter {
     $complexField {
         [/ComplexMessage] {
-            $simpleField = [SimpleProperty];
+            $fieldValue = [SimpleProperty];
         }
     }  
 }
 ```
-
-### Setting object array field using array message
+### Setting/getting object array field using array message
 
 without filter:
 
@@ -79,7 +100,7 @@ without filter:
 map.someadapter {
     $complexArrayField {
         [/ComplexArrayMessage] {
-            $simpleField = [SimpleProperty];
+            $fieldValue = [SimpleProperty];
         }
     }  
 }
@@ -91,8 +112,19 @@ with filter:
 map.someadapter {
     $complexArrayField {
         [/ComplexArrayMessage] (filter=[SimpleProperty] >= 42)  {
-            $simpleField = [SimpleProperty];
+            $fieldValue = [SimpleProperty];
         }
     }  
+}
+```
+
+and for getting:
+```
+map.someadapter {
+    message "ArrayMesage" {
+       $complexArrayField {
+           property "SimpleProperty" = $fieldValue;
+       }  
+    }
 }
 ```

@@ -15,7 +15,17 @@ public class SomeAdapter {
 }
 ```
 
-In the examples below we will learn how to use this Java class from a Navascript 3 script.
+In addition we have the following TML document available as a request/input:
+
+```xml
+  <tml>
+      <message name="ComplexMessage">
+         <property name="SimpleProperty" value="42" type="integer"/>
+      </message>
+  </tml>
+```
+
+In the examples below we will learn how to use these Java classes and TML request in a Navascript 3 script.
 
 ### Setting simple fields
 
@@ -32,6 +42,20 @@ The following example show how we can directly assign the complexField field.
 map.someadapter {
     $complexField {
         $simpleField = 34;
+    }  
+}
+```
+
+### Setting object field using message
+
+The following example show how we can assign the complexField field using a request message.
+
+```
+map.someadapter {
+    $complexField {
+        [/ComplexMessage] {
+            $simpleField = [SimpleProperty];
+        }
     }  
 }
 ```

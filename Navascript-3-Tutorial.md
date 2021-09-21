@@ -56,7 +56,7 @@ map.someadapter {
 }
 ```
 
-### Setting/getting object field
+### Setting object field
 
 The following example show how we can directly assign the complexField field.
 
@@ -68,18 +68,7 @@ map.someadapter {
 }
 ```
 
-And for getting the value of a 
-```
-map.someadapter {
-    message "Result" {
-        $complexField {
-           property "ASimpleProperty" = $fieldValue;
-        }  
-    }
-}
-```
-
-### Setting object field using message
+### Setting/getting object field using message
 
 The following example show how we can assign the complexField field using a request message.
 
@@ -92,6 +81,18 @@ map.someadapter {
     }  
 }
 ```
+
+And for getting the value of a field within a complex field:
+```
+map.someadapter {
+    message "Result" {
+        $complexField {
+           property "SimpleProperty" = $fieldValue;
+        }  
+    }
+}
+```
+
 ### Setting/getting object array field using array message
 
 without filter:

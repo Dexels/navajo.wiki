@@ -20,6 +20,8 @@ See also the [Tipi](https://github.com/Dexels/tipi/wiki) and [Enterprise](https:
 
 [[Navajo Work Flows]]
 
+[[Navascript-3-Tutorial|Navascript 3 Tutorial]]
+
 ## For developers
 
 [[Developing Navajo: Setting up]]

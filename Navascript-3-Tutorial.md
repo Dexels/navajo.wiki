@@ -1,3 +1,7 @@
+## Introduction
+
+In this tutorial the Navascript 3 (NS3) language will be introduced. The new language also comes with a NS3 IDE plugin for Eclipse that should help you in writing NS3 scripts. This tutorial assumes familiarity with the current XML Navascript language.
+
 ## Using adapters and fields
 
 Let's assume we have the following Java classes available:

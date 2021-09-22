@@ -2,6 +2,14 @@
 
 In this tutorial the Navascript 3 (NS3) language will be introduced. The new language also comes with a NS3 IDE plugin for Eclipse that should help you in writing NS3 scripts. This tutorial assumes familiarity with the current XML Navascript language. 
 
+## Using debug option
+
+Just like in XML Navascript it is possible to set a debug flag. This can be done using the @debug annotation in the top of an NS3 script:
+
+```
+@debug=true
+```
+
 ## Creating message and properties
 
 The example script below shows an example of a simple message and some properties that are created in it.

@@ -1,6 +1,38 @@
 ## Introduction
 
-In this tutorial the Navascript 3 (NS3) language will be introduced. The new language also comes with a NS3 IDE plugin for Eclipse that should help you in writing NS3 scripts. This tutorial assumes familiarity with the current XML Navascript language.
+In this tutorial the Navascript 3 (NS3) language will be introduced. The new language also comes with a NS3 IDE plugin for Eclipse that should help you in writing NS3 scripts. This tutorial assumes familiarity with the current XML Navascript language. 
+
+## Creating message and properties
+
+The example script below shows an example of a simple message and some properties that are created in it.
+
+```
+message "SomeMessage" {
+    property "Firstname" = 'Daniel'; // The property type is set based on the result on the type of the assigned expression.
+    property "Address" (direction=out,type="string"); // defining some property attributes explicitly.
+}
+```
+
+Creating an empty array message
+
+```
+message "SomeArrayMessage" (type=array);
+```
+
+Creating an array message with predefined values.
+
+```
+message "SomeArrayMessage" [
+   {
+       property "Firstname" = 'Daniel';
+       property "Lastname" = 'Danielson';
+   },
+   {
+       property "Firstname" = 'Pete';
+       property "Lastname" = 'Peterson';
+   }
+];
+```
 
 ## Using adapters and fields
 

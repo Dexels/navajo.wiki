@@ -42,6 +42,16 @@ message "SomeArrayMessage" [
 ];
 ```
 
+## Using conditional blocks
+
+```
+if ( 1 == 2 ) then {
+    message "CreateThisMessage" {
+        property "AValue" = 66;
+    }
+}
+```
+
 ## Using adapters and fields
 
 Let's assume we have the following Java classes available:

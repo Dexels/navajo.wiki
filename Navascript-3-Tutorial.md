@@ -52,6 +52,27 @@ if ( 1 == 2 ) then {
 }
 ```
 
+## Using loops
+In NS3 you can loop over array messages or over fields that return an array. For example to loop over the previously defined array message "SomeArrayMessage" you can use the following piece of code with an optional filter:
+
+```
+loop [/@SomeArrayMessage] (filter=[Firstname] != '') {
+    
+}
+```
+
+The following example shows looping over the result of the messages field of a navajomap adapter:
+
+```
+map.navajomap {
+   .callwebservice(name='somewebservice');
+   $messagePointer = 'ResultMessage';
+   loop $messages {
+
+   }
+}
+```
+
 ## Using adapters and fields
 
 Let's assume we have the following Java classes available:

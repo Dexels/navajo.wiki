@@ -7,7 +7,7 @@ In this tutorial the Navascript 3 (NS3) language will be introduced. The new lan
 Just like in XML Navascript it is possible to set a debug flag. This can be done using the @debug annotation in the top of an NS3 script:
 
 ```
-@debug=true
+#debug=true
 ```
 
 ## Creating message and properties

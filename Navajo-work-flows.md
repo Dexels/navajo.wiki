@@ -18,6 +18,34 @@ The _null state_ is the final state.
 
 # Workflow definitions
 
+An example workflow
+```xml
+<workflow onException="error">
+        <state id="init">
+                <transition trigger="navajo:relation/InsertPerson"
+                        condition="[/Some/Parameter] == true" nextstate="insert" />
+                <transition trigger="navajo:relation/InsertActivity"
+            condition="[/Some/Activity] != 'standing'" nextstate="insertactivity" />
+                <transition trigger="navajo:vla/DeleteActivity"
+                        condition="[/Some/Activity] != ''" nextstate="delete" />
+        </state>
+        <state id="insert">
+                <transition trigger="immediate" nextstate="null" />
+                <task service="implementation/InsertThisPerson" navajo=".:request" aspectstyle="response:replace" />
+        </state>
+    <state id="insertactivity">
+        <transition trigger="immediate" nextstate="null" />
+        <task service="implementation/InsertAnActivity" navajo=".:request"  />
+    </state>
+        <state id="delete">
+                <transition trigger="immediate" nextstate="null" />
+                <task service="implementation/DeleteThisActivity" />
+        </state>
+    <state id="error">
+        <transition trigger="immediate" nextstate="null" />
+    </state>
+</workflow>
+```
 # Querying Work Flow instances
 
 A Work Flow instance can be queried using the <map.tribalworkflow/> adapter. The adapter can supports querying a single work flow instance, as well as querying multiple instances.

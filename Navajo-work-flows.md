@@ -4,17 +4,18 @@ Navajo support Server Side State by leveraging Navajo Work Flows. A Navajo Work 
 
 # Workflow concept 
 
-A workflow consists on the highest level of
-* 1 _init state_
-* 1 or more _intermediate states_
-* 1 _null state_ 
+A workflow consists on the highest level of states, transitions and tasks. A workflow is started if one of the transitions defined in the _init_ state is activated. The transition brings the workflow into a new state (nextstate) that defines another set of transitions and a set of tasks that is performed upon entering this new state.
+ 
+A transition is a triplet:
+* _trigger_. Triggers can be defined on various events, when a trigger 'fires' the transition condition is evaluated.
+* _condition_. A condition is a boolean expression that can evaluate specific event parameter(s). Only when condition is true the transition is activated. An empty condition defaults to true.
+* _nextstate_. This defines the name of the state that will be entered upon activation of the transition.
 
-The init state has _triggers_.
-
-The _intermediate states_ state has _triggers_ and _tasks_.
-
-The _null state_ is the final state.
-
+Possible triggers:
+* Before Navajo. Will fire before a specific Navajo service is executed. Only synchronous transition possible.
+* After Navajo. Will fire after a specific Navajo service is executed. Both synchronous / asynchronous transition possible.
+* Time based. Will fire a specific time(s).
+* DB operation based. Will fire after specific DB operations (insert, delete, update).
 
 # Workflow definitions
 
@@ -33,17 +34,17 @@ An example workflow
                 <transition trigger="immediate" nextstate="null" />
                 <task service="implementation/InsertThisPerson" navajo=".:request" aspectstyle="response:replace" />
         </state>
-    <state id="insertactivity">
-        <transition trigger="immediate" nextstate="null" />
-        <task service="implementation/InsertAnActivity" navajo=".:request"  />
-    </state>
+        <state id="insertactivity">
+                <transition trigger="immediate" nextstate="null" />
+                <task service="implementation/InsertAnActivity" navajo=".:request"  />
+        </state>
         <state id="delete">
                 <transition trigger="immediate" nextstate="null" />
                 <task service="implementation/DeleteThisActivity" />
         </state>
-    <state id="error">
-        <transition trigger="immediate" nextstate="null" />
-    </state>
+        <state id="error">
+                <transition trigger="immediate" nextstate="null" />
+        </state>
 </workflow>
 ```
 # Querying Work Flow instances

@@ -10,8 +10,11 @@ A workflow consists on the highest level of
 * 1 _null state_ 
 
 The init state has _triggers_.
-The _intermediate states_ state has _triggers_ and _tasks_
+
+The _intermediate states_ state has _triggers_ and _tasks_.
+
 The _null state_ is the final state.
+
 
 # Workflow definitions
 

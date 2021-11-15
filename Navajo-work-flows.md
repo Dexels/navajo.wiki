@@ -62,28 +62,3 @@ An example workflow
         </state>
 </workflow>
 ```
-# Querying Work Flow instances
-
-A Work Flow instance can be queried using the <map.tribalworkflow/> adapter. The adapter can supports querying a single work flow instance, as well as querying multiple instances.
-
-### Example
-```
-<navascript>
-   <map.tribalworkflow>
-		<field name="definition">
-			<expression value="'checknewmember'" />
-		</field>
-		<field name="listProperties">
-			<expression>
-                           StatusInfo=global:StatusInfo,
-                           OrganizationId=global:OrganizationId,
-                           OrganizationName=blocked:request:/Club/OrganizationName,
-                           LastName=blocked:request:/MemberData/LastName
-                        </expression>
-		</field>
-                <message name="Workflows">
-                        <map ref="workFlows"/>
-                </message>
-    </map.tribalworkflow>
-</navascript>
-```

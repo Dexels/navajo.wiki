@@ -6,12 +6,20 @@ Navajo support Server Side State by leveraging Navajo Work Flows. A Navajo Work 
 
 A **workflow** consists on the highest level of **states**, **transitions** and **tasks**. A workflow is started if one of the transitions defined in the _init_ state is activated. The transition brings the workflow into a new state (nextstate) that defines another set of transitions and a set of tasks that is performed upon entering this new state.
  
-A transition is a triplet:
+A **state** has an `id`. The id defines the name of the state.
+
+A **transition** is a triplet:
 * **trigger**: Triggers can be defined on various events, when a trigger 'fires' the transition condition is evaluated.
 * **condition**: A condition is a boolean expression that can evaluate specific event parameter(s). Only when condition is true the transition is activated. An empty condition defaults to true.
 * **nextstate**: This defines the name of the state that will be entered upon activation of the transition.
 
-Triggers are always performed synchronously. Hence entering a state upon a trigger event is synchronous. 
+A **task** specifies a Navajo service that is executed upon entering a new workflow state. It consists of
+* A _mandatory_ navajo **service**
+* An _optional_ **navajo** doc to use as a request: `request` or `response` as a result of the Navajo Trigger that activated the states' transition.
+* An _optional_ **forcesync** flag (`true` or `false`) to specify whether the task needs to be performed synchronously or asynchronously.
+* An _optional_ **aspectstyle** attribute that specifies what should be done with the original response of the triggering After Navajo. If it is `response:replace` the original response is replaced by the response of this task. Note that this can only happen when forcesync is set to `true`.
+
+A **trigger** is always performed synchronously. Hence entering a state upon a trigger event is synchronous. 
 Possible triggers are:
 * Before Navajo. Will fire before a specific Navajo service is executed. 
 * After Navajo. Will fire after a specific Navajo service is executed. 
@@ -19,12 +27,6 @@ Possible triggers are:
 * DB operation based. Will fire after specific DB operations (insert, delete, update). 
 
 Navajo triggers: `navajo|beforenavajo:[navajo service]`
-
-A task specifies a Navajo service that is executed upon entering a new workflow state. It consists of
-* A navajo service
-* [OPTIONAL] A navajo doc to use as a request: `request` or `response` as a result of the Navajo Trigger that activated the states' transition.
-* [OPTIONAL] A forcesync flag (`true` or `false`) to specify whether the task needs to be performed synchronously or asynchronously.
-* [OPTIONAL] An aspectstyle attribute that specifies what should be done with the original response of the triggering After Navajo. If it is `response:replace` the original response is replaced by the response of this task. Note that this can only happen when forcesync is set to `true`.
 
 # Workflow definitions
 

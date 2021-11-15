@@ -4,6 +4,15 @@ Navajo support Server Side State by leveraging Navajo Work Flows. A Navajo Work 
 
 # Workflow concept 
 
+A workflow consists on the highest level of
+* 1 _init state_
+* 1 or more _intermediate states_
+* 1 _null state_ 
+
+The init state has _triggers_.
+The _intermediate states_ state has _triggers_ and _tasks_
+The _null state_ is the final state.
+
 # Workflow definitions
 
 # Querying Work Flow instances

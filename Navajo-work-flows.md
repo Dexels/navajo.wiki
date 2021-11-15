@@ -32,6 +32,9 @@ Possible triggers are:
 
 ### Navajo triggers
 
+**Definition**  `navajo:xyz` defines an After Navajo trigger on a Navajo service `xyz`, it may contain wild card characters to denote a pattern of names. It fires when the matched Navajo service is finished.
+**Definition**  `beforenavajo:xyz` defines a Before Navajo trigger on a Navajo service `xyz`, it may contain wild card characters to denote a pattern of names. It fires before the matched Navajo service is executed.
+
 ### Time triggers
 	 
 **Definition** `time:xyz`, e.g. `time:*|*|10|10|*|*`

@@ -2,7 +2,7 @@
 
 Navajo support Server Side State by leveraging Navajo Work Flows. A Navajo Work Flows is based on the concept of a Finite State Machine. Within a State, the work flows can execute 0 or more Navajo services. A State transition is defined using Navajo Triggers. A Navajo Trigger can react on several types of events. Most importantly on Service events: before- and after Service events. Hence, a Navajo Service can trigger another Navajo Service. Furthermore, clock time events and passed time events are supported.
 
-Schematic overview
+**Schematic overview**
 
 ![](https://github.com/Dexels/multimedia/blob/main/navajo/workflows/workflow_overview.png)
 

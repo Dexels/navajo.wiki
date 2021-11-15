@@ -33,12 +33,13 @@ Possible triggers are:
 ### Navajo triggers
 
 **Definition**  `navajo:xyz` defines an After Navajo trigger on a Navajo service `xyz`, it may contain wild card characters to denote a pattern of names. It fires when the matched Navajo service is finished.
+
 **Definition**  `beforenavajo:xyz` defines a Before Navajo trigger on a Navajo service `xyz`, it may contain wild card characters to denote a pattern of names. It fires before the matched Navajo service is executed.
 
 ### Time triggers
 	 
 **Definition** `time:xyz`, e.g. `time:*|*|10|10|*|*`
-Crontab format is used, 'fields' separated by pipe (|) are:
+_Crontab_ format is used, 'fields' separated by pipe (|) are:
 1. month of year (1-12) or *
 2. day of month (1-31) or *
 3. hour of day (0-23) or *

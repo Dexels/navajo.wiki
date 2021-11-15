@@ -47,6 +47,8 @@ _Crontab_ format is used, 'fields' separated by pipe (|) are:
 5. day of week (SAT,SUN,MON,TUE,WED,THU,FRI) or *
 6. year
 
+**Definition** `offsettime:x[d|h|m]`, specifies a time trigger that fires after x (h)ours or (m)inutes or (d)ays.
+
 # Workflow definitions
 
 An example workflow

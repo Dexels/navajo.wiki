@@ -17,7 +17,7 @@ The example script below shows an example of a simple message and some propertie
 ```
 message "SomeMessage" {
     property "Firstname" = 'Daniel'; // The property type is set based on the result on the type of the assigned expression.
-    property "Address" (direction=out,type="string"); // defining some property attributes explicitly.
+    property "Address" (direction=out,type=string); // defining some property attributes explicitly.
 }
 ```
 
